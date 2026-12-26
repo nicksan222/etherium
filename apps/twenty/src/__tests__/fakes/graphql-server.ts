@@ -1,12 +1,13 @@
 import { CoreApiClient } from 'twenty-client-sdk/core';
+import { MetadataApiClient } from 'twenty-client-sdk/metadata';
 
 type Request = { query: string; variables: unknown };
 
-/** The real client in front of a server that gives these answers in order and keeps each request. */
-export function graphqlServer(...answers: object[]) {
+/** Options that put a server in front of a real client: it gives these answers in order. */
+function scripted(answers: object[]) {
   const requests: Request[] = [];
 
-  const client = new CoreApiClient({
+  const options = {
     url: 'http://twenty.test/graphql',
     headers: { Authorization: 'Bearer test' },
     fetch: async (_url: unknown, init?: RequestInit) => {
@@ -14,7 +15,28 @@ export function graphqlServer(...answers: object[]) {
 
       return Response.json(answers[requests.length - 1] ?? { errors: [{ message: 'No answer' }] });
     }
-  });
+  };
 
-  return { client, requests };
+  return { options, requests };
+}
+
+/** The client of the records, with each request it sent. */
+export function graphqlServer(...answers: object[]) {
+  const { options, requests } = scripted(answers);
+
+  return { client: new CoreApiClient(options), requests };
+}
+
+/** The client of users, roles and schema. */
+export function metadataServer(...answers: object[]) {
+  const { options, requests } = scripted(answers);
+
+  return { client: new MetadataApiClient(options), requests };
+}
+
+/** An answer with one page of records. */
+export function page(objects: string, nodes: object[], endCursor: string | null = null) {
+  const pageInfo = { hasNextPage: endCursor !== null, endCursor };
+
+  return { data: { [objects]: { edges: nodes.map((node) => ({ node })), pageInfo } } };
 }
