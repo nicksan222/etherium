@@ -6,7 +6,7 @@ import type { EraseRepository } from '../repositories/erase-person';
 import { requireDone, retryCommand } from './run-command';
 
 /** Also what `scripts/reapply-erasures.ts` looks for in the log. */
-const erasePersonCommand = 'person.erase';
+export const erasePersonCommand = 'person.erase';
 
 /** Deletes a person for good and says which copies are left for a person to deal with. */
 export async function erasePerson(
