@@ -1,0 +1,50 @@
+# Updates in a `patches` group merge by themselves once CI passes; a person merges the others.
+# See workflows/dependabot-auto-merge.yml. The cooldown leaves a week to notice a bad release.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+    groups:
+      vitest:
+        patterns: ['vitest', '@vitest/*']
+      patches:
+        patterns: ['*']
+        exclude-patterns: ['vite-plus', 'vitest', '@vitest/*', 'astro', '@astrojs/*']
+        update-types: [patch]
+
+  # Yarn projects use the npm ecosystem.
+  - package-ecosystem: npm
+    directory: /apps/twenty
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+    groups:
+      twenty:
+        patterns: ['twenty-*']
+      patches:
+        patterns: ['*']
+        exclude-patterns: ['twenty-*']
+        update-types: [patch]
+
+  # The root covers the workflows, not the composite actions.
+  - package-ecosystem: github-actions
+    directories: ['/', '/.github/actions/*']
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+    groups:
+      patches:
+        patterns: ['*']
+        update-types: [patch]

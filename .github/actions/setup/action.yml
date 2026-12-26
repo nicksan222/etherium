@@ -1,0 +1,65 @@
+name: Set up the toolchain
+description: Installs Bun, Node and the frozen dependencies of the projects a job needs.
+
+inputs:
+  projects:
+    description: >-
+      `root` installs the Bun workspaces, `twenty` only apps/twenty with the Twenty CLI, and
+      `all` both.
+    default: all
+
+outputs:
+  twenty-version:
+    description: The Twenty version apps/twenty pins, which the CLI and the test server share.
+    value: ${{ steps.twenty.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Reject an unknown value of projects
+      if: ${{ !contains(fromJSON('["all", "root", "twenty"]'), inputs.projects) }}
+      shell: bash
+      run: |
+        echo '::error::Set projects to all, root or twenty.'
+        exit 1
+
+    - name: Set up Bun
+      uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      with:
+        bun-version-file: package.json
+
+    - name: Set up Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        package-manager-cache: false
+
+    # Keyed by project too, or the first job to finish would save a cache the others cannot use.
+    - name: Restore dependency downloads
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.bun/install/cache
+          ~/.yarn/berry/cache
+        key: dependencies-${{ inputs.projects }}-${{ runner.os }}-${{ hashFiles('bun.lock', 'apps/twenty/yarn.lock') }}
+        restore-keys: dependencies-${{ inputs.projects }}-${{ runner.os }}-
+
+    - name: Install the root workspaces
+      if: ${{ inputs.projects != 'twenty' }}
+      shell: bash
+      run: bun install --frozen-lockfile
+
+    - name: Install apps/twenty
+      if: ${{ inputs.projects != 'root' }}
+      shell: bash
+      working-directory: apps/twenty
+      run: corepack yarn install --immutable
+
+    - name: Install the Twenty CLI
+      id: twenty
+      if: ${{ inputs.projects != 'root' }}
+      shell: bash
+      run: |
+        version=$(jq --exit-status --raw-output '.devDependencies["twenty-sdk"]' apps/twenty/package.json)
+        npm install --global "twenty@$version"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
