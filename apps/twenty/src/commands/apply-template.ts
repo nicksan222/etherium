@@ -58,7 +58,7 @@ async function requireEvent(events: EventRepository, id: string) {
   return event;
 }
 
-async function requireDatedEvent(events: EventRepository, id: string) {
+export async function requireDatedEvent(events: EventRepository, id: string) {
   const event = await requireEvent(events, id);
 
   if (!event.eventDate)

@@ -49,6 +49,25 @@ export function Form({ action, isReady, onSubmit, children }: FormProps) {
 
 type FieldProps = { label: string; value: string; onChange: (value: string) => void };
 
+export function TextField({
+  label,
+  value,
+  onChange,
+  type = 'text'
+}: FieldProps & { type?: 'text' | 'date' }) {
+  return (
+    <label>
+      {label}
+      <input
+        type={type}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        style={controlStyle}
+      />
+    </label>
+  );
+}
+
 export type Option = { id: string; name: string };
 
 export function SelectField({
