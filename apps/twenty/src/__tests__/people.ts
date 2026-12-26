@@ -87,7 +87,7 @@ export const letApprove = (person: Person) =>
   giveRole(person, { canUpdateAllObjectRecords: true }, ['APPROVE_OFFERS']);
 
 /** Gives a person a new role, which reads everything and does what else is asked. */
-async function giveRole(
+export async function giveRole(
   person: Person,
   rights: { canUpdateAllObjectRecords: boolean },
   permissionFlagKeys: string[] = []
