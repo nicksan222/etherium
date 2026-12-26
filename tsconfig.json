@@ -19,6 +19,7 @@
     "vite.config.ts",
     "apps/twenty/vite.integration.config.ts",
     "packages/**/*.ts",
+    "packages/**/*.tsx",
     "tooling/**/*.ts"
   ]
 }
