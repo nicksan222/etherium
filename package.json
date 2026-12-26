@@ -11,6 +11,7 @@
   "scripts": {
     "format": "bun --bun vp fmt",
     "lint": "bun --bun vp check --deny-warnings",
+    "architecture:check": "bun tooling/architecture/check.ts",
     "typecheck": "bun --bun tsc --noEmit -p tsconfig.json && bun run --cwd apps/twenty typecheck && bun run --cwd apps/landing check",
     "test": "bun --bun vp test run",
     "test:coverage": "bun --bun vp test run --coverage",
@@ -18,7 +19,7 @@
     "build": "bun run --cwd apps/twenty build && bun run --cwd apps/landing build",
     "landing": "bun run --cwd apps/landing dev",
     "check:setup": "bun tooling/scripts/prerequisites.ts --install",
-    "check": "bun tooling/scripts/prerequisites.ts && bun run lint && bun run typecheck && bun run test:coverage && bun run build"
+    "check": "bun tooling/scripts/prerequisites.ts && bun run lint && bun run architecture:check && bun run typecheck && bun run test:coverage && bun run build"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "5.10.0",
