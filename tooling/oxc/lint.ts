@@ -50,6 +50,7 @@ export const lint = {
     'events/no-deep-relative-imports': 'error',
     'events/preserve-error-cause': 'error',
     'events/no-error-message-matching': 'error',
+    'events/environment': 'error',
 
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
