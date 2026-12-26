@@ -289,3 +289,16 @@ test('lets tests import the test runner of the root', () => {
     []
   );
 });
+
+test('checks .astro files oxlint cannot read, which have no TypeScript', () => {
+  const pages = new Map([
+    ['apps/landing/src/lib/Card.astro', '<p>Card</p>'],
+    ['apps/landing/src/components/Link.astro', '<p>Link</p>\n<a href={import.meta.env.SITE}>x</a>'],
+    ['apps/landing/src/pages/index.astro', '<h1>Eventi</h1>']
+  ]);
+  const found = architectureProblems(pages);
+
+  expect(found).toHaveLength(2);
+  expect(found[0]).toMatch(/^apps\/landing\/src\/lib\/Card\.astro: Move this file/);
+  expect(found[1]).toMatch(/^apps\/landing\/src\/components\/Link\.astro:2: /);
+});

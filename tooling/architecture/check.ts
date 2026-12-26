@@ -1,11 +1,13 @@
 /**
  * Checks what no single file shows: identifiers written twice, relations with one side, domain
- * files and commands without a test, and packages the Twenty app does not declare.
+ * files and commands without a test, and packages the Twenty app does not declare. It also reads the
+ * .astro files, because oxlint skips those without TypeScript.
  *
  * `bun run architecture:check` reports every problem and exits 1 when there is one.
  */
 import { sourceFolder, testFile } from '../oxc/plugin/paths.ts';
 import { appProgram } from './app-program.ts';
+import { astroProblems } from './astro-files.ts';
 import { repeatedIdentifiers, sharedIdentifiers } from './identifiers.ts';
 import { undeclaredPackages } from './packages.ts';
 import { unpairedRelations } from './relations.ts';
@@ -21,7 +23,8 @@ export function architectureProblems(files: ReadonlyMap<string, string>): string
     ...sharedIdentifiers(program),
     ...unpairedRelations(program),
     ...missingTests([...files.keys()]),
-    ...undeclaredPackages(program)
+    ...undeclaredPackages(program),
+    ...astroProblems(files)
   ];
 }
 
@@ -36,10 +39,10 @@ function missingTests(paths: string[]): string[] {
     .map(({ path, test }) => `${path}: add its unit test in ${test}.`);
 }
 
-/** The app's files on disk, new ones included; git leaves out what is installed or generated. */
+/** The files of the apps on disk, new ones included; git leaves out what is installed or generated. */
 async function appFiles(): Promise<Map<string, string>> {
   const { success, stdout, stderr } = Bun.spawnSync(
-    ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', 'apps/twenty'],
+    ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', 'apps'],
     { cwd: root }
   );
 
@@ -58,7 +61,7 @@ async function appFiles(): Promise<Map<string, string>> {
 }
 
 function isRead(path: string): boolean {
-  return /\.tsx?$|\/(?:package|tsconfig)\.json$/.test(path);
+  return /\.(?:tsx?|astro)$|\/(?:package|tsconfig)\.json$/.test(path);
 }
 
 if (import.meta.main) {
