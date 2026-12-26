@@ -68,6 +68,20 @@ export function TextField({
   );
 }
 
+export function LongTextField({ label, value, onChange }: FieldProps) {
+  return (
+    <label>
+      {label}
+      <textarea
+        rows={4}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        style={controlStyle}
+      />
+    </label>
+  );
+}
+
 export type Option = { id: string; name: string };
 
 export function SelectField({
