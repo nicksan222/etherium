@@ -112,12 +112,12 @@ I risultati vanno in `docs/r0-results.md` con versione, comandi, esito e consegu
 
 **Domanda:** un comando distingue una persona, una chiave API e un'esecuzione automatica?
 
-- [ ] Rotta di prova che restituisce `workspaceMemberId` e tenta una lettura con `new CoreApiClient()` e una con `new CoreApiClient({ runAs: 'application' })`.
-- [ ] Chiamarla da pulsante, con chiave API, senza autenticazione e da cron.
-- [ ] Atteso: persona → id presente; chiave e cron → `null`; senza autenticazione → rifiutata prima della funzione.
-- [ ] Con un ruolo che non può scrivere un oggetto: scrittura come persona negata, come app riuscita.
-- [ ] Documentare come ottenere una sessione di persona nei test. Se non è possibile, il caso positivo si prova a mano e la regola resta coperta da test unitari.
-- [ ] Commit: `docs: record caller identity findings`
+- [x] Rotta di prova che restituisce `workspaceMemberId` e tenta una lettura con `new CoreApiClient()` e una con `new CoreApiClient({ runAs: 'application' })`.
+- [x] Chiamarla da pulsante, con chiave API, senza autenticazione e da cron.
+- [x] Atteso: persona → id presente; chiave e cron → `null`; senza autenticazione → rifiutata prima della funzione.
+- [x] Con un ruolo che non può scrivere un oggetto: scrittura come persona negata, come app riuscita.
+- [x] Documentare come ottenere una sessione di persona nei test. Se non è possibile, il caso positivo si prova a mano e la regola resta coperta da test unitari.
+- [x] Commit: `docs: record caller identity findings`
 
 **Se fallisce:** le approvazioni passano a un workflow manuale con modulo.
 
