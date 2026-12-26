@@ -137,10 +137,55 @@ jobs:
       - name: Install the app and test it on the server
         run: bun run test:integration
 
+  schema-safety:
+    name: Schema safety
+    needs: [hygiene, types]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The commit main was at before a push covers every commit the push brought.
+      - name: Check out the version to compare against
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          path: base
+          persist-credentials: false
+      - name: Set up the toolchain
+        id: setup
+        uses: ./.github/actions/setup
+        with:
+          projects: twenty
+      - name: Start a Twenty test server
+        env:
+          TWENTY_VERSION: ${{ steps.setup.outputs.twenty-version }}
+        run: twenty local start "$TWENTY_VERSION" --test
+      - name: Read the address and the public key of the test server
+        run: |
+          bun --eval '
+            const { testServer } = await import("./apps/twenty/src/__tests__/server.ts");
+            console.log("TWENTY_API_URL=" + testServer.apiUrl);
+            console.log("TWENTY_API_KEY=" + testServer.apiKey);
+          ' >> "$GITHUB_ENV"
+      # A comparison version without the app fails here: there is nothing to plan against.
+      - name: Install the version to compare against
+        working-directory: base/apps/twenty
+        run: |
+          corepack yarn install --immutable
+          twenty app apply --create --yes
+      # A failed plan reaches the script too, which reports its error and fails.
+      - name: Reject deletions nobody approved
+        run: |
+          twenty app plan --path apps/twenty --prune --json |
+            bun tooling/scripts/ci/schema-deletions.ts -
+
   test-and-build:
     # The main branch ruleset requires this check; keep its exact name.
     name: Test and build
-    needs: [hygiene, types, unit, twenty, landing, integration]
+    needs: [hygiene, types, unit, twenty, landing, integration, schema-safety]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20

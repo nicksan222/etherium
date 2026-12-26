@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "app plan",
+  "target": { "apiUrl": "http://localhost:2021", "source": "environment" },
+  "error": {
+    "code": "GRAPHQL_ERROR",
+    "message": "Validation failed for 1 fieldMetadata",
+    "details": {
+      "status": 200,
+      "headers": { "content-type": "application/json; charset=utf-8" },
+      "errors": [
+        {
+          "message": "Validation errors occurred while syncing application manifest metadata",
+          "path": null,
+          "code": "METADATA_VALIDATION_FAILED"
+        }
+      ],
+      "data": null,
+      "validationErrors": [
+        {
+          "metadataName": "fieldMetadata",
+          "entityLabel": "f2a7c9bf-dff2-448a-bfcc-ae26a21e8b9b",
+          "code": "NON_UPDATABLE_PROPERTY_DIVERGENCE",
+          "userFriendlyMessage": "Property type cannot be updated",
+          "message": "fieldMetadata property \"type\" cannot be updated"
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "app plan",
+  "target": { "apiUrl": "http://localhost:2021", "source": "environment" },
+  "data": {
+    "app": { "path": "/mnt/apps/twenty", "name": "event-platform-twenty" },
+    "sdk": { "version": "2.75.0" },
+    "application": {
+      "universalIdentifier": "5d5c6392-b27f-4403-bbf8-57d601fd0bfd",
+      "name": "event-platform-twenty",
+      "displayName": "Eventi"
+    },
+    "contentHash": "5a41b7ee2b4b86ef59be2db6346be54b24c96ac89ccba472410f7eab9cb2102f",
+    "plan": true,
+    "inferDeletionFromMissingEntities": true,
+    "actions": [
+      {
+        "type": "delete",
+        "metadataName": "fieldMetadataOption",
+        "universalIdentifier": "44d8511f-d692-495c-80e7-fac586bf287e",
+        "flatEntity": {
+          "universalIdentifier": "44d8511f-d692-495c-80e7-fac586bf287e",
+          "value": "BROKEN",
+          "label": "Broken",
+          "color": "red",
+          "description": null,
+          "position": 1,
+          "isActive": true,
+          "overrides": null,
+          "createdAt": "2026-12-26T17:34:51.215Z",
+          "updatedAt": "2026-12-26T17:34:51.215Z",
+          "applicationUniversalIdentifier": "5d5c6392-b27f-4403-bbf8-57d601fd0bfd",
+          "fieldMetadataUniversalIdentifier": "f36b608e-db6f-43c0-8132-3163a83ecab1"
+        }
+      },
+      {
+        "type": "update",
+        "metadataName": "fieldMetadata",
+        "universalIdentifier": "f36b608e-db6f-43c0-8132-3163a83ecab1",
+        "update": {
+          "options": [
+            {
+              "color": "green",
+              "id": "b94648fe-3a3b-4766-ab2b-b25f02e16ff1",
+              "label": "Available",
+              "position": 0,
+              "value": "AVAILABLE"
+            }
+          ]
+        },
+        "flatEntity": {
+          "id": "01a2b36b-6bd3-72f3-a7b8-606d88a19792",
+          "workspaceId": "20202020-1c25-4d02-bf25-6aeccf7ea419",
+          "applicationId": "1cf03f2e-d435-4a95-9fe7-2555673b3835",
+          "universalIdentifier": "f36b608e-db6f-43c0-8132-3163a83ecab1",
+          "isSystemSideEffect": false,
+          "defaultValue": "'AVAILABLE'",
+          "description": null,
+          "icon": null,
+          "isActive": true,
+          "isLabelSyncedWithName": false,
+          "isUnique": false,
+          "isSearchable": false,
+          "isAuditLogged": true,
+          "label": "Status",
+          "name": "status",
+          "options": [
+            {
+              "color": "green",
+              "id": "b94648fe-3a3b-4766-ab2b-b25f02e16ff1",
+              "label": "Available",
+              "position": 0,
+              "value": "AVAILABLE"
+            }
+          ],
+          "overrides": null,
+          "settings": null,
+          "formula": null,
+          "objectMetadataId": "01a2b36b-6bd3-72f3-a7b8-5794731a7788",
+          "type": "SELECT",
+          "isSystem": false,
+          "isUIEditable": true,
+          "disabledFieldPermissionActions": null,
+          "isNullable": true,
+          "relationTargetFieldMetadataId": null,
+          "relationTargetObjectMetadataId": null,
+          "morphId": null,
+          "createdAt": "2026-12-26T17:34:51.215Z",
+          "updatedAt": "2026-12-26T17:34:51.215Z",
+          "applicationUniversalIdentifier": "5d5c6392-b27f-4403-bbf8-57d601fd0bfd",
+          "objectMetadataUniversalIdentifier": "4300a9a7-c0c1-4cd3-a3b4-8bd70bd72ebd",
+          "relationTargetFieldMetadataUniversalIdentifier": null,
+          "relationTargetObjectMetadataUniversalIdentifier": null,
+          "kanbanAggregateOperationViewIds": [],
+          "calendarViewIds": [],
+          "calendarEndViewIds": [],
+          "mainGroupByFieldMetadataViewIds": [],
+          "viewFieldIds": [
+            "01a2b36b-6bd3-72f3-a7b9-8eb5a75528e5",
+            "01a2b36b-6bd3-72f3-a7b9-91d8b01f405d"
+          ],
+          "viewFilterIds": [],
+          "fieldPermissionIds": [],
+          "viewFieldUniversalIdentifiers": [
+            "25c3af52-02d5-5b3f-ba4b-9d9a27df5225",
+            "8be22c7f-f4d1-529d-b347-45cfd12b6f85"
+          ],
+          "viewFilterUniversalIdentifiers": [],
+          "kanbanAggregateOperationViewUniversalIdentifiers": [],
+          "calendarViewUniversalIdentifiers": [],
+          "calendarEndViewUniversalIdentifiers": [],
+          "mainGroupByFieldMetadataViewUniversalIdentifiers": [],
+          "viewSortIds": [],
+          "viewSortUniversalIdentifiers": [],
+          "searchFieldMetadataIds": [],
+          "rowLevelPermissionPredicateIds": [],
+          "rowLevelPermissionPredicateUniversalIdentifiers": [],
+          "relationRowLevelPermissionPredicateIds": [],
+          "relationRowLevelPermissionPredicateUniversalIdentifiers": [],
+          "workspaceMemberRowLevelPermissionPredicateIds": [],
+          "workspaceMemberRowLevelPermissionPredicateUniversalIdentifiers": [],
+          "fieldMetadataOptionIds": [
+            "01a2b36b-6bd3-72f3-a7b9-08117369c519",
+            "01a2b36b-6bd3-72f3-a7b9-0e0055ec3197"
+          ],
+          "fieldMetadataOptionUniversalIdentifiers": [
+            "b94648fe-3a3b-4766-ab2b-b25f02e16ff1",
+            "44d8511f-d692-495c-80e7-fac586bf287e"
+          ],
+          "searchFieldMetadataUniversalIdentifiers": [],
+          "fieldPermissionUniversalIdentifiers": [],
+          "universalSettings": null
+        },
+        "diff": {
+          "options": {
+            "before": [
+              {
+                "id": "b94648fe-3a3b-4766-ab2b-b25f02e16ff1",
+                "value": "AVAILABLE",
+                "label": "Available",
+                "position": 0,
+                "color": "green"
+              },
+              {
+                "id": "44d8511f-d692-495c-80e7-fac586bf287e",
+                "value": "BROKEN",
+                "label": "Broken",
+                "position": 1,
+                "color": "red"
+              }
+            ],
+            "after": [
+              {
+                "color": "green",
+                "id": "b94648fe-3a3b-4766-ab2b-b25f02e16ff1",
+                "label": "Available",
+                "position": 0,
+                "value": "AVAILABLE"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "summary": { "create": 0, "update": 1, "delete": 1, "destructive": 0, "cascaded": 0 },
+    "diagnostics": [],
+    "durationMilliseconds": 2679
+  },
+  "warnings": []
+}
