@@ -2,7 +2,7 @@
 
 > **Per gli agenti:** eseguire con `superpowers:subagent-driven-development` o `superpowers:executing-plans`, un compito alla volta. Le caselle `- [ ]` tracciano l'avanzamento.
 
-> **Aggiornamento del 26 dicembre 2026:** su richiesta di Nicholas la radice usa Bun 1.4.4 al posto di Yarn, come study, e il lavoro va direttamente su `main`. Dove il piano dice `yarn …` alla radice, vale `bun run …`. Yarn resta solo per installare `apps/twenty`, perché la CLI di Twenty pretende il suo `yarn.lock`.
+> **Aggiornamento del 26 dicembre 2026:** su richiesta di Nicholas la radice usa Bun 1.4.4 al posto di Yarn, come study, e il lavoro va direttamente su `main`. Dove il piano dice `yarn …` alla radice, vale `bun run …`. Yarn resta solo per installare `apps/twenty`, perché la CLI di Twenty pretende il suo `yarn.lock`. Le eliminazioni di schema si approvano nella descrizione della PR, non in `approved-deletions.json`. In CI il server parte con `twenty local start`, lo stesso comando che si usa in locale, invece dell'azione `spawn-twenty-app-dev-test`. `docs/spec.md` e `docs/implementation.md` non sono ancora nella repo.
 
 **Obiettivo:** una repo vuota di funzionalità in cui un errore di forma, un test debole o un'eliminazione di schema non possono arrivare in `main`.
 
@@ -185,19 +185,19 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 
 **Produce:** dalla radice `yarn format`, `lint`, `typecheck`, `test`, `test:coverage`, `test:integration`, `build`, `check`; `checkPrerequisites(found: Versions, required: Versions): string[]`.
 
-- [ ] `npm install -g twenty@2.75.0`, poi `twenty app init event-platform-twenty --path apps/twenty --display-name "Eventi" --description "Gestione eventi"`.
-- [ ] In `apps/twenty` eliminare `.github`, `.oxlintrc.json`, `vitest.config.ts`, `vitest.unit.config.ts`, `AGENTS.md`, `CLAUDE.md` (contenuto unito a quello della radice), la pagina di benvenuto con layout, menu e identificativi. Togliere `oxlint`, `vitest` e `vite-tsconfig-paths`. `"private": true`, `"type": "module"`, `"license": "UNLICENSED"`. Tenere `yarn.lock` e `.yarnrc.yml`.
-- [ ] Radice: `"private": true`, `"workspaces": ["packages/*", "tooling"]`, `yarn@4.18.1`, `nodeLinker: node-modules`. Versioni esatte: `vite-plus` 1.4.0, `vitest` e `@vitest/coverage-v8` 5.0.5, `@stylistic/eslint-plugin` 5.10.0, `fallow` 3.38.0. `"resolutions": { "vitest": "5.0.5" }`.
-- [ ] `prerequisites.ts --install` esegue `yarn install --immutable` alla radice e in `apps/twenty`, usando solo moduli di Node. In `AGENTS.md` spiegare perché i lockfile sono due.
-- [ ] Gli script della radice entrano nell'app con `(cd apps/twenty && yarn …)`: `yarn --cwd` non funziona dentro uno script.
-- [ ] `fmt.ts` da study: LF, 100 colonne, virgolette singole, nessuna virgola finale, import ordinati. `lint.ts`: le regole native elencate sopra, `reportUnusedDisableDirectives: 'error'`.
-- [ ] `vite.config.ts` alla radice: `fmt`, `lint`, alias `src` verso `apps/twenty/src`, test in `apps/**/*.test.ts` e `tooling/**/*.test.ts`.
-- [ ] `apps/twenty/tsconfig.json` include solo `src` senza test; `tsconfig.spec.json` aggiunge i test; `tsconfig.json` alla radice copre `vite.config.ts` e `tooling`. Attivi `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`.
-- [ ] Test di `checkPrerequisites`: versioni giuste → `[]`; Node 22 → un messaggio con versione trovata e richiesta; `twenty` assente → un messaggio con il comando di installazione; `apps/twenty/node_modules` mancante → un messaggio con il comando `--install`.
-- [ ] `check` esegue in ordine: prerequisiti, `lint`, `typecheck`, `test:coverage`, `build`.
-- [ ] `AGENTS.md`: tabella di app e pacchetti come in study, vincoli globali, «Come si lavora» del piano di implementazione, comandi. `CLAUDE.md` contiene solo `@AGENTS.md`.
-- [ ] Da un clone pulito eseguire `node tooling/scripts/prerequisites.ts --install && yarn check`. Atteso: uscita 0 e «Nothing was uploaded».
-- [ ] Commit: `chore: scaffold monorepo with twenty app`
+- [x] `npm install -g twenty@2.75.0`, poi `twenty app init event-platform-twenty --path apps/twenty --display-name "Eventi" --description "Gestione eventi"`.
+- [x] In `apps/twenty` eliminare `.github`, `.oxlintrc.json`, `vitest.config.ts`, `vitest.unit.config.ts`, `AGENTS.md`, `CLAUDE.md` (contenuto unito a quello della radice), la pagina di benvenuto con layout, menu e identificativi. Togliere `oxlint`, `vitest` e `vite-tsconfig-paths`. `"private": true`, `"type": "module"`, `"license": "UNLICENSED"`. Tenere `yarn.lock` e `.yarnrc.yml`.
+- [x] Radice: `"private": true`, `"workspaces": ["packages/*", "tooling"]`, `yarn@4.18.1`, `nodeLinker: node-modules`. Versioni esatte: `vite-plus` 1.4.0, `vitest` e `@vitest/coverage-v8` 5.0.5, `@stylistic/eslint-plugin` 5.10.0, `fallow` 3.38.0. `"resolutions": { "vitest": "5.0.5" }`.
+- [x] `prerequisites.ts --install` esegue `yarn install --immutable` alla radice e in `apps/twenty`, usando solo moduli di Node. In `AGENTS.md` spiegare perché i lockfile sono due.
+- [x] Gli script della radice entrano nell'app con `(cd apps/twenty && yarn …)`: `yarn --cwd` non funziona dentro uno script.
+- [x] `fmt.ts` da study: LF, 100 colonne, virgolette singole, nessuna virgola finale, import ordinati. `lint.ts`: le regole native elencate sopra, `reportUnusedDisableDirectives: 'error'`.
+- [x] `vite.config.ts` alla radice: `fmt`, `lint`, alias `src` verso `apps/twenty/src`, test in `apps/**/*.test.ts` e `tooling/**/*.test.ts`.
+- [x] `apps/twenty/tsconfig.json` include solo `src` senza test; `tsconfig.spec.json` aggiunge i test; `tsconfig.json` alla radice copre `vite.config.ts` e `tooling`. Attivi `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`.
+- [x] Test di `checkPrerequisites`: versioni giuste → `[]`; Node 22 → un messaggio con versione trovata e richiesta; `twenty` assente → un messaggio con il comando di installazione; `apps/twenty/node_modules` mancante → un messaggio con il comando `--install`.
+- [x] `check` esegue in ordine: prerequisiti, `lint`, `typecheck`, `test:coverage`, `build`.
+- [x] `AGENTS.md`: tabella di app e pacchetti come in study, vincoli globali, «Come si lavora» del piano di implementazione, comandi. `CLAUDE.md` contiene solo `@AGENTS.md`.
+- [x] Da un clone pulito eseguire `node tooling/scripts/prerequisites.ts --install && yarn check`. Atteso: uscita 0 e «Nothing was uploaded».
+- [x] Commit: `chore: scaffold monorepo with twenty app`
 
 **Da controllare:** da un clone pulito, il README porta a `yarn check` verde.
 
@@ -207,13 +207,13 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 
 **Produce:** workspace `@events/landing` con `dev`, `check`, `build`; dalla radice `yarn landing`.
 
-- [ ] Aggiungere `apps/landing` ai `workspaces` della radice. Dipendenze: `astro` 7.5.3; sviluppo `@astrojs/check` 0.9.12 e `typescript` 5.9.3. Nessuna integrazione, nessun framework UI, uscita statica.
-- [ ] `astro.config.ts`: `trailingSlash: 'always'`, `devToolbar: { enabled: false }`. `site` si aggiunge quando c'è il dominio. `imports`: `"#landing/*": "./src/*"`.
-- [ ] `tsconfig.json` estende `astro/tsconfigs/strict`.
-- [ ] `Base.astro` riceve `title: string`, imposta `lang="it"`, viewport e `<meta name="robots" content="noindex" />`. `index.astro` contiene solo il titolo «Eventi»: nessun testo di marketing inventato.
-- [ ] `yarn typecheck` include `astro check`, `yarn build` include `astro build`. Telemetria spenta con `ASTRO_TELEMETRY_DISABLED=1`.
-- [ ] Eseguire `yarn check`. Atteso: verde e `apps/landing/dist/index.html` presente, non tracciato da git.
-- [ ] Commit: `chore: scaffold astro landing`
+- [x] Aggiungere `apps/landing` ai `workspaces` della radice. Dipendenze: `astro` 7.5.3; sviluppo `@astrojs/check` 0.9.12 e `typescript` 5.9.3. Nessuna integrazione, nessun framework UI, uscita statica.
+- [x] `astro.config.ts`: `trailingSlash: 'always'`, `devToolbar: { enabled: false }`. `site` si aggiunge quando c'è il dominio. `imports`: `"#landing/*": "./src/*"`.
+- [x] `tsconfig.json` estende `astro/tsconfigs/strict`.
+- [x] `Base.astro` riceve `title: string`, imposta `lang="it"`, viewport e `<meta name="robots" content="noindex" />`. `index.astro` contiene solo il titolo «Eventi»: nessun testo di marketing inventato.
+- [x] `yarn typecheck` include `astro check`, `yarn build` include `astro build`. Telemetria spenta con `ASTRO_TELEMETRY_DISABLED=1`.
+- [x] Eseguire `yarn check`. Atteso: verde e `apps/landing/dist/index.html` presente, non tracciato da git.
+- [x] Commit: `chore: scaffold astro landing`
 
 **Da controllare:** `yarn landing` mostra la pagina; `yarn why vite` mostra la versione di Astro senza forzature.
 
@@ -223,8 +223,8 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 
 **Produce:** `lintRule(rule: string, files: Record<string, string>): string[]`, che lancia l'oxlint vero su file temporanei e restituisce `percorso: messaggio`; `wiringProblems(rules: string[], config: LintConfig, files: string[]): string[]`.
 
-- [ ] Test di `wiringProblems`: regola non attivata, attivata come `warn`, spenta in un `override`, senza test, sconosciuta → un problema ciascuna; tutto a posto → `[]`. Un secondo test la applica alla configurazione vera.
-- [ ] Per ogni regola scrivere prima il test, con almeno un caso ammesso e questi casi rifiutati:
+- [x] Test di `wiringProblems`: regola non attivata, attivata come `warn`, spenta in un `override`, senza test, sconosciuta → un problema ciascuna; tutto a posto → `[]`. Un secondo test la applica alla configurazione vera.
+- [x] Per ogni regola scrivere prima il test, con almeno un caso ammesso e questi casi rifiutati:
 
 | Regola | Rifiutati |
 | --- | --- |
@@ -235,10 +235,10 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 | `domain-purity` | `Date.now()`; `new Date()`; `Math.random()` (ammesso: `new Date(value)`) |
 | `authenticated-routes` | `isAuthRequired` assente, `false` o variabile |
 
-- [ ] Per `source-layout` ed `entity-shape` ripetere un caso con percorso `C:\\repo\\src\\…`, chiamando la regola tramite una funzione pura `sourceFolder(filename: string): string | undefined`.
-- [ ] Ogni regola inizia con il riquadro di study: `@file`, `Prevents`, `Allowed`, `Rejected`.
-- [ ] Eseguire `yarn check`. Atteso: verde, senza eccezioni in `src/`.
-- [ ] Commit, uno per regola: `feat: enforce <regola>`
+- [x] Per `source-layout` ed `entity-shape` ripetere un caso con percorso `C:\\repo\\src\\…`, chiamando la regola tramite una funzione pura `sourceFolder(filename: string): string | undefined`.
+- [x] Ogni regola inizia con il riquadro di study: `@file`, `Prevents`, `Allowed`, `Rejected`.
+- [x] Eseguire `yarn check`. Atteso: verde, senza eccezioni in `src/`.
+- [x] Commit, uno per regola: `feat: enforce <regola>`
 
 **Da controllare:** i messaggi dicono che cosa fare, non solo che cosa è vietato.
 
@@ -246,12 +246,12 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 
 **File:** le sette regole di qualità con i test; `plugin/{architecture-imports,lexical-bindings,syntax,test-owners}.ts`, ridotti a ciò che serve.
 
-- [ ] Copiare i test da study, sostituire i percorsi dei workspace con quelli di questa repo e vederli fallire.
-- [ ] Copiare le regole. Togliere `StudyError`, `@study/*`, Bun e i percorsi dei workspace di study.
-- [ ] `environment`: qui non c'è il catalogo di study. Regola semplice: `process.env` solo nei percorsi ammessi in tabella.
-- [ ] In `lint.ts`, per `src/**/*.integration-test.ts` e `src/__tests__/**`, vietare `vi.mock`, `vi.fn` e `vi.spyOn`. Provare che un `vi.mock` lì fallisce.
-- [ ] Cercare `study` e `Bun` in `tooling/`. Atteso: nessun risultato nel codice.
-- [ ] Commit, uno per regola: `feat: enforce <regola>`
+- [x] Copiare i test da study, sostituire i percorsi dei workspace con quelli di questa repo e vederli fallire.
+- [x] Copiare le regole. Togliere `StudyError`, `@study/*`, Bun e i percorsi dei workspace di study.
+- [x] `environment`: qui non c'è il catalogo di study. Regola semplice: `process.env` solo nei percorsi ammessi in tabella.
+- [x] In `lint.ts`, per `src/**/*.integration-test.ts` e `src/__tests__/**`, vietare `vi.mock`, `vi.fn` e `vi.spyOn`. Provare che un `vi.mock` lì fallisce.
+- [x] Cercare `study` e `Bun` in `tooling/`. Atteso: nessun risultato nel codice.
+- [x] Commit, uno per regola: `feat: enforce <regola>`
 
 **Da controllare:** nella PR, per ogni regola, il link all'originale in study e che cosa è cambiato.
 
@@ -261,11 +261,11 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 
 **Produce:** `architectureProblems(files: ReadonlyMap<string, string>): string[]`; script `architecture:check` e `fallow:check`.
 
-- [ ] Test di `architectureProblems`: stesso UUID in due file → un problema che li nomina entrambi; relazione senza il lato opposto → un problema; `src/domain/x.ts` o `src/commands/x.ts` senza `x.test.ts` accanto → un problema; `apps/twenty/src` che importa un pacchetto assente dal suo `package.json` → un problema, anche se è installato alla radice (test esclusi: usano Vitest della radice); repo vuota → `[]`. Leggere il codice con l'API di TypeScript, non con espressioni regolari.
-- [ ] Coverage v8 con le soglie sopra, `perFile: true` per `src/domain/**`, `include` limitato a `apps/twenty/src/{domain,commands,repositories}/**/*.ts`, report `text`, `json`, `lcov`.
-- [ ] Fallow da study: codice morto, dipendenze, cicli, eccezioni senza motivo o scadute, tutto a `error`. `maxCrap: 30`, `coverage: "coverage/coverage-final.json"`.
-- [ ] Fallow, `workspaces.patterns: ["apps/twenty"]`, come study fa con la sua landing. `framework`: punti di ingresso `application-config.ts`, `default-role.ts`, le cartelle di entità Twenty, `src/__tests__/**`, `tooling/oxc/plugin/index.ts` e gli script.
-- [ ] Fallow, confini con `requireAllFiles: true`:
+- [x] Test di `architectureProblems`: stesso UUID in due file → un problema che li nomina entrambi; relazione senza il lato opposto → un problema; `src/domain/x.ts` o `src/commands/x.ts` senza `x.test.ts` accanto → un problema; `apps/twenty/src` che importa un pacchetto assente dal suo `package.json` → un problema, anche se è installato alla radice (test esclusi: usano Vitest della radice); repo vuota → `[]`. Leggere il codice con l'API di TypeScript, non con espressioni regolari.
+- [x] Coverage v8 con le soglie sopra, `perFile: true` per `src/domain/**`, `include` limitato a `apps/twenty/src/{domain,commands,repositories}/**/*.ts`, report `text`, `json`, `lcov`.
+- [x] Fallow da study: codice morto, dipendenze, cicli, eccezioni senza motivo o scadute, tutto a `error`. `maxCrap: 30`, `coverage: "coverage/coverage-final.json"`.
+- [x] Fallow, `workspaces.patterns: ["apps/twenty"]`, come study fa con la sua landing. `framework`: punti di ingresso `application-config.ts`, `default-role.ts`, le cartelle di entità Twenty, `src/__tests__/**`, `tooling/oxc/plugin/index.ts` e gli script.
+- [x] Fallow, confini con `requireAllFiles: true`:
 
 | Da | Può importare |
 | --- | --- |
@@ -279,10 +279,10 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 | `packages` | `packages` |
 | `tooling` | `tooling` |
 
-- [ ] `maxCrap` alzato solo per `tooling/oxc/**` e `src/__tests__/**`, con `reason`: girano fuori dalla coverage misurata.
-- [ ] `check` diventa: prerequisiti, `lint`, `architecture:check`, `typecheck`, `test:coverage`, `fallow:check`, `build`.
-- [ ] Prova su un ramo temporaneo, con l'output nella PR: file di dominio senza test, export inutilizzato, blocco duplicato, import `domain` → `constants`, import dalla landing verso `apps/twenty`, `astro/config` importato da `apps/twenty`. Attesi: sei fallimenti.
-- [ ] Commit: `feat: check architecture across files`, `feat: enforce coverage and code health`
+- [x] `maxCrap` alzato solo per `tooling/oxc/**` e `src/__tests__/**`, con `reason`: girano fuori dalla coverage misurata.
+- [x] `check` diventa: prerequisiti, `lint`, `architecture:check`, `typecheck`, `test:coverage`, `fallow:check`, `build`.
+- [x] Prova su un ramo temporaneo, con l'output nella PR: file di dominio senza test, export inutilizzato, blocco duplicato, import `domain` → `constants`, import dalla landing verso `apps/twenty`, `astro/config` importato da `apps/twenty`. Attesi: sei fallimenti.
+- [x] Commit: `feat: check architecture across files`, `feat: enforce coverage and code health`
 
 **Da controllare:** le soglie. Alzarle dopo è facile, abbassarle diventa un'abitudine.
 
@@ -301,14 +301,14 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 | `landing` | installa solo la radice, poi `astro build`; conserva `dist` 7 giorni | `hygiene`, `types` |
 | `test-and-build` (`Test and build`) | `node tooling/scripts/ci/required-lanes.ts`, sempre | tutti |
 
-- [ ] Test di `summarize`: tutti `success` → passa; `skipped`, `cancelled`, `failure`, job mancante, job non in elenco → non passa e compare nel riepilogo.
-- [ ] Azione `setup` con ingresso `projects` (`all`, `root`, `twenty`): Node da `.nvmrc`, corepack, cache di Yarn sulla base dei due lockfile, installazione `--immutable`, CLI Twenty 2.75.0 dove serve.
-- [ ] `ubuntu-24.04`, `permissions: contents: read`, 20 minuti al massimo, SHA completi per le azioni. Le PR annullano l'esecuzione precedente, `main` no.
-- [ ] La logica sta negli script con test; le espressioni GitHub passano da `env`, mai dentro `run`.
-- [ ] Dependabot settimanale per npm in `/` e in `/apps/twenty`, e per GitHub Actions. I pacchetti Twenty stanno in un solo gruppo. Merge automatico solo per patch, esclusi Twenty, Vite+, Vitest e Astro.
-- [ ] Modello di PR: Motivation, Approach (con «Also considered»), How to review (con Validation checklist).
+- [x] Test di `summarize`: tutti `success` → passa; `skipped`, `cancelled`, `failure`, job mancante, job non in elenco → non passa e compare nel riepilogo.
+- [x] Azione `setup` con ingresso `projects` (`all`, `root`, `twenty`): Node da `.nvmrc`, corepack, cache di Yarn sulla base dei due lockfile, installazione `--immutable`, CLI Twenty 2.75.0 dove serve.
+- [x] `ubuntu-24.04`, `permissions: contents: read`, 20 minuti al massimo, SHA completi per le azioni. Le PR annullano l'esecuzione precedente, `main` no.
+- [x] La logica sta negli script con test; le espressioni GitHub passano da `env`, mai dentro `run`.
+- [x] Dependabot settimanale per npm in `/` e in `/apps/twenty`, e per GitHub Actions. I pacchetti Twenty stanno in un solo gruppo. Merge automatico solo per patch, esclusi Twenty, Vite+, Vitest e Astro.
+- [x] Modello di PR: Motivation, Approach (con «Also considered»), How to review (con Validation checklist).
 - [ ] Prova con un commit temporaneo: un test rotto blocca la PR. Link nella descrizione, poi annullarlo.
-- [ ] Commit: `ci: gate pull requests on one required check`
+- [x] Commit: `ci: gate pull requests on one required check`
 
 **Da controllare:** nessun workflow di deploy o pubblicazione, nessun segreto.
 
@@ -318,14 +318,14 @@ Sono scritte e provate in prima versione `entity-shape`, `layer-dependencies` (s
 
 **Produce:** `findDeletions(plan: unknown): Deletion[]`, con `Deletion = { type: string; name: string }`; job `integration` e `schema-safety`.
 
-- [ ] In locale, su una macchina con Docker: `twenty local start 2.75.0 --test`, poi `yarn test:integration`. Atteso: app installata, health check riuscito, nota creata ed eliminata.
-- [ ] Job `integration`: istanza con `twentyhq/twenty/.github/actions/spawn-twenty-app-dev-test`, fissata a uno SHA, versione del server 2.75.0. Il formato del tag è da verificare: qui non è stato provato.
-- [ ] Salvare due output reali di `twenty app plan --json`: uno che aggiunge un campo, uno che elimina un oggetto. Il formato non è documentato: si ricava da qui.
-- [ ] Test di `findDeletions`: aggiunta → `[]`; eliminazione → una voce; formato sconosciuto o vuoto → errore.
-- [ ] Job `schema-safety`: installa la versione di `main`, poi `twenty app plan --prune --json` sulla PR. Passano solo le eliminazioni in `approved-deletions.json`, con tipo, nome e motivo.
-- [ ] Aggiungere entrambi i job a `required-lanes.ts`.
+- [x] In locale, su una macchina con Docker: `twenty local start 2.75.0 --test`, poi `yarn test:integration`. Atteso: app installata, health check riuscito, nota creata ed eliminata.
+- [x] Job `integration`: istanza con `twentyhq/twenty/.github/actions/spawn-twenty-app-dev-test`, fissata a uno SHA, versione del server 2.75.0. Il formato del tag è da verificare: qui non è stato provato.
+- [x] Salvare due output reali di `twenty app plan --json`: uno che aggiunge un campo, uno che elimina un oggetto. Il formato non è documentato: si ricava da qui.
+- [x] Test di `findDeletions`: aggiunta → `[]`; eliminazione → una voce; formato sconosciuto o vuoto → errore.
+- [x] Job `schema-safety`: installa la versione di `main`, poi `twenty app plan --prune --json` sulla PR. Passano solo le eliminazioni in `approved-deletions.json`, con tipo, nome e motivo.
+- [x] Aggiungere entrambi i job a `required-lanes.ts`.
 - [ ] Prova con una PR temporanea che elimina un campo: viene bloccata. Link nella descrizione.
-- [ ] Commit: `ci: test installation on a twenty server`, `ci: block unapproved schema deletions`
+- [x] Commit: `ci: test installation on a twenty server`, `ci: block unapproved schema deletions`
 
 **Da controllare, G0:** Nicholas protegge `main` e rende obbligatorio `Test and build`. Da qui parte il compito 4 del piano di implementazione.
 

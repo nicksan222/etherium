@@ -72,12 +72,14 @@ starts with what the rule prevents, allows and rejects.
 | `no-error-message-matching` | Decisions on an error's type or code, not its text                           |
 | `environment`               | `process.env` read in `src/environment.ts` and scripts; never in the landing |
 | `assertion-boundary`        | Vitest only in tests, `node:assert` nowhere                                  |
+| `explained-exceptions`      | The rule and the reason in every `oxlint-disable` comment                    |
 | `test-guard-assertions`     | No early return in a test that would pass without checking anything          |
 
 Tests that run on a Twenty server cannot use mocks.
 
 `tooling/architecture` checks what no single file shows: repeated identifiers, relations with one
-side, domain files and commands without a test, and packages the Twenty app does not declare.
+side, domain files and commands without a test, packages the Twenty app does not declare, and the
+place, name and environment reads of `.astro` files.
 `tooling/fallow.jsonc` rejects dead code, cycles, imports across the table above, duplicated blocks
 and functions over cyclomatic 10, cognitive 15, 60 lines or CRAP 30.
 
@@ -86,14 +88,17 @@ and functions over cyclomatic 10, cognitive 15, 60 lines or CRAP 30.
 | Each file in `src/domain`                        | 100%                         | 95%      |
 | `domain`, `commands` and `repositories` together | 90%                          | 85%      |
 
-Oxlint reads only the TypeScript of `.astro` files, and oxfmt does not format them. Their HTML and
-accessibility are up to review.
+Oxfmt does not format `.astro` files. Their HTML and accessibility are up to review.
 
 ## Deleting part of the schema
 
 CI plans every change against the version it would replace and rejects a deletion nobody approved.
-To approve one, add its type, name and reason to `apps/twenty/approved-deletions.json`; the failed
-check prints the entry to copy. Remove approvals already used when you next delete something.
+To approve one, add a line to the pull request description and run the failed job again. The error
+prints the line, so only the reason is left to write:
+
+```text
+Deletes fieldMetadata rentalItem.price: replaced by the price list.
+```
 
 ## How to work
 
