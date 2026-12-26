@@ -41,6 +41,60 @@ fails with `yarn.lock not found`. So `apps/twenty` is a separate project, and
 8. Use Bun and Web APIs in `tooling`, and run Vite+ with `bun --bun vp` so its workers run in Bun.
    App code runs on Twenty's Node server and in its browser sandbox, so it never uses Bun.
 
+## Where code goes
+
+| Folder in `apps/twenty/src`                | May import                                                           |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| `domain`, `constants`                      | Only itself; `domain` also `createHash` from `node:crypto`           |
+| `repositories`                             | `domain` and the typed Twenty clients                                |
+| `commands`                                 | `domain`, `repositories`                                             |
+| `front-components`                         | `domain`, `constants`, `twenty-client-sdk/rest`                      |
+| Entity folders such as `objects`, `fields` | `constants`, `domain`, `repositories`, `commands` and other entities |
+
+Folders appear with their first real file; the rules, thresholds and boundaries already know them.
+
+## What the checks enforce
+
+The `events/…` rules are in `tooling/oxc/plugin/rules`, one file and one test each. Every file
+starts with what the rule prevents, allows and rejects.
+
+| Rule                        | What it asks for                                                             |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| `source-layout`             | Known folders, kebab-case files, no `utils` and no re-exporting `index.ts`   |
+| `entity-shape`              | One `export default defineX({ … })` per file, in the folder of that entity   |
+| `stable-identifiers`        | UUID v4 literals or constants from `src/constants`, never generated          |
+| `layer-dependencies`        | A domain without outside imports; Twenty clients only in `repositories`      |
+| `domain-purity`             | Time, random values and network results passed into the domain as arguments  |
+| `authenticated-routes`      | `isAuthRequired: true` on every HTTP route                                   |
+| `no-double-assertion`       | No `x as unknown as Y`                                                       |
+| `no-deep-relative-imports`  | `src/…`, `#landing/…` or `#tooling/…` instead of `../../`                    |
+| `preserve-error-cause`      | The caught error as `cause` of the new one                                   |
+| `no-error-message-matching` | Decisions on an error's type or code, not its text                           |
+| `environment`               | `process.env` read in `src/environment.ts` and scripts; never in the landing |
+| `assertion-boundary`        | Vitest only in tests, `node:assert` nowhere                                  |
+| `test-guard-assertions`     | No early return in a test that would pass without checking anything          |
+
+Tests that run on a Twenty server cannot use mocks.
+
+`tooling/architecture` checks what no single file shows: repeated identifiers, relations with one
+side, domain files and commands without a test, and packages the Twenty app does not declare.
+`tooling/fallow.jsonc` rejects dead code, cycles, imports across the table above, duplicated blocks
+and functions over cyclomatic 10, cognitive 15, 60 lines or CRAP 30.
+
+| Coverage                                         | Lines, functions, statements | Branches |
+| ------------------------------------------------ | ---------------------------- | -------- |
+| Each file in `src/domain`                        | 100%                         | 95%      |
+| `domain`, `commands` and `repositories` together | 90%                          | 85%      |
+
+Oxlint reads only the TypeScript of `.astro` files, and oxfmt does not format them. Their HTML and
+accessibility are up to review.
+
+## Deleting part of the schema
+
+CI plans every change against the version it would replace and rejects a deletion nobody approved.
+To approve one, add its type, name and reason to `apps/twenty/approved-deletions.json`; the failed
+check prints the entry to copy. Remove approvals already used when you next delete something.
+
 ## How to work
 
 1. Read the task in `docs/` and the code it touches before changing anything.
@@ -49,17 +103,19 @@ fails with `yarn.lock not found`. So `apps/twenty` is a separate project, and
 
 ## Commands
 
-| Command                    | What it does                                               |
-| -------------------------- | ---------------------------------------------------------- |
-| `bun run check:setup`      | Installs both lockfiles                                    |
-| `bun run check`            | Every check CI runs that needs no server                   |
-| `bun run format`           | Formats the repository                                     |
-| `bun run lint`             | Formatting and lint                                        |
-| `bun run typecheck`        | Types of the apps and of `tooling`                         |
-| `bun run test`             | Unit tests; `bun run test:coverage` also measures coverage |
-| `bun run test:integration` | Installs the app on the local Twenty test server           |
-| `bun run landing`          | Serves the public site while you edit it                   |
-| `bun run build`            | Builds the apps and uploads nothing                        |
+| Command                      | What it does                                                              |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `bun run check:setup`        | Installs both lockfiles                                                   |
+| `bun run check`              | Every check CI runs that needs no server                                  |
+| `bun run format`             | Formats the repository                                                    |
+| `bun run lint`               | Formatting and lint                                                       |
+| `bun run architecture:check` | Checks that span several files                                            |
+| `bun run typecheck`          | Types of the apps and of `tooling`                                        |
+| `bun run test`               | Unit tests; `bun run test:coverage` also measures coverage                |
+| `bun run test:integration`   | Installs the app on the local Twenty test server                          |
+| `bun run landing`            | Serves the public site while you edit it                                  |
+| `bun run fallow:check`       | Dead code, boundaries, duplicates and complexity; reads the last coverage |
+| `bun run build`              | Builds the apps and uploads nothing                                       |
 
 Vitest is imported from `vite-plus/test`. Its version is fixed by an override in `package.json`,
 because mixing it with the Vitest 4 of Twenty's template breaks coverage.
