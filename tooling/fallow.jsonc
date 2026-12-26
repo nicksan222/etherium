@@ -1,12 +1,14 @@
 {
   "$schema": "../node_modules/fallow/schema.json",
-  "minimumVersion": "3.38.0",
+  "minimumVersion": "3.59.1",
   // Not a root workspace: without this Fallow reports every Twenty entity as unused.
   "workspaces": {
     "patterns": ["apps/twenty"]
   },
-  // Twenty gives these to front components; see frontComponentSharedDependencies.
-  "ignoreDependencies": ["react", "react-dom"],
+  // Twenty gives this to front components; see frontComponentSharedDependencies.
+  "ignoreDependencies": ["react-dom"],
+  // The Twenty CLI, installed globally: `check:setup` and the CI setup action provide it.
+  "ignoreBinaries": ["twenty"],
   // Exports of private workspaces must have a real consumer.
   "includeEntryExports": true,
   "failOnParseError": true,

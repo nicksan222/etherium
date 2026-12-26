@@ -9,7 +9,7 @@
  * `DESCRIPTION` holds the description of the pull request, where a line approves one deletion:
  * `Deletes fieldMetadata rentalItem.price: replaced by the price list.`
  */
-export type Deletion = { type: string; name: string };
+type Deletion = { type: string; name: string };
 
 type Json = Readonly<Record<string, unknown>>;
 
