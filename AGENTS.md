@@ -51,6 +51,7 @@ fails with `yarn.lock not found`. So `apps/twenty` is a separate project, and
 | `front-components`                         | `domain`, `constants`, `twenty-client-sdk/rest`                      |
 | Entity folders such as `objects`, `fields` | `constants`, `domain`, `repositories`, `commands` and other entities |
 
+Hooks and React components that several front components use go in `front-components/shared`.
 Folders appear with their first real file; the rules, thresholds and boundaries already know them.
 
 ## What the checks enforce
@@ -99,6 +100,13 @@ prints the line, so only the reason is left to write:
 ```text
 Deletes fieldMetadata rentalItem.price: replaced by the price list.
 ```
+
+## Before the first repository for our own objects
+
+`twenty-client-sdk/core` is installed knowing only Twenty's standard objects. The CLI regenerates it
+after `app apply`, so a query for one of our objects typechecks on your machine and fails in CI. The
+pull request with the first one must commit the schema and regenerate the client from it, with
+`replaceCoreClient` of `twenty-client-sdk/generate`, in `check:setup` and in the CI setup action.
 
 ## How to work
 
