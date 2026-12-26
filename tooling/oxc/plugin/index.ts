@@ -1,5 +1,6 @@
 import { definePlugin } from 'vite-plus/lint/plugins';
 
+import assertionBoundary from './rules/assertion-boundary.ts';
 import authenticatedRoutes from './rules/authenticated-routes.ts';
 import domainPurity from './rules/domain-purity.ts';
 import entityShape from './rules/entity-shape.ts';
@@ -15,6 +16,7 @@ import stableIdentifiers from './rules/stable-identifiers.ts';
 export default definePlugin({
   meta: { name: 'events' },
   rules: {
+    'assertion-boundary': assertionBoundary,
     'authenticated-routes': authenticatedRoutes,
     'domain-purity': domainPurity,
     'entity-shape': entityShape,

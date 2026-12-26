@@ -51,6 +51,7 @@ export const lint = {
     'events/preserve-error-cause': 'error',
     'events/no-error-message-matching': 'error',
     'events/environment': 'error',
+    'events/assertion-boundary': 'error',
 
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
