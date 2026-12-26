@@ -470,6 +470,29 @@ enum MessageParticipantRoleEnum {
   TO
 }
 
+enum OpportunityLeadSourceEnum {
+  """Email"""
+  EMAIL
+
+  """Fiera"""
+  FAIR
+
+  """Altro"""
+  OTHER
+
+  """Telefono"""
+  PHONE
+
+  """Passaparola"""
+  REFERRAL
+
+  """Social"""
+  SOCIAL
+
+  """Sito"""
+  WEBSITE
+}
+
 """Opportunity stage"""
 enum OpportunityStageEnum {
   """Customer"""
@@ -25280,7 +25303,7 @@ input NoteWhereUniqueInput {
 }
 
 input OpportunityConnectInput {
-  """Find a opportunity record based on its unique fields: id"""
+  """Find a opportunity record based on its unique fields: id or sourceKey"""
   where: OpportunityWhereUniqueInput
 }
 
@@ -25288,6 +25311,8 @@ input OpportunityConnectInput {
 input OpportunityCreateInput {
   """Opportunity amount"""
   amount: CurrencyCreateInput
+
+  clientBudget: CurrencyCreateInput
 
   """Opportunity close date"""
   closeDate: DateTime
@@ -25307,12 +25332,24 @@ input OpportunityCreateInput {
   """Date when the record was deleted"""
   deletedAt: DateTime
 
+  eventDate: Date
+
   eventProject: EventProjectRelationInput
 
   eventProjectId: ID
 
+  eventType: String
+
+  expectedGuests: Float
+
+  heardAboutUs: String
+
   """ID"""
   id: ID
+
+  leadCampaign: String
+
+  leadSource: OpportunityLeadSourceEnum
 
   """The opportunity name"""
   name: String
@@ -25335,6 +25372,9 @@ input OpportunityCreateInput {
   """Field used for full-text search"""
   searchVector: TSVector
 
+  """Una sola trattativa per ogni email"""
+  sourceKey: String
+
   """Opportunity stage"""
   stage: OpportunityStageEnum
 
@@ -25351,6 +25391,8 @@ input OpportunityFilterInput {
   amount: CurrencyFilterInput
 
   and: [OpportunityFilterInput]
+
+  clientBudget: CurrencyFilterInput
 
   """Opportunity close date"""
   closeDate: DateTimeFilter
@@ -25370,13 +25412,25 @@ input OpportunityFilterInput {
   """Date when the record was deleted"""
   deletedAt: DateTimeFilter
 
+  eventDate: DateFilter
+
   """Filter on fields of the related eventProject"""
   eventProject: EventProjectFilterInput
 
   eventProjectId: UUIDFilter
 
+  eventType: StringFilter
+
+  expectedGuests: FloatFilter
+
+  heardAboutUs: StringFilter
+
   """ID"""
   id: UUIDFilter
+
+  leadCampaign: StringFilter
+
+  leadSource: OpportunityLeadSourceEnumFilter
 
   """The opportunity name"""
   name: StringFilter
@@ -25403,6 +25457,9 @@ input OpportunityFilterInput {
   """Field used for full-text search"""
   searchVector: TSVectorFilter
 
+  """Una sola trattativa per ogni email"""
+  sourceKey: StringFilter
+
   """Opportunity stage"""
   stage: OpportunityStageEnumFilter
 
@@ -25418,6 +25475,8 @@ input OpportunityGroupByInput {
   """Opportunity amount"""
   amount: CurrencyGroupByInput
 
+  clientBudget: CurrencyGroupByInput
+
   """Opportunity close date"""
   closeDate: GroupByDateGranularityInput
 
@@ -25430,8 +25489,20 @@ input OpportunityGroupByInput {
   """The creator of the record"""
   createdBy: ActorGroupByInput
 
+  eventDate: GroupByDateGranularityInput
+
   """Group by fields of the related eventProject"""
   eventProject: EventProjectGroupByInput
+
+  eventType: Boolean
+
+  expectedGuests: Boolean
+
+  heardAboutUs: Boolean
+
+  leadCampaign: Boolean
+
+  leadSource: Boolean
 
   """The opportunity name"""
   name: Boolean
@@ -25441,6 +25512,9 @@ input OpportunityGroupByInput {
 
   """Group by fields of the related person"""
   pointOfContact: PersonGroupByInput
+
+  """Una sola trattativa per ogni email"""
+  sourceKey: Boolean
 
   """Opportunity stage"""
   stage: Boolean
@@ -25452,10 +25526,34 @@ input OpportunityGroupByInput {
   updatedBy: ActorGroupByInput
 }
 
+input OpportunityLeadSourceEnumFilter {
+  containsAny: [OpportunityLeadSourceEnum]
+
+  eq: OpportunityLeadSourceEnum
+
+  gt: OpportunityLeadSourceEnum
+
+  gte: OpportunityLeadSourceEnum
+
+  in: [OpportunityLeadSourceEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: OpportunityLeadSourceEnum
+
+  lte: OpportunityLeadSourceEnum
+
+  neq: OpportunityLeadSourceEnum
+}
+
 """An opportunity"""
 input OpportunityOrderByInput {
   """Opportunity amount"""
   amount: CurrencyOrderByInput
+
+  clientBudget: CurrencyOrderByInput
 
   """Opportunity close date"""
   closeDate: OrderByDirection
@@ -25475,13 +25573,25 @@ input OpportunityOrderByInput {
   """Date when the record was deleted"""
   deletedAt: OrderByDirection
 
+  eventDate: OrderByDirection
+
   """Order by fields of the related eventProject"""
   eventProject: EventProjectOrderByInput
 
   eventProjectId: OrderByDirection
 
+  eventType: OrderByDirection
+
+  expectedGuests: OrderByDirection
+
+  heardAboutUs: OrderByDirection
+
   """ID"""
   id: OrderByDirection
+
+  leadCampaign: OrderByDirection
+
+  leadSource: OrderByDirection
 
   """The opportunity name"""
   name: OrderByDirection
@@ -25504,6 +25614,9 @@ input OpportunityOrderByInput {
   """Field used for full-text search"""
   searchVector: OrderByDirection
 
+  """Una sola trattativa per ogni email"""
+  sourceKey: OrderByDirection
+
   """Opportunity stage"""
   stage: OrderByDirection
 
@@ -25519,6 +25632,12 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Average amount contained in the field amount"""
   avgAmountAmountMicros: OrderByDirection
 
+  """Average amount contained in the field clientBudget"""
+  avgClientBudgetAmountMicros: OrderByDirection
+
+  """Average amount contained in the field expectedGuests"""
+  avgExpectedGuests: OrderByDirection
+
   """Order by fields of the related company"""
   company: CompanyOrderByInput
 
@@ -25527,6 +25646,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
 
   """Number of empty values for amount"""
   countEmptyAmount: OrderByDirection
+
+  """Number of empty values for clientBudget"""
+  countEmptyClientBudget: OrderByDirection
 
   """Number of empty values for closeDate"""
   countEmptyCloseDate: OrderByDirection
@@ -25540,8 +25662,26 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Number of empty values for deletedAt"""
   countEmptyDeletedAt: OrderByDirection
 
+  """Number of empty values for eventDate"""
+  countEmptyEventDate: OrderByDirection
+
+  """Number of empty values for eventType"""
+  countEmptyEventType: OrderByDirection
+
+  """Number of empty values for expectedGuests"""
+  countEmptyExpectedGuests: OrderByDirection
+
+  """Number of empty values for heardAboutUs"""
+  countEmptyHeardAboutUs: OrderByDirection
+
   """Number of empty values for id"""
   countEmptyId: OrderByDirection
+
+  """Number of empty values for leadCampaign"""
+  countEmptyLeadCampaign: OrderByDirection
+
+  """Number of empty values for leadSource"""
+  countEmptyLeadSource: OrderByDirection
 
   """Number of empty values for name"""
   countEmptyName: OrderByDirection
@@ -25551,6 +25691,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
 
   """Number of empty values for searchVector"""
   countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: OrderByDirection
 
   """Number of empty values for stage"""
   countEmptyStage: OrderByDirection
@@ -25564,6 +25707,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Number of non-empty values for amount"""
   countNotEmptyAmount: OrderByDirection
 
+  """Number of non-empty values for clientBudget"""
+  countNotEmptyClientBudget: OrderByDirection
+
   """Number of non-empty values for closeDate"""
   countNotEmptyCloseDate: OrderByDirection
 
@@ -25576,8 +25722,26 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Number of non-empty values for deletedAt"""
   countNotEmptyDeletedAt: OrderByDirection
 
+  """Number of non-empty values for eventDate"""
+  countNotEmptyEventDate: OrderByDirection
+
+  """Number of non-empty values for eventType"""
+  countNotEmptyEventType: OrderByDirection
+
+  """Number of non-empty values for expectedGuests"""
+  countNotEmptyExpectedGuests: OrderByDirection
+
+  """Number of non-empty values for heardAboutUs"""
+  countNotEmptyHeardAboutUs: OrderByDirection
+
   """Number of non-empty values for id"""
   countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for leadCampaign"""
+  countNotEmptyLeadCampaign: OrderByDirection
+
+  """Number of non-empty values for leadSource"""
+  countNotEmptyLeadSource: OrderByDirection
 
   """Number of non-empty values for name"""
   countNotEmptyName: OrderByDirection
@@ -25587,6 +25751,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
 
   """Number of non-empty values for searchVector"""
   countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: OrderByDirection
 
   """Number of non-empty values for stage"""
   countNotEmptyStage: OrderByDirection
@@ -25600,6 +25767,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Number of unique values for amount"""
   countUniqueValuesAmount: OrderByDirection
 
+  """Number of unique values for clientBudget"""
+  countUniqueValuesClientBudget: OrderByDirection
+
   """Number of unique values for closeDate"""
   countUniqueValuesCloseDate: OrderByDirection
 
@@ -25612,8 +25782,26 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Number of unique values for deletedAt"""
   countUniqueValuesDeletedAt: OrderByDirection
 
+  """Number of unique values for eventDate"""
+  countUniqueValuesEventDate: OrderByDirection
+
+  """Number of unique values for eventType"""
+  countUniqueValuesEventType: OrderByDirection
+
+  """Number of unique values for expectedGuests"""
+  countUniqueValuesExpectedGuests: OrderByDirection
+
+  """Number of unique values for heardAboutUs"""
+  countUniqueValuesHeardAboutUs: OrderByDirection
+
   """Number of unique values for id"""
   countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for leadCampaign"""
+  countUniqueValuesLeadCampaign: OrderByDirection
+
+  """Number of unique values for leadSource"""
+  countUniqueValuesLeadSource: OrderByDirection
 
   """Number of unique values for name"""
   countUniqueValuesName: OrderByDirection
@@ -25623,6 +25811,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
 
   """Number of unique values for searchVector"""
   countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: OrderByDirection
 
   """Number of unique values for stage"""
   countUniqueValuesStage: OrderByDirection
@@ -25641,6 +25832,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Maximal amount contained in the field amount"""
   maxAmountAmountMicros: OrderByDirection
 
+  """Maximal amount contained in the field clientBudget"""
+  maxClientBudgetAmountMicros: OrderByDirection
+
   """Latest date contained in the field closeDate"""
   maxCloseDate: OrderByDirection
 
@@ -25650,11 +25844,20 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Latest date contained in the field deletedAt"""
   maxDeletedAt: OrderByDirection
 
+  """Latest date contained in the field eventDate"""
+  maxEventDate: OrderByDirection
+
+  """Maximum amount contained in the field expectedGuests"""
+  maxExpectedGuests: OrderByDirection
+
   """Latest date contained in the field updatedAt"""
   maxUpdatedAt: OrderByDirection
 
   """Minimum amount contained in the field amount"""
   minAmountAmountMicros: OrderByDirection
+
+  """Minimum amount contained in the field clientBudget"""
+  minClientBudgetAmountMicros: OrderByDirection
 
   """Earliest date contained in the field closeDate"""
   minCloseDate: OrderByDirection
@@ -25664,6 +25867,12 @@ input OpportunityOrderByWithGroupByAggregateInput {
 
   """Earliest date contained in the field deletedAt"""
   minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field eventDate"""
+  minEventDate: OrderByDirection
+
+  """Minimum amount contained in the field expectedGuests"""
+  minExpectedGuests: OrderByDirection
 
   """Earliest date contained in the field updatedAt"""
   minUpdatedAt: OrderByDirection
@@ -25677,6 +25886,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Percentage of empty values for amount"""
   percentageEmptyAmount: OrderByDirection
 
+  """Percentage of empty values for clientBudget"""
+  percentageEmptyClientBudget: OrderByDirection
+
   """Percentage of empty values for closeDate"""
   percentageEmptyCloseDate: OrderByDirection
 
@@ -25689,8 +25901,26 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Percentage of empty values for deletedAt"""
   percentageEmptyDeletedAt: OrderByDirection
 
+  """Percentage of empty values for eventDate"""
+  percentageEmptyEventDate: OrderByDirection
+
+  """Percentage of empty values for eventType"""
+  percentageEmptyEventType: OrderByDirection
+
+  """Percentage of empty values for expectedGuests"""
+  percentageEmptyExpectedGuests: OrderByDirection
+
+  """Percentage of empty values for heardAboutUs"""
+  percentageEmptyHeardAboutUs: OrderByDirection
+
   """Percentage of empty values for id"""
   percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for leadCampaign"""
+  percentageEmptyLeadCampaign: OrderByDirection
+
+  """Percentage of empty values for leadSource"""
+  percentageEmptyLeadSource: OrderByDirection
 
   """Percentage of empty values for name"""
   percentageEmptyName: OrderByDirection
@@ -25700,6 +25930,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
 
   """Percentage of empty values for searchVector"""
   percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: OrderByDirection
 
   """Percentage of empty values for stage"""
   percentageEmptyStage: OrderByDirection
@@ -25713,6 +25946,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Percentage of non-empty values for amount"""
   percentageNotEmptyAmount: OrderByDirection
 
+  """Percentage of non-empty values for clientBudget"""
+  percentageNotEmptyClientBudget: OrderByDirection
+
   """Percentage of non-empty values for closeDate"""
   percentageNotEmptyCloseDate: OrderByDirection
 
@@ -25725,8 +25961,26 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Percentage of non-empty values for deletedAt"""
   percentageNotEmptyDeletedAt: OrderByDirection
 
+  """Percentage of non-empty values for eventDate"""
+  percentageNotEmptyEventDate: OrderByDirection
+
+  """Percentage of non-empty values for eventType"""
+  percentageNotEmptyEventType: OrderByDirection
+
+  """Percentage of non-empty values for expectedGuests"""
+  percentageNotEmptyExpectedGuests: OrderByDirection
+
+  """Percentage of non-empty values for heardAboutUs"""
+  percentageNotEmptyHeardAboutUs: OrderByDirection
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for leadCampaign"""
+  percentageNotEmptyLeadCampaign: OrderByDirection
+
+  """Percentage of non-empty values for leadSource"""
+  percentageNotEmptyLeadSource: OrderByDirection
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: OrderByDirection
@@ -25736,6 +25990,9 @@ input OpportunityOrderByWithGroupByAggregateInput {
 
   """Percentage of non-empty values for searchVector"""
   percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: OrderByDirection
 
   """Percentage of non-empty values for stage"""
   percentageNotEmptyStage: OrderByDirection
@@ -25755,6 +26012,12 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Sum of amounts contained in the field amount"""
   sumAmountAmountMicros: OrderByDirection
 
+  """Sum of amounts contained in the field clientBudget"""
+  sumClientBudgetAmountMicros: OrderByDirection
+
+  """Sum of amounts contained in the field expectedGuests"""
+  sumExpectedGuests: OrderByDirection
+
   """Total number of records in the connection"""
   totalCount: OrderByDirection
 }
@@ -25766,6 +26029,8 @@ input OpportunityOrderByWithGroupByInput {
 
   """Opportunity amount"""
   amount: CurrencyOrderByInput
+
+  clientBudget: CurrencyOrderByInput
 
   """Opportunity close date"""
   closeDate: OrderByDateGranularityInput
@@ -25785,13 +26050,25 @@ input OpportunityOrderByWithGroupByInput {
   """Date when the record was deleted"""
   deletedAt: OrderByDateGranularityInput
 
+  eventDate: OrderByDateGranularityInput
+
   """Order by fields of the related eventProject"""
   eventProject: EventProjectOrderByWithGroupByInput
 
   eventProjectId: OrderByDirection
 
+  eventType: OrderByDirection
+
+  expectedGuests: OrderByDirection
+
+  heardAboutUs: OrderByDirection
+
   """ID"""
   id: OrderByDirection
+
+  leadCampaign: OrderByDirection
+
+  leadSource: OrderByDirection
 
   """The opportunity name"""
   name: OrderByDirection
@@ -25813,6 +26090,9 @@ input OpportunityOrderByWithGroupByInput {
 
   """Field used for full-text search"""
   searchVector: OrderByDirection
+
+  """Una sola trattativa per ogni email"""
+  sourceKey: OrderByDirection
 
   """Opportunity stage"""
   stage: OrderByDirection
@@ -25862,6 +26142,8 @@ input OpportunityUpdateInput {
   """Opportunity amount"""
   amount: CurrencyUpdateInput
 
+  clientBudget: CurrencyUpdateInput
+
   """Opportunity close date"""
   closeDate: DateTime
 
@@ -25880,12 +26162,24 @@ input OpportunityUpdateInput {
   """Date when the record was deleted"""
   deletedAt: DateTime
 
+  eventDate: Date
+
   eventProject: EventProjectRelationInput
 
   eventProjectId: ID
 
+  eventType: String
+
+  expectedGuests: Float
+
+  heardAboutUs: String
+
   """ID"""
   id: ID
+
+  leadCampaign: String
+
+  leadSource: OpportunityLeadSourceEnum
 
   """The opportunity name"""
   name: String
@@ -25908,6 +26202,9 @@ input OpportunityUpdateInput {
   """Field used for full-text search"""
   searchVector: TSVector
 
+  """Una sola trattativa per ogni email"""
+  sourceKey: String
+
   """Opportunity stage"""
   stage: OpportunityStageEnum
 
@@ -25921,6 +26218,9 @@ input OpportunityUpdateInput {
 input OpportunityWhereUniqueInput {
   """Connect by ID"""
   id: ID
+
+  """Connect by Chiave di origine"""
+  sourceKey: String
 }
 
 input OrderByDateGranularityInput {
@@ -58424,6 +58724,8 @@ type Opportunity {
   """Calls tied to the opportunity"""
   callTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: CallTargetFilterInput, orderBy: [CallTargetOrderByInput], viewId: UUID): CallTargetConnection
 
+  clientBudget: Currency
+
   """Opportunity close date"""
   closeDate: DateTime
 
@@ -58442,15 +58744,27 @@ type Opportunity {
   """Date when the record was deleted"""
   deletedAt: DateTime
 
+  eventDate: Date
+
   eventProject: EventProject
 
   eventProjectId: ID
+
+  eventType: String
+
+  expectedGuests: Float
+
+  heardAboutUs: String
 
   """ID"""
   id: UUID!
 
   """Chats tied to the opportunity"""
   inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  leadCampaign: String
+
+  leadSource: OpportunityLeadSourceEnum
 
   """Message threads tied to the opportunity"""
   messageThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: MessageThreadTargetFilterInput, orderBy: [MessageThreadTargetOrderByInput], viewId: UUID): MessageThreadTargetConnection
@@ -58479,6 +58793,9 @@ type Opportunity {
   """Field used for full-text search"""
   searchVector: TSVector
 
+  """Una sola trattativa per ogni email"""
+  sourceKey: String
+
   """Opportunity stage"""
   stage: OpportunityStageEnum!
 
@@ -58500,8 +58817,17 @@ type OpportunityConnection {
   """Average amount contained in the field amount"""
   avgAmountAmountMicros: Float
 
+  """Average amount contained in the field clientBudget"""
+  avgClientBudgetAmountMicros: Float
+
+  """Average amount contained in the field expectedGuests"""
+  avgExpectedGuests: Float
+
   """Number of empty values for amount"""
   countEmptyAmount: Int
+
+  """Number of empty values for clientBudget"""
+  countEmptyClientBudget: Int
 
   """Number of empty values for closeDate"""
   countEmptyCloseDate: Int
@@ -58515,8 +58841,26 @@ type OpportunityConnection {
   """Number of empty values for deletedAt"""
   countEmptyDeletedAt: Int
 
+  """Number of empty values for eventDate"""
+  countEmptyEventDate: Int
+
+  """Number of empty values for eventType"""
+  countEmptyEventType: Int
+
+  """Number of empty values for expectedGuests"""
+  countEmptyExpectedGuests: Int
+
+  """Number of empty values for heardAboutUs"""
+  countEmptyHeardAboutUs: Int
+
   """Number of empty values for id"""
   countEmptyId: Int
+
+  """Number of empty values for leadCampaign"""
+  countEmptyLeadCampaign: Int
+
+  """Number of empty values for leadSource"""
+  countEmptyLeadSource: Int
 
   """Number of empty values for name"""
   countEmptyName: Int
@@ -58526,6 +58870,9 @@ type OpportunityConnection {
 
   """Number of empty values for searchVector"""
   countEmptySearchVector: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
 
   """Number of empty values for stage"""
   countEmptyStage: Int
@@ -58539,6 +58886,9 @@ type OpportunityConnection {
   """Number of non-empty values for amount"""
   countNotEmptyAmount: Int
 
+  """Number of non-empty values for clientBudget"""
+  countNotEmptyClientBudget: Int
+
   """Number of non-empty values for closeDate"""
   countNotEmptyCloseDate: Int
 
@@ -58551,8 +58901,26 @@ type OpportunityConnection {
   """Number of non-empty values for deletedAt"""
   countNotEmptyDeletedAt: Int
 
+  """Number of non-empty values for eventDate"""
+  countNotEmptyEventDate: Int
+
+  """Number of non-empty values for eventType"""
+  countNotEmptyEventType: Int
+
+  """Number of non-empty values for expectedGuests"""
+  countNotEmptyExpectedGuests: Int
+
+  """Number of non-empty values for heardAboutUs"""
+  countNotEmptyHeardAboutUs: Int
+
   """Number of non-empty values for id"""
   countNotEmptyId: Int
+
+  """Number of non-empty values for leadCampaign"""
+  countNotEmptyLeadCampaign: Int
+
+  """Number of non-empty values for leadSource"""
+  countNotEmptyLeadSource: Int
 
   """Number of non-empty values for name"""
   countNotEmptyName: Int
@@ -58562,6 +58930,9 @@ type OpportunityConnection {
 
   """Number of non-empty values for searchVector"""
   countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
 
   """Number of non-empty values for stage"""
   countNotEmptyStage: Int
@@ -58575,6 +58946,9 @@ type OpportunityConnection {
   """Number of unique values for amount"""
   countUniqueValuesAmount: Int
 
+  """Number of unique values for clientBudget"""
+  countUniqueValuesClientBudget: Int
+
   """Number of unique values for closeDate"""
   countUniqueValuesCloseDate: Int
 
@@ -58587,8 +58961,26 @@ type OpportunityConnection {
   """Number of unique values for deletedAt"""
   countUniqueValuesDeletedAt: Int
 
+  """Number of unique values for eventDate"""
+  countUniqueValuesEventDate: Int
+
+  """Number of unique values for eventType"""
+  countUniqueValuesEventType: Int
+
+  """Number of unique values for expectedGuests"""
+  countUniqueValuesExpectedGuests: Int
+
+  """Number of unique values for heardAboutUs"""
+  countUniqueValuesHeardAboutUs: Int
+
   """Number of unique values for id"""
   countUniqueValuesId: Int
+
+  """Number of unique values for leadCampaign"""
+  countUniqueValuesLeadCampaign: Int
+
+  """Number of unique values for leadSource"""
+  countUniqueValuesLeadSource: Int
 
   """Number of unique values for name"""
   countUniqueValuesName: Int
@@ -58598,6 +58990,9 @@ type OpportunityConnection {
 
   """Number of unique values for searchVector"""
   countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
 
   """Number of unique values for stage"""
   countUniqueValuesStage: Int
@@ -58613,6 +59008,9 @@ type OpportunityConnection {
   """Maximal amount contained in the field amount"""
   maxAmountAmountMicros: Float
 
+  """Maximal amount contained in the field clientBudget"""
+  maxClientBudgetAmountMicros: Float
+
   """Latest date contained in the field closeDate"""
   maxCloseDate: DateTime
 
@@ -58622,11 +59020,20 @@ type OpportunityConnection {
   """Latest date contained in the field deletedAt"""
   maxDeletedAt: DateTime
 
+  """Latest date contained in the field eventDate"""
+  maxEventDate: DateTime
+
+  """Maximum amount contained in the field expectedGuests"""
+  maxExpectedGuests: Float
+
   """Latest date contained in the field updatedAt"""
   maxUpdatedAt: DateTime
 
   """Minimum amount contained in the field amount"""
   minAmountAmountMicros: Float
+
+  """Minimum amount contained in the field clientBudget"""
+  minClientBudgetAmountMicros: Float
 
   """Earliest date contained in the field closeDate"""
   minCloseDate: DateTime
@@ -58637,6 +59044,12 @@ type OpportunityConnection {
   """Earliest date contained in the field deletedAt"""
   minDeletedAt: DateTime
 
+  """Earliest date contained in the field eventDate"""
+  minEventDate: DateTime
+
+  """Minimum amount contained in the field expectedGuests"""
+  minExpectedGuests: Float
+
   """Earliest date contained in the field updatedAt"""
   minUpdatedAt: DateTime
 
@@ -58644,6 +59057,9 @@ type OpportunityConnection {
 
   """Percentage of empty values for amount"""
   percentageEmptyAmount: Float
+
+  """Percentage of empty values for clientBudget"""
+  percentageEmptyClientBudget: Float
 
   """Percentage of empty values for closeDate"""
   percentageEmptyCloseDate: Float
@@ -58657,8 +59073,26 @@ type OpportunityConnection {
   """Percentage of empty values for deletedAt"""
   percentageEmptyDeletedAt: Float
 
+  """Percentage of empty values for eventDate"""
+  percentageEmptyEventDate: Float
+
+  """Percentage of empty values for eventType"""
+  percentageEmptyEventType: Float
+
+  """Percentage of empty values for expectedGuests"""
+  percentageEmptyExpectedGuests: Float
+
+  """Percentage of empty values for heardAboutUs"""
+  percentageEmptyHeardAboutUs: Float
+
   """Percentage of empty values for id"""
   percentageEmptyId: Float
+
+  """Percentage of empty values for leadCampaign"""
+  percentageEmptyLeadCampaign: Float
+
+  """Percentage of empty values for leadSource"""
+  percentageEmptyLeadSource: Float
 
   """Percentage of empty values for name"""
   percentageEmptyName: Float
@@ -58668,6 +59102,9 @@ type OpportunityConnection {
 
   """Percentage of empty values for searchVector"""
   percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
 
   """Percentage of empty values for stage"""
   percentageEmptyStage: Float
@@ -58681,6 +59118,9 @@ type OpportunityConnection {
   """Percentage of non-empty values for amount"""
   percentageNotEmptyAmount: Float
 
+  """Percentage of non-empty values for clientBudget"""
+  percentageNotEmptyClientBudget: Float
+
   """Percentage of non-empty values for closeDate"""
   percentageNotEmptyCloseDate: Float
 
@@ -58693,8 +59133,26 @@ type OpportunityConnection {
   """Percentage of non-empty values for deletedAt"""
   percentageNotEmptyDeletedAt: Float
 
+  """Percentage of non-empty values for eventDate"""
+  percentageNotEmptyEventDate: Float
+
+  """Percentage of non-empty values for eventType"""
+  percentageNotEmptyEventType: Float
+
+  """Percentage of non-empty values for expectedGuests"""
+  percentageNotEmptyExpectedGuests: Float
+
+  """Percentage of non-empty values for heardAboutUs"""
+  percentageNotEmptyHeardAboutUs: Float
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for leadCampaign"""
+  percentageNotEmptyLeadCampaign: Float
+
+  """Percentage of non-empty values for leadSource"""
+  percentageNotEmptyLeadSource: Float
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: Float
@@ -58704,6 +59162,9 @@ type OpportunityConnection {
 
   """Percentage of non-empty values for searchVector"""
   percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
 
   """Percentage of non-empty values for stage"""
   percentageNotEmptyStage: Float
@@ -58716,6 +59177,12 @@ type OpportunityConnection {
 
   """Sum of amounts contained in the field amount"""
   sumAmountAmountMicros: Float
+
+  """Sum of amounts contained in the field clientBudget"""
+  sumClientBudgetAmountMicros: Float
+
+  """Sum of amounts contained in the field expectedGuests"""
+  sumExpectedGuests: Float
 
   """Total number of records in the connection"""
   totalCount: Int
@@ -58733,8 +59200,17 @@ type OpportunityGroupByConnection {
   """Average amount contained in the field amount"""
   avgAmountAmountMicros: Float
 
+  """Average amount contained in the field clientBudget"""
+  avgClientBudgetAmountMicros: Float
+
+  """Average amount contained in the field expectedGuests"""
+  avgExpectedGuests: Float
+
   """Number of empty values for amount"""
   countEmptyAmount: Int
+
+  """Number of empty values for clientBudget"""
+  countEmptyClientBudget: Int
 
   """Number of empty values for closeDate"""
   countEmptyCloseDate: Int
@@ -58748,8 +59224,26 @@ type OpportunityGroupByConnection {
   """Number of empty values for deletedAt"""
   countEmptyDeletedAt: Int
 
+  """Number of empty values for eventDate"""
+  countEmptyEventDate: Int
+
+  """Number of empty values for eventType"""
+  countEmptyEventType: Int
+
+  """Number of empty values for expectedGuests"""
+  countEmptyExpectedGuests: Int
+
+  """Number of empty values for heardAboutUs"""
+  countEmptyHeardAboutUs: Int
+
   """Number of empty values for id"""
   countEmptyId: Int
+
+  """Number of empty values for leadCampaign"""
+  countEmptyLeadCampaign: Int
+
+  """Number of empty values for leadSource"""
+  countEmptyLeadSource: Int
 
   """Number of empty values for name"""
   countEmptyName: Int
@@ -58759,6 +59253,9 @@ type OpportunityGroupByConnection {
 
   """Number of empty values for searchVector"""
   countEmptySearchVector: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
 
   """Number of empty values for stage"""
   countEmptyStage: Int
@@ -58772,6 +59269,9 @@ type OpportunityGroupByConnection {
   """Number of non-empty values for amount"""
   countNotEmptyAmount: Int
 
+  """Number of non-empty values for clientBudget"""
+  countNotEmptyClientBudget: Int
+
   """Number of non-empty values for closeDate"""
   countNotEmptyCloseDate: Int
 
@@ -58784,8 +59284,26 @@ type OpportunityGroupByConnection {
   """Number of non-empty values for deletedAt"""
   countNotEmptyDeletedAt: Int
 
+  """Number of non-empty values for eventDate"""
+  countNotEmptyEventDate: Int
+
+  """Number of non-empty values for eventType"""
+  countNotEmptyEventType: Int
+
+  """Number of non-empty values for expectedGuests"""
+  countNotEmptyExpectedGuests: Int
+
+  """Number of non-empty values for heardAboutUs"""
+  countNotEmptyHeardAboutUs: Int
+
   """Number of non-empty values for id"""
   countNotEmptyId: Int
+
+  """Number of non-empty values for leadCampaign"""
+  countNotEmptyLeadCampaign: Int
+
+  """Number of non-empty values for leadSource"""
+  countNotEmptyLeadSource: Int
 
   """Number of non-empty values for name"""
   countNotEmptyName: Int
@@ -58795,6 +59313,9 @@ type OpportunityGroupByConnection {
 
   """Number of non-empty values for searchVector"""
   countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
 
   """Number of non-empty values for stage"""
   countNotEmptyStage: Int
@@ -58808,6 +59329,9 @@ type OpportunityGroupByConnection {
   """Number of unique values for amount"""
   countUniqueValuesAmount: Int
 
+  """Number of unique values for clientBudget"""
+  countUniqueValuesClientBudget: Int
+
   """Number of unique values for closeDate"""
   countUniqueValuesCloseDate: Int
 
@@ -58820,8 +59344,26 @@ type OpportunityGroupByConnection {
   """Number of unique values for deletedAt"""
   countUniqueValuesDeletedAt: Int
 
+  """Number of unique values for eventDate"""
+  countUniqueValuesEventDate: Int
+
+  """Number of unique values for eventType"""
+  countUniqueValuesEventType: Int
+
+  """Number of unique values for expectedGuests"""
+  countUniqueValuesExpectedGuests: Int
+
+  """Number of unique values for heardAboutUs"""
+  countUniqueValuesHeardAboutUs: Int
+
   """Number of unique values for id"""
   countUniqueValuesId: Int
+
+  """Number of unique values for leadCampaign"""
+  countUniqueValuesLeadCampaign: Int
+
+  """Number of unique values for leadSource"""
+  countUniqueValuesLeadSource: Int
 
   """Number of unique values for name"""
   countUniqueValuesName: Int
@@ -58831,6 +59373,9 @@ type OpportunityGroupByConnection {
 
   """Number of unique values for searchVector"""
   countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
 
   """Number of unique values for stage"""
   countUniqueValuesStage: Int
@@ -58848,6 +59393,9 @@ type OpportunityGroupByConnection {
   """Maximal amount contained in the field amount"""
   maxAmountAmountMicros: Float
 
+  """Maximal amount contained in the field clientBudget"""
+  maxClientBudgetAmountMicros: Float
+
   """Latest date contained in the field closeDate"""
   maxCloseDate: DateTime
 
@@ -58857,11 +59405,20 @@ type OpportunityGroupByConnection {
   """Latest date contained in the field deletedAt"""
   maxDeletedAt: DateTime
 
+  """Latest date contained in the field eventDate"""
+  maxEventDate: DateTime
+
+  """Maximum amount contained in the field expectedGuests"""
+  maxExpectedGuests: Float
+
   """Latest date contained in the field updatedAt"""
   maxUpdatedAt: DateTime
 
   """Minimum amount contained in the field amount"""
   minAmountAmountMicros: Float
+
+  """Minimum amount contained in the field clientBudget"""
+  minClientBudgetAmountMicros: Float
 
   """Earliest date contained in the field closeDate"""
   minCloseDate: DateTime
@@ -58872,6 +59429,12 @@ type OpportunityGroupByConnection {
   """Earliest date contained in the field deletedAt"""
   minDeletedAt: DateTime
 
+  """Earliest date contained in the field eventDate"""
+  minEventDate: DateTime
+
+  """Minimum amount contained in the field expectedGuests"""
+  minExpectedGuests: Float
+
   """Earliest date contained in the field updatedAt"""
   minUpdatedAt: DateTime
 
@@ -58879,6 +59442,9 @@ type OpportunityGroupByConnection {
 
   """Percentage of empty values for amount"""
   percentageEmptyAmount: Float
+
+  """Percentage of empty values for clientBudget"""
+  percentageEmptyClientBudget: Float
 
   """Percentage of empty values for closeDate"""
   percentageEmptyCloseDate: Float
@@ -58892,8 +59458,26 @@ type OpportunityGroupByConnection {
   """Percentage of empty values for deletedAt"""
   percentageEmptyDeletedAt: Float
 
+  """Percentage of empty values for eventDate"""
+  percentageEmptyEventDate: Float
+
+  """Percentage of empty values for eventType"""
+  percentageEmptyEventType: Float
+
+  """Percentage of empty values for expectedGuests"""
+  percentageEmptyExpectedGuests: Float
+
+  """Percentage of empty values for heardAboutUs"""
+  percentageEmptyHeardAboutUs: Float
+
   """Percentage of empty values for id"""
   percentageEmptyId: Float
+
+  """Percentage of empty values for leadCampaign"""
+  percentageEmptyLeadCampaign: Float
+
+  """Percentage of empty values for leadSource"""
+  percentageEmptyLeadSource: Float
 
   """Percentage of empty values for name"""
   percentageEmptyName: Float
@@ -58903,6 +59487,9 @@ type OpportunityGroupByConnection {
 
   """Percentage of empty values for searchVector"""
   percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
 
   """Percentage of empty values for stage"""
   percentageEmptyStage: Float
@@ -58916,6 +59503,9 @@ type OpportunityGroupByConnection {
   """Percentage of non-empty values for amount"""
   percentageNotEmptyAmount: Float
 
+  """Percentage of non-empty values for clientBudget"""
+  percentageNotEmptyClientBudget: Float
+
   """Percentage of non-empty values for closeDate"""
   percentageNotEmptyCloseDate: Float
 
@@ -58928,8 +59518,26 @@ type OpportunityGroupByConnection {
   """Percentage of non-empty values for deletedAt"""
   percentageNotEmptyDeletedAt: Float
 
+  """Percentage of non-empty values for eventDate"""
+  percentageNotEmptyEventDate: Float
+
+  """Percentage of non-empty values for eventType"""
+  percentageNotEmptyEventType: Float
+
+  """Percentage of non-empty values for expectedGuests"""
+  percentageNotEmptyExpectedGuests: Float
+
+  """Percentage of non-empty values for heardAboutUs"""
+  percentageNotEmptyHeardAboutUs: Float
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for leadCampaign"""
+  percentageNotEmptyLeadCampaign: Float
+
+  """Percentage of non-empty values for leadSource"""
+  percentageNotEmptyLeadSource: Float
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: Float
@@ -58939,6 +59547,9 @@ type OpportunityGroupByConnection {
 
   """Percentage of non-empty values for searchVector"""
   percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
 
   """Percentage of non-empty values for stage"""
   percentageNotEmptyStage: Float
@@ -58951,6 +59562,12 @@ type OpportunityGroupByConnection {
 
   """Sum of amounts contained in the field amount"""
   sumAmountAmountMicros: Float
+
+  """Sum of amounts contained in the field clientBudget"""
+  sumClientBudgetAmountMicros: Float
+
+  """Sum of amounts contained in the field expectedGuests"""
+  sumExpectedGuests: Float
 
   """Total number of records in the connection"""
   totalCount: Int
