@@ -109,6 +109,22 @@ enum BlocklistScopeEnum {
   WORKSPACE_MEMBER
 }
 
+enum BudgetLineBasisEnum {
+  """Fisso"""
+  FIXED
+
+  """Per ospite"""
+  PER_GUEST
+}
+
+enum BudgetLineDirectionEnum {
+  """Costo"""
+  COST
+
+  """Ricavo"""
+  REVENUE
+}
+
 """Response Status"""
 enum CalendarEventParticipantResponseStatusEnum {
   """Accepted"""
@@ -2924,6 +2940,12 @@ input AttachmentCreateInput {
   """Attachments Approvazione"""
   targetApprovalId: ID
 
+  """Attachments Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """Attachments Voce di budget"""
+  targetBudgetLineId: ID
+
   """Attachment target"""
   targetCompany: CompanyRelationInput
 
@@ -3099,6 +3121,12 @@ input AttachmentFilterInput {
   """Attachments Approvazione"""
   targetApprovalId: UUIDFilter
 
+  """Filter on fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineFilterInput
+
+  """Attachments Voce di budget"""
+  targetBudgetLineId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -3219,6 +3247,9 @@ input AttachmentGroupByInput {
   """Group by fields of the related approval"""
   targetApproval: ApprovalGroupByInput
 
+  """Group by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -3317,6 +3348,12 @@ input AttachmentOrderByInput {
 
   """Attachments Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """Attachments Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -3633,6 +3670,12 @@ input AttachmentOrderByWithGroupByAggregateInput {
   """Attachments Approvazione"""
   targetApprovalId: OrderByDirection
 
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """Attachments Voce di budget"""
+  targetBudgetLineId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -3779,6 +3822,12 @@ input AttachmentOrderByWithGroupByInput {
 
   """Attachments Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByWithGroupByInput
+
+  """Attachments Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -3937,6 +3986,12 @@ input AttachmentUpdateInput {
 
   """Attachments Approvazione"""
   targetApprovalId: ID
+
+  """Attachments Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """Attachments Voce di budget"""
+  targetBudgetLineId: ID
 
   """Attachment target"""
   targetCompany: CompanyRelationInput
@@ -4592,6 +4647,627 @@ input BooleanFilter {
   eq: Boolean
 
   is: FilterIs
+}
+
+input BudgetLineBasisEnumFilter {
+  containsAny: [BudgetLineBasisEnum]
+
+  eq: BudgetLineBasisEnum
+
+  gt: BudgetLineBasisEnum
+
+  gte: BudgetLineBasisEnum
+
+  in: [BudgetLineBasisEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: BudgetLineBasisEnum
+
+  lte: BudgetLineBasisEnum
+
+  neq: BudgetLineBasisEnum
+}
+
+input BudgetLineConnectInput {
+  """Find a budgetLine record based on its unique fields: id or sourceKey"""
+  where: BudgetLineWhereUniqueInput
+}
+
+"""Un costo o un ricavo di un evento."""
+input BudgetLineCreateInput {
+  basis: BudgetLineBasisEnum
+
+  """Se presente, prevale su quello previsto"""
+  chosenAmount: CurrencyCreateInput
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  direction: BudgetLineDirectionEnum
+
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  plannedAmount: CurrencyCreateInput
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  source: String
+
+  sourceKey: String
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+}
+
+input BudgetLineDirectionEnumFilter {
+  containsAny: [BudgetLineDirectionEnum]
+
+  eq: BudgetLineDirectionEnum
+
+  gt: BudgetLineDirectionEnum
+
+  gte: BudgetLineDirectionEnum
+
+  in: [BudgetLineDirectionEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: BudgetLineDirectionEnum
+
+  lte: BudgetLineDirectionEnum
+
+  neq: BudgetLineDirectionEnum
+}
+
+"""Un costo o un ricavo di un evento."""
+input BudgetLineFilterInput {
+  and: [BudgetLineFilterInput]
+
+  basis: BudgetLineBasisEnumFilter
+
+  """Se presente, prevale su quello previsto"""
+  chosenAmount: CurrencyFilterInput
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  direction: BudgetLineDirectionEnumFilter
+
+  """Filter on fields of the related eventProject"""
+  eventProject: EventProjectFilterInput
+
+  eventProjectId: UUIDFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: BudgetLineFilterInput
+
+  or: [BudgetLineFilterInput]
+
+  plannedAmount: CurrencyFilterInput
+
+  """Position"""
+  position: FloatFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  source: StringFilter
+
+  sourceKey: StringFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+}
+
+"""Un costo o un ricavo di un evento."""
+input BudgetLineGroupByInput {
+  basis: Boolean
+
+  """Se presente, prevale su quello previsto"""
+  chosenAmount: CurrencyGroupByInput
+
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  direction: Boolean
+
+  """Group by fields of the related eventProject"""
+  eventProject: EventProjectGroupByInput
+
+  name: Boolean
+
+  plannedAmount: CurrencyGroupByInput
+
+  source: Boolean
+
+  sourceKey: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+}
+
+"""Un costo o un ricavo di un evento."""
+input BudgetLineOrderByInput {
+  basis: OrderByDirection
+
+  """Se presente, prevale su quello previsto"""
+  chosenAmount: CurrencyOrderByInput
+
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  direction: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  plannedAmount: CurrencyOrderByInput
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  source: OrderByDirection
+
+  sourceKey: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+"""Aggregate-based ordering"""
+input BudgetLineOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field chosenAmount"""
+  avgChosenAmountAmountMicros: OrderByDirection
+
+  """Average amount contained in the field plannedAmount"""
+  avgPlannedAmountAmountMicros: OrderByDirection
+
+  """Number of empty values for basis"""
+  countEmptyBasis: OrderByDirection
+
+  """Number of empty values for chosenAmount"""
+  countEmptyChosenAmount: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for direction"""
+  countEmptyDirection: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for plannedAmount"""
+  countEmptyPlannedAmount: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for source"""
+  countEmptySource: OrderByDirection
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for basis"""
+  countNotEmptyBasis: OrderByDirection
+
+  """Number of non-empty values for chosenAmount"""
+  countNotEmptyChosenAmount: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for direction"""
+  countNotEmptyDirection: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for plannedAmount"""
+  countNotEmptyPlannedAmount: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for source"""
+  countNotEmptySource: OrderByDirection
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for basis"""
+  countUniqueValuesBasis: OrderByDirection
+
+  """Number of unique values for chosenAmount"""
+  countUniqueValuesChosenAmount: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for direction"""
+  countUniqueValuesDirection: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for plannedAmount"""
+  countUniqueValuesPlannedAmount: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for source"""
+  countUniqueValuesSource: OrderByDirection
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
+
+  """Maximal amount contained in the field chosenAmount"""
+  maxChosenAmountAmountMicros: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Maximal amount contained in the field plannedAmount"""
+  maxPlannedAmountAmountMicros: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Minimum amount contained in the field chosenAmount"""
+  minChosenAmountAmountMicros: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Minimum amount contained in the field plannedAmount"""
+  minPlannedAmountAmountMicros: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for basis"""
+  percentageEmptyBasis: OrderByDirection
+
+  """Percentage of empty values for chosenAmount"""
+  percentageEmptyChosenAmount: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for direction"""
+  percentageEmptyDirection: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for plannedAmount"""
+  percentageEmptyPlannedAmount: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for source"""
+  percentageEmptySource: OrderByDirection
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for basis"""
+  percentageNotEmptyBasis: OrderByDirection
+
+  """Percentage of non-empty values for chosenAmount"""
+  percentageNotEmptyChosenAmount: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for direction"""
+  percentageNotEmptyDirection: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for plannedAmount"""
+  percentageNotEmptyPlannedAmount: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for source"""
+  percentageNotEmptySource: OrderByDirection
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Sum of amounts contained in the field chosenAmount"""
+  sumChosenAmountAmountMicros: OrderByDirection
+
+  """Sum of amounts contained in the field plannedAmount"""
+  sumPlannedAmountAmountMicros: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""Un costo o un ricavo di un evento."""
+input BudgetLineOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: BudgetLineOrderByWithGroupByAggregateInput
+
+  basis: OrderByDirection
+
+  """Se presente, prevale su quello previsto"""
+  chosenAmount: CurrencyOrderByInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  direction: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByWithGroupByInput
+
+  eventProjectId: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  plannedAmount: CurrencyOrderByInput
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  source: OrderByDirection
+
+  sourceKey: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+input BudgetLineRelationInput {
+  """Connect to a budgetLine record"""
+  connect: BudgetLineConnectInput
+
+  """Create and connect a budgetLine record"""
+  create: BudgetLineCreateInput
+
+  """Disconnect from a budgetLine record"""
+  disconnect: Boolean
+}
+
+"""Un costo o un ricavo di un evento."""
+input BudgetLineUpdateInput {
+  basis: BudgetLineBasisEnum
+
+  """Se presente, prevale su quello previsto"""
+  chosenAmount: CurrencyUpdateInput
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  direction: BudgetLineDirectionEnum
+
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  plannedAmount: CurrencyUpdateInput
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  source: String
+
+  sourceKey: String
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+}
+
+input BudgetLineWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+
+  """Connect by Chiave di origine"""
+  sourceKey: String
 }
 
 input CalendarChannelEventAssociationConnectInput {
@@ -16875,6 +17551,12 @@ input InboxThreadTargetCreateInput {
   """InboxThreadTargets Approvazione"""
   targetApprovalId: ID
 
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLineId: ID
+
   """Record the chat is attached to"""
   targetCompany: CompanyRelationInput
 
@@ -16980,6 +17662,12 @@ input InboxThreadTargetFilterInput {
   """InboxThreadTargets Approvazione"""
   targetApprovalId: UUIDFilter
 
+  """Filter on fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineFilterInput
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLineId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -17067,6 +17755,9 @@ input InboxThreadTargetGroupByInput {
   """Group by fields of the related approval"""
   targetApproval: ApprovalGroupByInput
 
+  """Group by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -17129,6 +17820,12 @@ input InboxThreadTargetOrderByInput {
 
   """InboxThreadTargets Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -17298,6 +17995,12 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
   """InboxThreadTargets Approvazione"""
   targetApprovalId: OrderByDirection
 
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -17399,6 +18102,12 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """InboxThreadTargets Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByWithGroupByInput
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -17509,6 +18218,12 @@ input InboxThreadTargetUpdateInput {
 
   """InboxThreadTargets Approvazione"""
   targetApprovalId: ID
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLineId: ID
 
   """Record the chat is attached to"""
   targetCompany: CompanyRelationInput
@@ -23648,6 +24363,12 @@ input NoteTargetCreateInput {
   """NoteTargets Approvazione"""
   targetApprovalId: ID
 
+  """NoteTargets Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLineId: ID
+
   """NoteTarget target"""
   targetCompany: CompanyRelationInput
 
@@ -23765,6 +24486,12 @@ input NoteTargetFilterInput {
   """NoteTargets Approvazione"""
   targetApprovalId: UUIDFilter
 
+  """Filter on fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineFilterInput
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLineId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -23855,6 +24582,9 @@ input NoteTargetGroupByInput {
   """Group by fields of the related approval"""
   targetApproval: ApprovalGroupByInput
 
+  """Group by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -23932,6 +24662,12 @@ input NoteTargetOrderByInput {
 
   """NoteTargets Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -24164,6 +24900,12 @@ input NoteTargetOrderByWithGroupByAggregateInput {
   """NoteTargets Approvazione"""
   targetApprovalId: OrderByDirection
 
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -24274,6 +25016,12 @@ input NoteTargetOrderByWithGroupByInput {
 
   """NoteTargets Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByWithGroupByInput
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -24396,6 +25144,12 @@ input NoteTargetUpdateInput {
 
   """NoteTargets Approvazione"""
   targetApprovalId: ID
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLineId: ID
 
   """NoteTarget target"""
   targetCompany: CompanyRelationInput
@@ -27544,6 +28298,12 @@ input TaskTargetCreateInput {
   """TaskTargets Approvazione"""
   targetApprovalId: ID
 
+  """TaskTargets Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLineId: ID
+
   """TaskTarget target"""
   targetCompany: CompanyRelationInput
 
@@ -27661,6 +28421,12 @@ input TaskTargetFilterInput {
   """TaskTargets Approvazione"""
   targetApprovalId: UUIDFilter
 
+  """Filter on fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineFilterInput
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLineId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -27754,6 +28520,9 @@ input TaskTargetGroupByInput {
   """Group by fields of the related approval"""
   targetApproval: ApprovalGroupByInput
 
+  """Group by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -27828,6 +28597,12 @@ input TaskTargetOrderByInput {
 
   """TaskTargets Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -28060,6 +28835,12 @@ input TaskTargetOrderByWithGroupByAggregateInput {
   """TaskTargets Approvazione"""
   targetApprovalId: OrderByDirection
 
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -28170,6 +28951,12 @@ input TaskTargetOrderByWithGroupByInput {
 
   """TaskTargets Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByWithGroupByInput
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -28292,6 +29079,12 @@ input TaskTargetUpdateInput {
 
   """TaskTargets Approvazione"""
   targetApprovalId: ID
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLineId: ID
 
   """TaskTarget target"""
   targetCompany: CompanyRelationInput
@@ -29260,6 +30053,12 @@ input TimelineActivityCreateInput {
   """TimelineActivities Approvazione"""
   targetApprovalId: ID
 
+  """TimelineActivities Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLineId: ID
+
   """Event target"""
   targetCompany: CompanyRelationInput
 
@@ -29434,6 +30233,12 @@ input TimelineActivityFilterInput {
   """TimelineActivities Approvazione"""
   targetApprovalId: UUIDFilter
 
+  """Filter on fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineFilterInput
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLineId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -29572,6 +30377,9 @@ input TimelineActivityGroupByInput {
   """Group by fields of the related approval"""
   targetApproval: ApprovalGroupByInput
 
+  """Group by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -29679,6 +30487,12 @@ input TimelineActivityOrderByInput {
 
   """TimelineActivities Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -30064,6 +30878,12 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
   """TimelineActivities Approvazione"""
   targetApprovalId: OrderByDirection
 
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByInput
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLineId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -30225,6 +31045,12 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """TimelineActivities Approvazione"""
   targetApprovalId: OrderByDirection
+
+  """Order by fields of the related budgetLine"""
+  targetBudgetLine: BudgetLineOrderByWithGroupByInput
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLineId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -30404,6 +31230,12 @@ input TimelineActivityUpdateInput {
 
   """TimelineActivities Approvazione"""
   targetApprovalId: ID
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLine: BudgetLineRelationInput
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLineId: ID
 
   """Event target"""
   targetCompany: CompanyRelationInput
@@ -35242,6 +36074,12 @@ type Attachment {
   """Attachments Approvazione"""
   targetApprovalId: ID
 
+  """Attachments Voce di budget"""
+  targetBudgetLine: BudgetLine
+
+  """Attachments Voce di budget"""
+  targetBudgetLineId: ID
+
   """Attachment target"""
   targetCompany: Company
 
@@ -35383,6 +36221,9 @@ type AttachmentConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -35473,6 +36314,9 @@ type AttachmentConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -35562,6 +36406,9 @@ type AttachmentConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -35675,6 +36522,9 @@ type AttachmentConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -35764,6 +36614,9 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -35868,6 +36721,9 @@ type AttachmentGroupByConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -35958,6 +36814,9 @@ type AttachmentGroupByConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -36047,6 +36906,9 @@ type AttachmentGroupByConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -36162,6 +37024,9 @@ type AttachmentGroupByConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -36251,6 +37116,9 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -36723,6 +37591,630 @@ type BlocklistGroupByConnection {
 
   """Percentage of non-empty values for updatedBy"""
   percentageNotEmptyUpdatedBy: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Un costo o un ricavo di un evento."""
+type BudgetLine {
+  """BudgetLines tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  basis: BudgetLineBasisEnum
+
+  """Se presente, prevale su quello previsto"""
+  chosenAmount: Currency
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  direction: BudgetLineDirectionEnum
+
+  eventProject: EventProject
+
+  eventProjectId: ID
+
+  """ID"""
+  id: UUID!
+
+  """BudgetLines tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """BudgetLines tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  plannedAmount: Currency
+
+  """Position"""
+  position: Position!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  source: String
+
+  sourceKey: String
+
+  """BudgetLines tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """BudgetLines tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+}
+
+"""Un costo o un ricavo di un evento."""
+type BudgetLineConnection {
+  """Average amount contained in the field chosenAmount"""
+  avgChosenAmountAmountMicros: Float
+
+  """Average amount contained in the field plannedAmount"""
+  avgPlannedAmountAmountMicros: Float
+
+  """Number of empty values for basis"""
+  countEmptyBasis: Int
+
+  """Number of empty values for chosenAmount"""
+  countEmptyChosenAmount: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for direction"""
+  countEmptyDirection: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for plannedAmount"""
+  countEmptyPlannedAmount: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for source"""
+  countEmptySource: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for basis"""
+  countNotEmptyBasis: Int
+
+  """Number of non-empty values for chosenAmount"""
+  countNotEmptyChosenAmount: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for direction"""
+  countNotEmptyDirection: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for plannedAmount"""
+  countNotEmptyPlannedAmount: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for source"""
+  countNotEmptySource: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for basis"""
+  countUniqueValuesBasis: Int
+
+  """Number of unique values for chosenAmount"""
+  countUniqueValuesChosenAmount: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for direction"""
+  countUniqueValuesDirection: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for plannedAmount"""
+  countUniqueValuesPlannedAmount: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for source"""
+  countUniqueValuesSource: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [BudgetLineEdge!]!
+
+  """Maximal amount contained in the field chosenAmount"""
+  maxChosenAmountAmountMicros: Float
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximal amount contained in the field plannedAmount"""
+  maxPlannedAmountAmountMicros: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Minimum amount contained in the field chosenAmount"""
+  minChosenAmountAmountMicros: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field plannedAmount"""
+  minPlannedAmountAmountMicros: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for basis"""
+  percentageEmptyBasis: Float
+
+  """Percentage of empty values for chosenAmount"""
+  percentageEmptyChosenAmount: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for direction"""
+  percentageEmptyDirection: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for plannedAmount"""
+  percentageEmptyPlannedAmount: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for source"""
+  percentageEmptySource: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for basis"""
+  percentageNotEmptyBasis: Float
+
+  """Percentage of non-empty values for chosenAmount"""
+  percentageNotEmptyChosenAmount: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for direction"""
+  percentageNotEmptyDirection: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for plannedAmount"""
+  percentageNotEmptyPlannedAmount: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for source"""
+  percentageNotEmptySource: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field chosenAmount"""
+  sumChosenAmountAmountMicros: Float
+
+  """Sum of amounts contained in the field plannedAmount"""
+  sumPlannedAmountAmountMicros: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Un costo o un ricavo di un evento."""
+type BudgetLineEdge {
+  cursor: Cursor!
+
+  node: BudgetLine!
+}
+
+"""Un costo o un ricavo di un evento."""
+type BudgetLineGroupByConnection {
+  """Average amount contained in the field chosenAmount"""
+  avgChosenAmountAmountMicros: Float
+
+  """Average amount contained in the field plannedAmount"""
+  avgPlannedAmountAmountMicros: Float
+
+  """Number of empty values for basis"""
+  countEmptyBasis: Int
+
+  """Number of empty values for chosenAmount"""
+  countEmptyChosenAmount: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for direction"""
+  countEmptyDirection: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for plannedAmount"""
+  countEmptyPlannedAmount: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for source"""
+  countEmptySource: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for basis"""
+  countNotEmptyBasis: Int
+
+  """Number of non-empty values for chosenAmount"""
+  countNotEmptyChosenAmount: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for direction"""
+  countNotEmptyDirection: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for plannedAmount"""
+  countNotEmptyPlannedAmount: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for source"""
+  countNotEmptySource: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for basis"""
+  countUniqueValuesBasis: Int
+
+  """Number of unique values for chosenAmount"""
+  countUniqueValuesChosenAmount: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for direction"""
+  countUniqueValuesDirection: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for plannedAmount"""
+  countUniqueValuesPlannedAmount: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for source"""
+  countUniqueValuesSource: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [BudgetLineEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Maximal amount contained in the field chosenAmount"""
+  maxChosenAmountAmountMicros: Float
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximal amount contained in the field plannedAmount"""
+  maxPlannedAmountAmountMicros: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Minimum amount contained in the field chosenAmount"""
+  minChosenAmountAmountMicros: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field plannedAmount"""
+  minPlannedAmountAmountMicros: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for basis"""
+  percentageEmptyBasis: Float
+
+  """Percentage of empty values for chosenAmount"""
+  percentageEmptyChosenAmount: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for direction"""
+  percentageEmptyDirection: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for plannedAmount"""
+  percentageEmptyPlannedAmount: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for source"""
+  percentageEmptySource: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for basis"""
+  percentageNotEmptyBasis: Float
+
+  """Percentage of non-empty values for chosenAmount"""
+  percentageNotEmptyChosenAmount: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for direction"""
+  percentageNotEmptyDirection: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for plannedAmount"""
+  percentageNotEmptyPlannedAmount: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for source"""
+  percentageNotEmptySource: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field chosenAmount"""
+  sumChosenAmountAmountMicros: Float
+
+  """Sum of amounts contained in the field plannedAmount"""
+  sumPlannedAmountAmountMicros: Float
 
   """Total number of records in the connection"""
   totalCount: Int
@@ -43320,6 +44812,8 @@ type EventProject {
   """EventProjects tied to the Attachment"""
   attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
 
+  budgetLines(first: Int, last: Int, offset: Int, before: String, after: String, filter: BudgetLineFilterInput, orderBy: [BudgetLineOrderByInput], viewId: UUID): BudgetLineConnection
+
   """Creation date"""
   createdAt: DateTime!
 
@@ -48676,6 +50170,12 @@ type InboxThreadTarget {
   """InboxThreadTargets Approvazione"""
   targetApprovalId: ID
 
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLine: BudgetLine
+
+  """InboxThreadTargets Voce di budget"""
+  targetBudgetLineId: ID
+
   """Record the chat is attached to"""
   targetCompany: Company
 
@@ -48769,6 +50269,9 @@ type InboxThreadTargetConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -48820,6 +50323,9 @@ type InboxThreadTargetConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -48870,6 +50376,9 @@ type InboxThreadTargetConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -48944,6 +50453,9 @@ type InboxThreadTargetConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -48994,6 +50506,9 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -49059,6 +50574,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -49110,6 +50628,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -49160,6 +50681,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -49236,6 +50760,9 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -49286,6 +50813,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -54528,6 +56058,10 @@ type Mutation {
 
   createBlocklists(data: [BlocklistCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Blocklist!]
 
+  createBudgetLine(data: BudgetLineCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): BudgetLine
+
+  createBudgetLines(data: [BudgetLineCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [BudgetLine!]
+
   createCalendarChannelEventAssociation(data: CalendarChannelEventAssociationCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): CalendarChannelEventAssociation
 
   createCalendarChannelEventAssociations(data: [CalendarChannelEventAssociationCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [CalendarChannelEventAssociation!]
@@ -54727,6 +56261,10 @@ type Mutation {
   deleteBlocklist(id: UUID!): Blocklist
 
   deleteBlocklists(filter: BlocklistFilterInput!): [Blocklist!]
+
+  deleteBudgetLine(id: UUID!): BudgetLine
+
+  deleteBudgetLines(filter: BudgetLineFilterInput!): [BudgetLine!]
 
   deleteCalendarChannelEventAssociation(id: UUID!): CalendarChannelEventAssociation
 
@@ -54928,6 +56466,10 @@ type Mutation {
 
   destroyBlocklists(filter: BlocklistFilterInput!): [Blocklist!]
 
+  destroyBudgetLine(id: UUID!): BudgetLine
+
+  destroyBudgetLines(filter: BudgetLineFilterInput!): [BudgetLine!]
+
   destroyCalendarChannelEventAssociation(id: UUID!): CalendarChannelEventAssociation
 
   destroyCalendarChannelEventAssociations(filter: CalendarChannelEventAssociationFilterInput!): [CalendarChannelEventAssociation!]
@@ -55118,6 +56660,8 @@ type Mutation {
 
   mergeBlocklists(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Blocklist
 
+  mergeBudgetLines(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): BudgetLine
+
   mergeCalendarChannelEventAssociations(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): CalendarChannelEventAssociation
 
   mergeCalendarEventParticipants(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): CalendarEventParticipant
@@ -55227,6 +56771,10 @@ type Mutation {
   restoreBlocklist(id: UUID!): Blocklist
 
   restoreBlocklists(filter: BlocklistFilterInput!): [Blocklist!]
+
+  restoreBudgetLine(id: UUID!): BudgetLine
+
+  restoreBudgetLines(filter: BudgetLineFilterInput!): [BudgetLine!]
 
   restoreCalendarChannelEventAssociation(id: UUID!): CalendarChannelEventAssociation
 
@@ -55427,6 +56975,10 @@ type Mutation {
   updateBlocklist(id: UUID!, data: BlocklistUpdateInput!): Blocklist
 
   updateBlocklists(data: BlocklistUpdateInput!, filter: BlocklistFilterInput!): [Blocklist!]
+
+  updateBudgetLine(id: UUID!, data: BudgetLineUpdateInput!): BudgetLine
+
+  updateBudgetLines(data: BudgetLineUpdateInput!, filter: BudgetLineFilterInput!): [BudgetLine!]
 
   updateCalendarChannelEventAssociation(id: UUID!, data: CalendarChannelEventAssociationUpdateInput!): CalendarChannelEventAssociation
 
@@ -56054,6 +57606,12 @@ type NoteTarget {
   """NoteTargets Approvazione"""
   targetApprovalId: ID
 
+  """NoteTargets Voce di budget"""
+  targetBudgetLine: BudgetLine
+
+  """NoteTargets Voce di budget"""
+  targetBudgetLineId: ID
+
   """NoteTarget target"""
   targetCompany: Company
 
@@ -56153,6 +57711,9 @@ type NoteTargetConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -56216,6 +57777,9 @@ type NoteTargetConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -56278,6 +57842,9 @@ type NoteTargetConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -56364,6 +57931,9 @@ type NoteTargetConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -56426,6 +57996,9 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -56503,6 +58076,9 @@ type NoteTargetGroupByConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -56566,6 +58142,9 @@ type NoteTargetGroupByConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -56628,6 +58207,9 @@ type NoteTargetGroupByConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -56716,6 +58298,9 @@ type NoteTargetGroupByConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -56778,6 +58363,9 @@ type NoteTargetGroupByConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -58030,6 +59618,12 @@ type Query {
   blocklists(first: Int, last: Int, offset: Int, before: String, after: String, filter: BlocklistFilterInput, orderBy: [BlocklistOrderByInput], viewId: UUID): BlocklistConnection
 
   blocklistsGroupBy(groupBy: [BlocklistGroupByInput!]!, filter: BlocklistFilterInput, orderBy: [BlocklistOrderByWithGroupByInput], orderByForRecords: [BlocklistOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [BlocklistGroupByConnection!]
+
+  budgetLine(filter: BudgetLineFilterInput!): BudgetLine
+
+  budgetLines(first: Int, last: Int, offset: Int, before: String, after: String, filter: BudgetLineFilterInput, orderBy: [BudgetLineOrderByInput], viewId: UUID): BudgetLineConnection
+
+  budgetLinesGroupBy(groupBy: [BudgetLineGroupByInput!]!, filter: BudgetLineFilterInput, orderBy: [BudgetLineOrderByWithGroupByInput], orderByForRecords: [BudgetLineOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [BudgetLineGroupByConnection!]
 
   calendarChannelEventAssociation(filter: CalendarChannelEventAssociationFilterInput!): CalendarChannelEventAssociation
 
@@ -59934,6 +61528,12 @@ type TaskTarget {
   """TaskTargets Approvazione"""
   targetApprovalId: ID
 
+  """TaskTargets Voce di budget"""
+  targetBudgetLine: BudgetLine
+
+  """TaskTargets Voce di budget"""
+  targetBudgetLineId: ID
+
   """TaskTarget target"""
   targetCompany: Company
 
@@ -60039,6 +61639,9 @@ type TaskTargetConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -60102,6 +61705,9 @@ type TaskTargetConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -60164,6 +61770,9 @@ type TaskTargetConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -60250,6 +61859,9 @@ type TaskTargetConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -60312,6 +61924,9 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -60389,6 +62004,9 @@ type TaskTargetGroupByConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -60452,6 +62070,9 @@ type TaskTargetGroupByConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -60514,6 +62135,9 @@ type TaskTargetGroupByConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -60602,6 +62226,9 @@ type TaskTargetGroupByConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -60664,6 +62291,9 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -61501,6 +63131,12 @@ type TimelineActivity {
   """TimelineActivities Approvazione"""
   targetApprovalId: ID
 
+  """TimelineActivities Voce di budget"""
+  targetBudgetLine: BudgetLine
+
+  """TimelineActivities Voce di budget"""
+  targetBudgetLineId: ID
+
   """Event target"""
   targetCompany: Company
 
@@ -61663,6 +63299,9 @@ type TimelineActivityConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -61765,6 +63404,9 @@ type TimelineActivityConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -61866,6 +63508,9 @@ type TimelineActivityConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -61997,6 +63642,9 @@ type TimelineActivityConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -62098,6 +63746,9 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -62214,6 +63865,9 @@ type TimelineActivityGroupByConnection {
   """Number of empty values for targetApproval"""
   countEmptyTargetApproval: Int
 
+  """Number of empty values for targetBudgetLine"""
+  countEmptyTargetBudgetLine: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -62316,6 +63970,9 @@ type TimelineActivityGroupByConnection {
   """Number of non-empty values for targetApproval"""
   countNotEmptyTargetApproval: Int
 
+  """Number of non-empty values for targetBudgetLine"""
+  countNotEmptyTargetBudgetLine: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -62417,6 +64074,9 @@ type TimelineActivityGroupByConnection {
 
   """Number of unique values for targetApproval"""
   countUniqueValuesTargetApproval: Int
+
+  """Number of unique values for targetBudgetLine"""
+  countUniqueValuesTargetBudgetLine: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -62550,6 +64210,9 @@ type TimelineActivityGroupByConnection {
   """Percentage of empty values for targetApproval"""
   percentageEmptyTargetApproval: Float
 
+  """Percentage of empty values for targetBudgetLine"""
+  percentageEmptyTargetBudgetLine: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -62651,6 +64314,9 @@ type TimelineActivityGroupByConnection {
 
   """Percentage of non-empty values for targetApproval"""
   percentageNotEmptyTargetApproval: Float
+
+  """Percentage of non-empty values for targetBudgetLine"""
+  percentageNotEmptyTargetBudgetLine: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
