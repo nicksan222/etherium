@@ -2,22 +2,14 @@
  * Fails when a change deletes Twenty metadata nobody approved. Deploying it would drop objects
  * and fields with their data, and Twenty cannot undo that.
  *
- * Reads the output of `twenty app plan --prune --json`, planned against a server that runs the
- * version on `main`, and the approvals in `apps/twenty/approved-deletions.json`, each one
- * `{ "type", "name", "reason" }`. The format of the plan is undocumented: `fixtures/` holds real
- * output of Twenty 2.75.0. Whatever does not look like it fails, so an unread plan never passes.
+ * Reads the output of `twenty app plan --prune --json` from stdin, planned against a server that
+ * runs the version on `main`. The format is undocumented: `fixtures/` holds real output of Twenty
+ * 2.75.0. Whatever does not look like it fails, so an unread plan never passes.
  *
- * An approval is used up once its change is deployed. It then matches nothing, but failing on that
- * alone would break `main` right after the merge, and every change that deletes nothing. So the
- * next change that does delete something must remove it.
- *
- * Usage: `bun tooling/scripts/ci/schema-deletions.ts <plan.json>`, or `-` to read stdin.
+ * `DESCRIPTION` holds the description of the pull request, where a line approves one deletion:
+ * `Deletes fieldMetadata rentalItem.price: replaced by the price list.`
  */
 export type Deletion = { type: string; name: string };
-
-export type Approval = Deletion & { reason: string };
-
-const approvalsFile = 'apps/twenty/approved-deletions.json';
 
 type Json = Readonly<Record<string, unknown>>;
 
@@ -56,72 +48,29 @@ export function findDeletions(plan: unknown): Deletion[] {
   }));
 }
 
-/** The deletions no approval covers. Each approval covers one, even when two share a name. */
+/** The deletions the description does not approve. Each line covers one, even of the same name. */
 export function unapprovedDeletions(
   deletions: readonly Deletion[],
-  approved: readonly Approval[]
+  description: string
 ): Deletion[] {
-  return withoutMatches(deletions, approved);
-}
+  const lines = description.replaceAll(/<!--[\s\S]*?-->/g, '').split('\n');
 
-/** Everything to fix before the change can merge; an empty list means nothing. */
-export function reviewDeletions(
-  deletions: readonly Deletion[],
-  approved: readonly Approval[]
-): string[] {
-  const stale = deletions.length > 0 ? withoutMatches(approved, deletions) : [];
+  return deletions.filter((deletion) => {
+    const approval = approvalOf(deletion);
+    const line = lines.findIndex((text) => {
+      const [before, reason] = text.split(approval, 2);
 
-  return [
-    ...unapprovedDeletions(deletions, approved).map(
-      ({ type, name }) =>
-        `Unapproved deletion: ${type} ${name}. Restore it in apps/twenty/src or, if it can go for ` +
-        `good, add ${example(type, name)} with your reason to ${approvalsFile}.`
-    ),
-    ...stale.map(
-      ({ type, name }) =>
-        `Unneeded approval: ${type} ${name} is not deleted. Remove it from ${approvalsFile}.`
-    )
-  ];
-}
+      return /^\s*(?:[-*] )?$/.test(before ?? '') && isText(reason);
+    });
 
-/** Checks the content of `approved-deletions.json`. */
-export function parseApprovals(content: unknown): Approval[] {
-  if (!Array.isArray(content) || !content.every(isApproval))
-    throw new Error(
-      `${approvalsFile} is missing or malformed. Make it a list whose entries all look like ` +
-        `${example('fieldMetadata', 'object.field')}, and write the reason in each.`
-    );
+    if (line !== -1) lines.splice(line, 1);
 
-  return content;
-}
-
-/** Leaves the reason empty, so pasting it unchanged is refused. */
-function example(type: string, name: string): string {
-  return `{ "type": "${type}", "name": "${name}", "reason": "" }`;
-}
-
-function isApproval(entry: unknown): entry is Approval {
-  return (
-    isObject(entry) &&
-    Object.keys(entry).length === 3 &&
-    [entry.type, entry.name, entry.reason].every(isText)
-  );
-}
-
-/** Pairs each item with one match at most and returns those left over. */
-function withoutMatches<T extends Deletion>(
-  items: readonly T[],
-  matches: readonly Deletion[]
-): T[] {
-  const available = [...matches];
-
-  return items.filter(({ type, name }) => {
-    const match = available.findIndex((other) => other.type === type && other.name === name);
-
-    if (match !== -1) available.splice(match, 1);
-
-    return match === -1;
+    return line === -1;
   });
+}
+
+function approvalOf({ type, name }: Deletion): string {
+  return `Deletes ${type} ${name}:`;
 }
 
 function readPlan(plan: unknown): { actions: Action[]; summary: Json } {
@@ -222,21 +171,19 @@ function isText(value: unknown): value is string {
 }
 
 if (import.meta.main) {
-  const path = process.argv[2];
-
-  if (!path) throw new Error('Pass the file with the plan, or - to read it from stdin.');
-
-  const plan = await (path === '-' ? Bun.stdin : Bun.file(path)).json().catch((cause: unknown) => {
-    throw unreadable(`${path} is not readable as JSON`, cause);
+  const plan: unknown = await Bun.stdin.json().catch((cause: unknown) => {
+    throw unreadable('it is not JSON', cause);
   });
-  const approvals: unknown = await Bun.file(new URL(`../../../${approvalsFile}`, import.meta.url))
-    .json()
-    .catch(() => undefined);
   const deletions = findDeletions(plan);
-  const problems = reviewDeletions(deletions, parseApprovals(approvals));
+  const unapproved = unapprovedDeletions(deletions, process.env.DESCRIPTION ?? '');
 
-  for (const problem of problems) console.error(problem);
+  for (const deletion of unapproved)
+    console.error(
+      'Unapproved deletion. Restore it in apps/twenty/src or, if it can go for good, add this ' +
+        'line to the pull request description, with your reason after the colon, and run the job ' +
+        `again:\n${approvalOf(deletion)}`
+    );
 
-  if (problems.length > 0) process.exitCode = 1;
+  if (unapproved.length > 0) process.exitCode = 1;
   else console.log(`Schema deletions: ${deletions.length}, all approved.`);
 }

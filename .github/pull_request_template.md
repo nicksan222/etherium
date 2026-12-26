@@ -21,5 +21,5 @@
 - [ ] `bun run check` passes.
 - [ ] I watched each new test fail before I made it pass.
 - [ ] `bun run test:integration` passes, if the change touches an entity, a command or a repository.
-- [ ] Each deletion in the Twenty schema is in `apps/twenty/approved-deletions.json` with its reason.
+- [ ] Each deletion in the Twenty schema has its line in Approach: `Deletes <type> <name>: <reason>`.
 - [ ] Each lint exception has its reason on the line.

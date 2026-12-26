@@ -1,11 +1,6 @@
 import { expect, test } from 'vite-plus/test';
 
-import {
-  findDeletions,
-  parseApprovals,
-  reviewDeletions,
-  unapprovedDeletions
-} from './schema-deletions.ts';
+import { findDeletions, unapprovedDeletions } from './schema-deletions.ts';
 
 /** Unedited output of `twenty app plan --prune --json`, CLI and server 2.75.0. */
 function fixture(name: string): Promise<unknown> {
@@ -51,7 +46,7 @@ const price = { type: 'fieldMetadata', name: 'rentalItem.price' };
 
 const view = { type: 'view', name: 'rentalItem.all' };
 
-const priceApproval = { ...price, reason: 'Replaced by the price list.' };
+const priceApproval = 'Deletes fieldMetadata rentalItem.price: replaced by the price list.';
 
 test('a plan that changes nothing deletes nothing', () => {
   expect(findDeletions(plan([]))).toEqual([]);
@@ -172,69 +167,43 @@ test.for(['delete', 'destructive', 'cascaded'])(
   }
 );
 
-test('an approval covers the deletion with its type and name', () => {
-  expect(unapprovedDeletions([price, view], [priceApproval])).toEqual([view]);
-  expect(unapprovedDeletions([price], [{ ...priceApproval, type: 'view' }])).toEqual([price]);
-});
+test('a line of the description approves the deletion with its type and name', () => {
+  const description = `## Approach\r\n\r\n${priceApproval}\r\n`;
 
-test('an approval covers one deletion, not every one that shares its name', () => {
-  expect(unapprovedDeletions([view, view], [{ ...view, reason: 'Unused.' }])).toEqual([view]);
-});
-
-test('the review asks to restore or approve each unapproved deletion', () => {
-  const problems = reviewDeletions([price, view], [priceApproval]);
-
-  expect(problems).toHaveLength(1);
-  expect(problems[0]).toContain('view rentalItem.all');
-  expect(problems[0]).toContain('{ "type": "view", "name": "rentalItem.all", "reason": "" }');
-});
-
-test('the suggested approval is refused until someone writes the reason', () => {
-  const [problem = ''] = reviewDeletions([view], []);
-  const [suggestion = ''] = /\{.+\}/.exec(problem) ?? [];
-  const approval: unknown = JSON.parse(suggestion);
-
-  expect(approval).toMatchObject(view);
-  expect(() => parseApprovals([approval])).toThrow('reason');
-});
-
-test('a change that deletes something must drop the approvals already used', () => {
-  const problems = reviewDeletions([view], [priceApproval, { ...view, reason: 'Unused.' }]);
-
-  expect(problems).toHaveLength(1);
-  expect(problems[0]).toContain('fieldMetadata rentalItem.price');
-  expect(problems[0]).toContain('Remove');
-});
-
-test('approvals already used do not fail a change that deletes nothing', () => {
-  expect(reviewDeletions([], [priceApproval])).toEqual([]);
-});
-
-test('reads the approvals', () => {
-  expect(parseApprovals([])).toEqual([]);
-  expect(parseApprovals([priceApproval])).toEqual([priceApproval]);
+  expect(unapprovedDeletions([price, view], description)).toEqual([view]);
+  expect(unapprovedDeletions([price], `- ${priceApproval}`)).toEqual([]);
 });
 
 test.for([
-  ['no list', {}],
-  ['an entry that is not an object', ['price']],
-  ['an entry without a type', [{ ...priceApproval, type: undefined }]],
-  ['an entry without a name', [{ ...priceApproval, name: '' }]],
-  ['an entry without a reason', [price]],
-  ['a blank reason', [{ ...priceApproval, reason: '  ' }]],
-  ['an unknown key', [{ ...priceApproval, expires: '2027-01-01' }]]
-] as const)('refuses approvals with %s', ([, content]) => {
-  expect(() => parseApprovals(content)).toThrow(/approved-deletions\.json.+"reason"/);
+  ['an empty description', ''],
+  ['another type', 'Deletes view rentalItem.price: unused.'],
+  ['a longer name', 'Deletes fieldMetadata rentalItem.priceList: unused.'],
+  ['no reason', 'Deletes fieldMetadata rentalItem.price'],
+  ['a blank reason', 'Deletes fieldMetadata rentalItem.price:  \nReplaced by the price list.'],
+  ['the line inside a comment', `<!-- ${priceApproval} -->\n<!--\n${priceApproval}\n-->`]
+] as const)('%s approves nothing', ([, description]) => {
+  expect(unapprovedDeletions([price], description)).toEqual([price]);
 });
 
+test('a line approves one deletion, not every one that shares its name', () => {
+  const line = 'Deletes view rentalItem.all: unused.';
+
+  expect(unapprovedDeletions([view, view], line)).toEqual([view]);
+  expect(unapprovedDeletions([view, view], `${line}\n${line}`)).toEqual([]);
+});
+
+const field = '4300a9a7-c0c1-4cd3-a3b4-8bd70bd72ebd.price';
+
 test.for([
-  ['deletes-field', 1, 'Unapproved deletion: fieldMetadata'],
-  ['adds-field', 0, 'Schema deletions: 0'],
-  ['rejected', 1, 'Twenty could not plan the change']
-] as const)('the command given %s exits with %i', async ([name, exitCode, output]) => {
-  const script = `${import.meta.dirname}/schema-deletions.ts`;
-  const run = Bun.spawnSync(['bun', script, '-'], {
-    stdin: new TextEncoder().encode(JSON.stringify(await fixture(name)))
+  ['deletes-field', '', 1, `Deletes fieldMetadata ${field}:\n`],
+  ['deletes-field', `Deletes fieldMetadata ${field}: unused.`, 0, 'Schema deletions: 1'],
+  ['adds-field', '', 0, 'Schema deletions: 0'],
+  ['rejected', '', 1, 'Twenty could not plan the change']
+] as const)('the command given %s and "%s" exits with %i', async (example) => {
+  const [name, description, exitCode, output] = example;
+  const run = Bun.spawnSync(['bun', `${import.meta.dirname}/schema-deletions.ts`], {
+    stdin: new TextEncoder().encode(JSON.stringify(await fixture(name))),
+    env: { ...process.env, DESCRIPTION: description }
   });
 
   expect(`${run.stdout}${run.stderr}`).toContain(output);

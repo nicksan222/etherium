@@ -1,6 +1,7 @@
 name: CI
 
 # Every check runs on pull requests and on pushes to main; `Test and build` summarizes them.
+# Dependabot's automatic merges start no run on main: GitHub ignores events a workflow causes.
 on:
   push:
     branches: [main]
@@ -142,6 +143,9 @@ jobs:
     needs: [hygiene, types]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -176,11 +180,20 @@ jobs:
         run: |
           corepack yarn install --immutable
           twenty app apply --create --yes
+      # Read now, not from the event, so running the job again sees an edited description. After a
+      # merge it comes from the pull request that brought the commit.
+      - name: Read the description of the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ github.event.pull_request && format('pulls/{0}', github.event.number) || format('commits/{0}/pulls', github.sha) }}
+        run: gh api "repos/$GITHUB_REPOSITORY/$SOURCE" --jq '[.] | flatten | .[].body // ""' > "$RUNNER_TEMP/description"
       # A failed plan reaches the script too, which reports its error and fails.
       - name: Reject deletions nobody approved
         run: |
+          DESCRIPTION=$(cat "$RUNNER_TEMP/description")
+          export DESCRIPTION
           twenty app plan --path apps/twenty --prune --json |
-            bun tooling/scripts/ci/schema-deletions.ts -
+            bun tooling/scripts/ci/schema-deletions.ts
 
   test-and-build:
     # The main branch ruleset requires this check; keep its exact name.
