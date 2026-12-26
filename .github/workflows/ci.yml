@@ -117,10 +117,30 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  integration:
+    name: Integration tests
+    needs: [hygiene, types]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up the toolchain
+        id: setup
+        uses: ./.github/actions/setup
+      - name: Start a Twenty test server
+        env:
+          TWENTY_VERSION: ${{ steps.setup.outputs.twenty-version }}
+        run: twenty local start "$TWENTY_VERSION" --test
+      - name: Install the app and test it on the server
+        run: bun run test:integration
+
   test-and-build:
     # The main branch ruleset requires this check; keep its exact name.
     name: Test and build
-    needs: [hygiene, types, unit, twenty, landing]
+    needs: [hygiene, types, unit, twenty, landing, integration]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20

@@ -11,7 +11,8 @@ export const lanes: Readonly<Record<string, string>> = {
   types: 'Types',
   unit: 'Unit tests',
   twenty: 'Twenty app',
-  landing: 'Landing page'
+  landing: 'Landing page',
+  integration: 'Integration tests'
 };
 
 export type Results = Readonly<Record<string, { result: string }>>;
