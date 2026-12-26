@@ -54,7 +54,7 @@ export function checkAcceptance({
 }
 
 /** The expiry and the version are also stored outside the snapshot, where the fingerprint misses them. */
-function checkAsSent(sentOffer: SentOffer): void {
+export function checkAsSent(sentOffer: SentOffer): void {
   const { snapshot, validUntil, version } = sentOffer;
 
   const isAsSent =

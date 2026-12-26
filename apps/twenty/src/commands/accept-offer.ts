@@ -51,7 +51,7 @@ export async function acceptOffer(
   requireDone(result);
 }
 
-async function requireSentOffer(sentOffers: SentOfferRepository, id: string) {
+export async function requireSentOffer(sentOffers: SentOfferRepository, id: string) {
   const found = await sentOffers.find(id);
 
   if (!found) throw new DomainError('SENT_OFFER_NOT_FOUND', "L'offerta inviata non esiste.");

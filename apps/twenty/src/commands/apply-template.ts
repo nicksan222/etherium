@@ -41,7 +41,7 @@ export async function applyTemplate(
   return requireDone(result);
 }
 
-async function requireTemplateItems(templates: TemplateRepository, templateId: string) {
+export async function requireTemplateItems(templates: TemplateRepository, templateId: string) {
   const items = await templates.findItems(templateId);
 
   if (items.length === 0)
@@ -50,7 +50,7 @@ async function requireTemplateItems(templates: TemplateRepository, templateId: s
   return items;
 }
 
-async function requireEvent(events: EventRepository, id: string) {
+export async function requireEvent(events: EventRepository, id: string) {
   const event = await events.find(id);
 
   if (!event) throw new DomainError('EVENT_NOT_FOUND', "L'evento non esiste.");
