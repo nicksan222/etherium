@@ -4,7 +4,7 @@ import { checkSendable } from '../domain/offer';
 import { buildOfferSnapshot, offerSubject } from '../domain/offer-document';
 import type { CurrentOffer, OfferRepository } from '../repositories/offer';
 
-async function requireOffer(offers: OfferRepository, id: string): Promise<CurrentOffer> {
+export async function requireOffer(offers: OfferRepository, id: string): Promise<CurrentOffer> {
   const offer = await offers.find(id);
 
   if (!offer) throw new DomainError('OFFER_NOT_FOUND', "L'offerta non esiste.");
