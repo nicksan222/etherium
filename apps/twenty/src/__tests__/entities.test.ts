@@ -24,3 +24,14 @@ test('a table on a record page shows only what belongs to that record', async ()
     await filesWith('views', /TABLE_WIDGET/)
   );
 });
+
+test('a new amount is in euros, the only currency we calculate with', async () => {
+  const folders = ['objects', 'fields'];
+
+  for (const folder of folders) {
+    const amounts = await filesWith(folder, /FieldType\.CURRENCY/);
+
+    expect(amounts).not.toEqual([]);
+    expect(await filesWith(folder, /currencyCode: "'EUR'"/)).toEqual(amounts);
+  }
+});
