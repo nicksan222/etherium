@@ -16,7 +16,6 @@
     "react-dom": "^19.0.0",
     "twenty-client-sdk": "2.75.0",
     "twenty-sdk": "2.75.0",
-    "twenty-ui": "2.75.0",
     "typescript": "^5.9.3"
   },
   "engines": {
