@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
+import { sortSchema } from 'scripts/sorted-schema';
 import { APPLICATION_UNIVERSAL_IDENTIFIER } from 'src/constants/universal-identifiers';
 import { CoreApiClient } from 'twenty-client-sdk/core';
 import { MetadataApiClient } from 'twenty-client-sdk/metadata';
@@ -47,7 +48,7 @@ test('the committed schema is the one this app has on the server', async () => {
   );
 
   expect(
-    committed === installed,
+    committed === sortSchema(installed!),
     'Run `bun run client:save` and commit apps/twenty/schema.graphql.'
   ).toBe(true);
 });
