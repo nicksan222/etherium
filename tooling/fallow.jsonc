@@ -127,6 +127,7 @@
         "apps/twenty/src/default-role.ts",
         "apps/twenty/src/{agents,command-menu-items,connection-providers,fields,front-components,indexes,logic-functions,navigation-menu-items,objects,page-layout-tabs,page-layout-widgets,page-layouts,permission-flags,roles,skills,timeline-activity-types,validation-rules,view-fields,views,workflows}/**/*.{ts,tsx}",
         "apps/twenty/src/__tests__/**",
+        "apps/twenty/src/**/*.integration-test.ts",
         "apps/twenty/scripts/**/*.ts"
       ],
       "usedExports": [

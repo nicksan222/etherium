@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 import { defineConfig } from 'vite-plus';
 
+import { alias } from './apps/twenty/vite.integration.config.ts';
 import { fmt } from './tooling/oxc/fmt.ts';
 import { lint } from './tooling/oxc/lint.ts';
 
@@ -9,9 +10,7 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   fmt,
   lint,
-  resolve: {
-    alias: { src: fileURLToPath(new URL('apps/twenty/src', import.meta.url)) }
-  },
+  resolve: { alias },
   test: {
     environment: 'node',
     include: ['{apps,packages,tooling}/**/*.test.{ts,tsx}'],
@@ -24,7 +23,7 @@ export default defineConfig({
         'apps/twenty/src/{domain,commands,repositories}/**/*.ts',
         'tooling/{architecture,scripts}/**/*.ts'
       ],
-      exclude: ['**/*.test.ts'],
+      exclude: ['**/*.{test,integration-test}.ts'],
       reporter: ['text', 'json', 'lcov'],
       thresholds: {
         'apps/twenty/src/{domain,commands,repositories}/**/*.ts': {
