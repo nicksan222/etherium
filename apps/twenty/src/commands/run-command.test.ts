@@ -2,7 +2,7 @@ import { beforeEach, expect, test } from 'vite-plus/test';
 
 import { inMemoryActionLog } from '../__tests__/fakes/in-memory-action-log';
 import { DomainError } from '../domain/domain-error';
-import { retryCommand, runCommand } from './run-command';
+import { requireDone, retryCommand, runCommand } from './run-command';
 
 const command = 'offer.freeze';
 
@@ -82,4 +82,10 @@ test('a new attempt after a failure uses the next key', async () => {
     `${idempotencyKey}:2`,
     `${idempotencyKey}:3`
   ]);
+});
+
+test('only a command that ran now gives its value', () => {
+  expect(requireDone({ status: 'DONE', value: 1 })).toBe(1);
+  expect(() => requireDone({ status: 'ALREADY_DONE' })).toThrow('già stata eseguita');
+  expect(() => requireDone({ status: 'IN_PROGRESS' })).toThrow('già in corso');
 });

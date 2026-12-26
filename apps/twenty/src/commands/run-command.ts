@@ -80,3 +80,12 @@ function statusOf({
 
   return running ? 'IN_PROGRESS' : 'PREVIOUS_ATTEMPT_FAILED';
 }
+
+/** The value of a command that had to run now. Anything else is a refusal the person can read. */
+export function requireDone<T>(result: CommandResult<T>): T {
+  if (result.status === 'DONE') return result.value;
+
+  throw result.status === 'ALREADY_DONE'
+    ? new DomainError('ALREADY_DONE', 'Questa operazione è già stata eseguita.')
+    : new DomainError('IN_PROGRESS', 'Questa operazione è già in corso: riprova tra poco.');
+}
