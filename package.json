@@ -3,6 +3,7 @@
   "private": true,
   "license": "UNLICENSED",
   "workspaces": [
+    "apps/landing",
     "packages/*",
     "tooling"
   ],
@@ -10,11 +11,12 @@
   "scripts": {
     "format": "vp fmt",
     "lint": "vp check --deny-warnings",
-    "typecheck": "tsc --noEmit -p tsconfig.json && (cd apps/twenty && yarn typecheck)",
+    "typecheck": "tsc --noEmit -p tsconfig.json && (cd apps/twenty && yarn typecheck) && yarn workspace @events/landing check",
     "test": "vp test run",
     "test:coverage": "vp test run --coverage",
     "test:integration": "vp test run --config apps/twenty/vite.integration.config.ts",
-    "build": "(cd apps/twenty && twenty app build)",
+    "build": "(cd apps/twenty && twenty app build) && yarn workspace @events/landing build",
+    "landing": "yarn workspace @events/landing dev",
     "check": "node tooling/scripts/prerequisites.ts && yarn lint && yarn typecheck && yarn test:coverage && yarn build"
   },
   "devDependencies": {

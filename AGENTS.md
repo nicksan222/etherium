@@ -4,11 +4,12 @@
 site. Rules and scripts live in `tooling/` and cover the whole repository. Everything goes
 through `yarn check` at the root, on your machine and in CI.
 
-| Path          | What it is                                | Yarn project                  |
-| ------------- | ----------------------------------------- | ----------------------------- |
-| `apps/twenty` | Twenty app: entities, commands and domain | its own, with its `yarn.lock` |
-| `packages/*`  | Code both apps use                        | workspace of the root         |
-| `tooling`     | Lint rules, architecture checks, scripts  | workspace of the root         |
+| Path           | What it is                                                       | Yarn project                  |
+| -------------- | ---------------------------------------------------------------- | ----------------------------- |
+| `apps/twenty`  | Twenty app: entities, commands and domain                        | its own, with its `yarn.lock` |
+| `apps/landing` | Public site in Astro: static, no secrets and no access to Twenty | workspace of the root         |
+| `packages/*`   | Code both apps use                                               | workspace of the root         |
+| `tooling`      | Lint rules, architecture checks, scripts                         | workspace of the root         |
 
 ## Why there are two lockfiles
 
@@ -52,6 +53,7 @@ project, and `node tooling/scripts/prerequisites.ts --install` installs both.
 | `yarn typecheck`        | Types of the apps and of `tooling`                      |
 | `yarn test`             | Unit tests; `yarn test:coverage` also measures coverage |
 | `yarn test:integration` | Installs the app on the local Twenty test server        |
+| `yarn landing`          | Serves the public site while you edit it                |
 | `yarn build`            | Builds the apps and uploads nothing                     |
 
 Vitest is imported from `vite-plus/test`. Its version is fixed by a resolution in `package.json`,
