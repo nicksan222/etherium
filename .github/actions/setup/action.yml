@@ -53,7 +53,9 @@ runs:
       if: ${{ inputs.projects != 'root' }}
       shell: bash
       working-directory: apps/twenty
-      run: corepack yarn install --immutable
+      run: |
+        corepack yarn install --immutable
+        bun scripts/client-schema.ts
 
     - name: Install the Twenty CLI
       id: twenty

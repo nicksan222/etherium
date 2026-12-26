@@ -72,7 +72,10 @@
       { "name": "commands", "patterns": ["apps/twenty/src/commands/**"] },
       { "name": "front-components", "patterns": ["apps/twenty/src/front-components/**"] },
       { "name": "entities", "patterns": ["apps/twenty/src/**"] },
-      { "name": "twenty-scripts", "patterns": ["apps/twenty/scripts/**"] },
+      {
+        "name": "twenty-scripts",
+        "patterns": ["apps/twenty/scripts/**", "apps/twenty/schema.graphql"]
+      },
       { "name": "landing", "patterns": ["apps/landing/**"] },
       { "name": "packages", "patterns": ["packages/**"] },
       { "name": "tooling", "patterns": ["tooling/**", "vite.config.ts", "apps/twenty/*.config.ts"] }

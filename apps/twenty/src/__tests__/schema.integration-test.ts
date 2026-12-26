@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+
 import { APPLICATION_UNIVERSAL_IDENTIFIER } from 'src/constants/universal-identifiers';
 import { CoreApiClient } from 'twenty-client-sdk/core';
 import { MetadataApiClient } from 'twenty-client-sdk/metadata';
@@ -34,4 +36,18 @@ test('a note can be created and destroyed', async () => {
   });
 
   expect(destroyNote?.id).toBe(id);
+});
+
+test('the committed schema is the one this app has on the server', async () => {
+  const [committed, installed] = await Promise.all(
+    [
+      '../../schema.graphql',
+      '../../node_modules/twenty-client-sdk/dist/core/generated/schema.graphql'
+    ].map((path) => readFile(new URL(path, import.meta.url), 'utf8'))
+  );
+
+  expect(
+    committed === installed,
+    'Run `bun run client:save` and commit apps/twenty/schema.graphql.'
+  ).toBe(true);
 });
