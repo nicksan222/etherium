@@ -180,7 +180,8 @@ test.for([
   ['a longer name', 'Deletes fieldMetadata rentalItem.priceList: unused.'],
   ['no reason', 'Deletes fieldMetadata rentalItem.price'],
   ['a blank reason', 'Deletes fieldMetadata rentalItem.price:  \nReplaced by the price list.'],
-  ['the line inside a comment', `<!-- ${priceApproval} -->\n<!--\n${priceApproval}\n-->`]
+  ['the line inside a comment', `<!-- ${priceApproval} -->\n<!--\n${priceApproval}\n-->`],
+  ['the line after a comment nobody closed', `<!--\n${priceApproval}`]
 ] as const)('%s approves nothing', ([, description]) => {
   expect(unapprovedDeletions([price], description)).toEqual([price]);
 });

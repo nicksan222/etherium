@@ -53,7 +53,7 @@ export function unapprovedDeletions(
   deletions: readonly Deletion[],
   description: string
 ): Deletion[] {
-  const lines = description.replaceAll(/<!--[\s\S]*?-->/g, '').split('\n');
+  const lines = description.replaceAll(/<!--[\s\S]*?(?:-->|$)/g, '').split('\n');
 
   return deletions.filter((deletion) => {
     const approval = approvalOf(deletion);
