@@ -1,6 +1,6 @@
 import type { Context, ESTree, Visitor } from 'vite-plus/lint/plugins';
 
-import { definition, stringLiteral } from './syntax.ts';
+import { definition, exportedName, stringLiteral } from './syntax.ts';
 
 export type ModuleEdge = {
   node: ESTree.Node;
@@ -11,9 +11,6 @@ export type ModuleEdge = {
   /** Exported names the edge reads; `*` for a namespace, a re-export of all or a loader. */
   names: string[];
 };
-
-export const exportedName = (node: ESTree.ModuleExportName) =>
-  node.type === 'Identifier' ? node.name : node.value;
 
 function importedName(specifier: ESTree.ImportDeclarationSpecifier): string {
   if (specifier.type === 'ImportNamespaceSpecifier') return '*';

@@ -28,6 +28,7 @@ test('planned files are accepted in both apps, and other workspaces are left alo
       'apps/twenty/src/commands/approve-event.ts',
       'apps/twenty/src/constants/universal-identifiers.ts',
       'apps/twenty/src/domain/money/amount.test.ts',
+      'apps/twenty/src/front-components/event-card.test.tsx',
       'apps/twenty/src/front-components/event-card.tsx',
       'apps/twenty/src/objects/event.ts',
       'apps/twenty/src/repositories/events.integration-test.ts',
@@ -88,7 +89,8 @@ test('names follow the case of their kind of file', async () => {
     'apps/twenty/src/domain/money.code.ts',
     'apps/twenty/src/domain/money.service.ts',
     'apps/twenty/src/domain/unit_price.ts',
-    'apps/twenty/src/objects/event.mts'
+    'apps/twenty/src/objects/event.mts',
+    'apps/twenty/src/repositories/events.integration-test.tsx'
   ];
 
   expect(await rejected(paths)).toEqual(paths);
@@ -134,7 +136,7 @@ test('messages say where the file goes, also for Windows paths', () => {
   );
 
   expect(layoutProblem('C:\\repo\\apps\\twenty\\src\\domain\\Money.ts')).toBe(
-    'Name files and folders in kebab-case and end files in .ts or .tsx, after .test or .integration-test for a test.'
+    'Name files and folders in kebab-case and end files in .ts or .tsx, unit tests in .test.ts or .test.tsx and integration tests in .integration-test.ts.'
   );
 
   expect(layoutProblem('C:\\repo\\apps\\landing\\src\\components\\card.astro')).toBe(

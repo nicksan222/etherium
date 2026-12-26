@@ -59,6 +59,11 @@ export const lint = {
     'events/assertion-boundary': 'error',
     'events/test-guard-assertions': 'error',
 
+    // Exceptions say what they silence and why.
+    'events/explained-exceptions': 'error',
+    'unicorn/no-abusive-eslint-disable': 'error',
+    'typescript/ban-ts-comment': 'error',
+
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
     'eslint/max-nested-callbacks': ['error', 3],

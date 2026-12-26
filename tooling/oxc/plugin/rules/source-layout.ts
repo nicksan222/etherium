@@ -56,7 +56,7 @@ const kebab = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const kebabFolder = new RegExp(`^${kebab}$`);
 
 /** Only `.ts` and `.tsx`: Twenty silently skips entities in any other file. */
-const kebabFile = new RegExp(`^${kebab}(?:\\.(?:test|integration-test))?\\.tsx?$`);
+const kebabFile = new RegExp(`^${kebab}(?:(?:\\.test)?\\.tsx?|\\.integration-test\\.ts)$`);
 
 const astroFile = /^[A-Z][A-Za-z0-9]*\.astro$/;
 
@@ -70,8 +70,8 @@ const messages = {
   folder: (app: string, folders: readonly string[]) =>
     `Move this file to a folder of ${app}/src: ${folders.join(', ')}.`,
   kebab:
-    'Name files and folders in kebab-case and end files in .ts or .tsx, after .test or ' +
-    '.integration-test for a test.',
+    'Name files and folders in kebab-case and end files in .ts or .tsx, unit tests in .test.ts or ' +
+    '.test.tsx and integration tests in .integration-test.ts.',
   astro: 'Name Astro components and layouts in PascalCase, such as EventCard.astro.',
   route:
     'Name pages after their URL in kebab-case, or after a route parameter such as [slug].astro.',

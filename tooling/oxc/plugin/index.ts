@@ -5,6 +5,7 @@ import authenticatedRoutes from './rules/authenticated-routes.ts';
 import domainPurity from './rules/domain-purity.ts';
 import entityShape from './rules/entity-shape.ts';
 import environment from './rules/environment.ts';
+import explainedExceptions from './rules/explained-exceptions.ts';
 import layerDependencies from './rules/layer-dependencies.ts';
 import noDeepRelativeImports from './rules/no-deep-relative-imports.ts';
 import noDoubleAssertion from './rules/no-double-assertion.ts';
@@ -22,6 +23,7 @@ export default definePlugin({
     'domain-purity': domainPurity,
     'entity-shape': entityShape,
     environment: environment,
+    'explained-exceptions': explainedExceptions,
     'layer-dependencies': layerDependencies,
     'no-deep-relative-imports': noDeepRelativeImports,
     'no-double-assertion': noDoubleAssertion,

@@ -123,6 +123,9 @@ export function member(
     : { module: base.module, name: `${base.name}.${name}` };
 }
 
+export const exportedName = (node: ESTree.ModuleExportName) =>
+  node.type === 'Identifier' ? node.name : node.value;
+
 function importedReference({ node, parent }: Definition): Reference | undefined {
   if (parent?.type !== 'ImportDeclaration') return undefined;
 
@@ -136,7 +139,7 @@ function importedReference({ node, parent }: Definition): Reference | undefined 
 
   return {
     module,
-    name: node.imported.type === 'Identifier' ? node.imported.name : node.imported.value
+    name: exportedName(node.imported)
   };
 }
 

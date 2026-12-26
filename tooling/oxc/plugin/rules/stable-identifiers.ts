@@ -23,10 +23,9 @@
 import type { Context, Definition, ESTree } from 'vite-plus/lint/plugins';
 import { defineRule } from 'vite-plus/lint/plugins';
 
-import { exportedName } from '../module-edges.ts';
 import { importedSource, sourceFolder, testFile, twentySource } from '../paths.ts';
 import type { Reference } from '../syntax.ts';
-import { definition, reference, staticName, unwrapped } from '../syntax.ts';
+import { definition, exportedName, reference, staticName, unwrapped } from '../syntax.ts';
 
 const uuidV4 = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
 

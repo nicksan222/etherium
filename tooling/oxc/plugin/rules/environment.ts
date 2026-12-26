@@ -6,7 +6,7 @@
  * │ Code whose result depends on variables nobody passed in. The app reads them once in      │
  * │ `src/environment.ts`; besides it only `src/__tests__`, `apps/twenty/scripts` and         │
  * │ `tooling/scripts` may. The landing is static and never reads any, `astro:env` included.  │
- * │ Of an .astro file oxlint reads the frontmatter and the scripts, not the markup.          │
+ * │ Oxlint skips the markup of .astro files, which `architecture:check` reads.              │
  * │                                                                                          │
  * │ Allowed:                                                                                 │
  * │   // apps/twenty/src/environment.ts                                                      │
