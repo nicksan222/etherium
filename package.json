@@ -1,0 +1,36 @@
+{
+  "name": "event-platform",
+  "private": true,
+  "license": "UNLICENSED",
+  "workspaces": [
+    "packages/*",
+    "tooling"
+  ],
+  "type": "module",
+  "scripts": {
+    "format": "vp fmt",
+    "lint": "vp check --deny-warnings",
+    "typecheck": "tsc --noEmit -p tsconfig.json && (cd apps/twenty && yarn typecheck)",
+    "test": "vp test run",
+    "test:coverage": "vp test run --coverage",
+    "test:integration": "vp test run --config apps/twenty/vite.integration.config.ts",
+    "build": "(cd apps/twenty && twenty app build)",
+    "check": "node tooling/scripts/prerequisites.ts && yarn lint && yarn typecheck && yarn test:coverage && yarn build"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "5.10.0",
+    "@types/node": "^24.7.2",
+    "@vitest/coverage-v8": "5.0.5",
+    "fallow": "3.38.0",
+    "typescript": "5.9.3",
+    "vite-plus": "1.4.0",
+    "vitest": "5.0.5"
+  },
+  "resolutions": {
+    "vitest": "5.0.5"
+  },
+  "engines": {
+    "node": "^24.5.0"
+  },
+  "packageManager": "yarn@4.18.1"
+}

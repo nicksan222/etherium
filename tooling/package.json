@@ -1,0 +1,6 @@
+{
+  "name": "@events/tooling",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module"
+}

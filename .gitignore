@@ -1,0 +1,24 @@
+# Written without a leading slash so every rule covers the apps too.
+node_modules/
+**/.yarn/*
+!**/.yarn/patches
+!**/.yarn/plugins
+!**/.yarn/releases
+!**/.yarn/sdks
+!**/.yarn/versions
+.pnp.*
+
+# Generated
+dist/
+build/
+coverage/
+generated/
+.astro/
+.twenty/
+*.tsbuildinfo
+
+# Local files
+.env*
+.DS_Store
+*.log
+*.pem
