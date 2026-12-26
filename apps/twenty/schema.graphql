@@ -328,6 +328,57 @@ enum DateGranularityEnum {
   YEAR
 }
 
+enum EventProjectStatusEnum {
+  """Annullato"""
+  CANCELLED
+
+  """Concluso"""
+  COMPLETED
+
+  """Confermato"""
+  CONFIRMED
+
+  """Bozza"""
+  DRAFT
+}
+
+enum EventRolePartEnum {
+  """Artista"""
+  ARTIST
+
+  """Committente"""
+  CLIENT
+
+  """Sposi"""
+  COUPLE
+
+  """Espositore"""
+  EXHIBITOR
+
+  """Organizzatore"""
+  PLANNER
+
+  """Sponsor"""
+  SPONSOR
+}
+
+enum EventSessionLayoutEnum {
+  """Banchetto"""
+  BANQUET
+
+  """Aula"""
+  CLASSROOM
+
+  """Cocktail"""
+  COCKTAIL
+
+  """Ballo"""
+  DANCE
+
+  """Platea"""
+  THEATRE
+}
+
 """This enum to filter by nullability"""
 enum FilterIs {
   """Non-nulish values"""
@@ -2861,6 +2912,24 @@ input AttachmentCreateInput {
   """Attachment target"""
   targetDashboardId: ID
 
+  """Attachments Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """Attachments Evento"""
+  targetEventProjectId: ID
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """Attachments Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """Attachments Sessione"""
+  targetEventSessionId: ID
+
   """Attachment target"""
   targetInboxThread: InboxThreadRelationInput
 
@@ -3006,6 +3075,24 @@ input AttachmentFilterInput {
   """Attachment target"""
   targetDashboardId: UUIDFilter
 
+  """Filter on fields of the related eventProject"""
+  targetEventProject: EventProjectFilterInput
+
+  """Attachments Evento"""
+  targetEventProjectId: UUIDFilter
+
+  """Filter on fields of the related eventRole"""
+  targetEventRole: EventRoleFilterInput
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRoleId: UUIDFilter
+
+  """Filter on fields of the related eventSession"""
+  targetEventSession: EventSessionFilterInput
+
+  """Attachments Sessione"""
+  targetEventSessionId: UUIDFilter
+
   """Filter on fields of the related inboxThread"""
   targetInboxThread: InboxThreadFilterInput
 
@@ -3089,6 +3176,15 @@ input AttachmentGroupByInput {
 
   """Group by fields of the related dashboard"""
   targetDashboard: DashboardGroupByInput
+
+  """Group by fields of the related eventProject"""
+  targetEventProject: EventProjectGroupByInput
+
+  """Group by fields of the related eventRole"""
+  targetEventRole: EventRoleGroupByInput
+
+  """Group by fields of the related eventSession"""
+  targetEventSession: EventSessionGroupByInput
 
   """Group by fields of the related inboxThread"""
   targetInboxThread: InboxThreadGroupByInput
@@ -3179,6 +3275,24 @@ input AttachmentOrderByInput {
 
   """Attachment target"""
   targetDashboardId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """Attachments Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """Attachments Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related inboxThread"""
   targetInboxThread: InboxThreadOrderByInput
@@ -3465,6 +3579,24 @@ input AttachmentOrderByWithGroupByAggregateInput {
   """Attachment target"""
   targetDashboardId: OrderByDirection
 
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """Attachments Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """Attachments Sessione"""
+  targetEventSessionId: OrderByDirection
+
   """Order by fields of the related inboxThread"""
   targetInboxThread: InboxThreadOrderByInput
 
@@ -3581,6 +3713,24 @@ input AttachmentOrderByWithGroupByInput {
 
   """Attachment target"""
   targetDashboardId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByWithGroupByInput
+
+  """Attachments Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByWithGroupByInput
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByWithGroupByInput
+
+  """Attachments Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related inboxThread"""
   targetInboxThread: InboxThreadOrderByWithGroupByInput
@@ -3709,6 +3859,24 @@ input AttachmentUpdateInput {
 
   """Attachment target"""
   targetDashboardId: ID
+
+  """Attachments Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """Attachments Evento"""
+  targetEventProjectId: ID
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """Attachments Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """Attachments Sessione"""
+  targetEventSessionId: ID
 
   """Attachment target"""
   targetInboxThread: InboxThreadRelationInput
@@ -11234,6 +11402,1638 @@ input EmailsUpdateInput {
   primaryEmail: String
 }
 
+input EventProjectConnectInput {
+  """Find a eventProject record based on its unique fields: id or sourceKey"""
+  where: EventProjectWhereUniqueInput
+}
+
+"""Un evento da organizzare, anche senza committente."""
+input EventProjectCreateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """Per spostare anche le attività usa il comando «Sposta evento»"""
+  eventDate: Date
+
+  eventType: String
+
+  expectedGuests: Float
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """Impedisce di creare due volte lo stesso evento"""
+  sourceKey: String
+
+  status: EventProjectStatusEnum
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+}
+
+"""Un evento da organizzare, anche senza committente."""
+input EventProjectFilterInput {
+  and: [EventProjectFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  """Per spostare anche le attività usa il comando «Sposta evento»"""
+  eventDate: DateFilter
+
+  eventType: StringFilter
+
+  expectedGuests: FloatFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: EventProjectFilterInput
+
+  or: [EventProjectFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  """Impedisce di creare due volte lo stesso evento"""
+  sourceKey: StringFilter
+
+  status: EventProjectStatusEnumFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+}
+
+"""Un evento da organizzare, anche senza committente."""
+input EventProjectGroupByInput {
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  """Per spostare anche le attività usa il comando «Sposta evento»"""
+  eventDate: GroupByDateGranularityInput
+
+  eventType: Boolean
+
+  expectedGuests: Boolean
+
+  name: Boolean
+
+  """Impedisce di creare due volte lo stesso evento"""
+  sourceKey: Boolean
+
+  status: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+}
+
+"""Un evento da organizzare, anche senza committente."""
+input EventProjectOrderByInput {
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  """Per spostare anche le attività usa il comando «Sposta evento»"""
+  eventDate: OrderByDirection
+
+  eventType: OrderByDirection
+
+  expectedGuests: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Impedisce di creare due volte lo stesso evento"""
+  sourceKey: OrderByDirection
+
+  status: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+"""Aggregate-based ordering"""
+input EventProjectOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field expectedGuests"""
+  avgExpectedGuests: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for eventDate"""
+  countEmptyEventDate: OrderByDirection
+
+  """Number of empty values for eventType"""
+  countEmptyEventType: OrderByDirection
+
+  """Number of empty values for expectedGuests"""
+  countEmptyExpectedGuests: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: OrderByDirection
+
+  """Number of empty values for status"""
+  countEmptyStatus: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for eventDate"""
+  countNotEmptyEventDate: OrderByDirection
+
+  """Number of non-empty values for eventType"""
+  countNotEmptyEventType: OrderByDirection
+
+  """Number of non-empty values for expectedGuests"""
+  countNotEmptyExpectedGuests: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: OrderByDirection
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for eventDate"""
+  countUniqueValuesEventDate: OrderByDirection
+
+  """Number of unique values for eventType"""
+  countUniqueValuesEventType: OrderByDirection
+
+  """Number of unique values for expectedGuests"""
+  countUniqueValuesExpectedGuests: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: OrderByDirection
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field eventDate"""
+  maxEventDate: OrderByDirection
+
+  """Maximum amount contained in the field expectedGuests"""
+  maxExpectedGuests: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field eventDate"""
+  minEventDate: OrderByDirection
+
+  """Minimum amount contained in the field expectedGuests"""
+  minExpectedGuests: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for eventDate"""
+  percentageEmptyEventDate: OrderByDirection
+
+  """Percentage of empty values for eventType"""
+  percentageEmptyEventType: OrderByDirection
+
+  """Percentage of empty values for expectedGuests"""
+  percentageEmptyExpectedGuests: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: OrderByDirection
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for eventDate"""
+  percentageNotEmptyEventDate: OrderByDirection
+
+  """Percentage of non-empty values for eventType"""
+  percentageNotEmptyEventType: OrderByDirection
+
+  """Percentage of non-empty values for expectedGuests"""
+  percentageNotEmptyExpectedGuests: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: OrderByDirection
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Sum of amounts contained in the field expectedGuests"""
+  sumExpectedGuests: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""Un evento da organizzare, anche senza committente."""
+input EventProjectOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: EventProjectOrderByWithGroupByAggregateInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  """Per spostare anche le attività usa il comando «Sposta evento»"""
+  eventDate: OrderByDateGranularityInput
+
+  eventType: OrderByDirection
+
+  expectedGuests: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Impedisce di creare due volte lo stesso evento"""
+  sourceKey: OrderByDirection
+
+  status: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+input EventProjectRelationInput {
+  """Connect to a eventProject record"""
+  connect: EventProjectConnectInput
+
+  """Create and connect a eventProject record"""
+  create: EventProjectCreateInput
+
+  """Disconnect from a eventProject record"""
+  disconnect: Boolean
+}
+
+input EventProjectStatusEnumFilter {
+  containsAny: [EventProjectStatusEnum]
+
+  eq: EventProjectStatusEnum
+
+  gt: EventProjectStatusEnum
+
+  gte: EventProjectStatusEnum
+
+  in: [EventProjectStatusEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: EventProjectStatusEnum
+
+  lte: EventProjectStatusEnum
+
+  neq: EventProjectStatusEnum
+}
+
+"""Un evento da organizzare, anche senza committente."""
+input EventProjectUpdateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """Per spostare anche le attività usa il comando «Sposta evento»"""
+  eventDate: Date
+
+  eventType: String
+
+  expectedGuests: Float
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """Impedisce di creare due volte lo stesso evento"""
+  sourceKey: String
+
+  status: EventProjectStatusEnum
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+}
+
+input EventProjectWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+
+  """Connect by Chiave di origine"""
+  sourceKey: String
+}
+
+input EventRoleConnectInput {
+  """Find a eventRole record based on its unique fields: id"""
+  where: EventRoleWhereUniqueInput
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+input EventRoleCreateInput {
+  company: CompanyRelationInput
+
+  companyId: ID
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  part: EventRolePartEnum
+
+  person: PersonRelationInput
+
+  personId: ID
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+input EventRoleFilterInput {
+  and: [EventRoleFilterInput]
+
+  """Filter on fields of the related company"""
+  company: CompanyFilterInput
+
+  companyId: UUIDFilter
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  """Filter on fields of the related eventProject"""
+  eventProject: EventProjectFilterInput
+
+  eventProjectId: UUIDFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: EventRoleFilterInput
+
+  or: [EventRoleFilterInput]
+
+  part: EventRolePartEnumFilter
+
+  """Filter on fields of the related person"""
+  person: PersonFilterInput
+
+  personId: UUIDFilter
+
+  """Position"""
+  position: FloatFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+input EventRoleGroupByInput {
+  """Group by fields of the related company"""
+  company: CompanyGroupByInput
+
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  """Group by fields of the related eventProject"""
+  eventProject: EventProjectGroupByInput
+
+  name: Boolean
+
+  part: Boolean
+
+  """Group by fields of the related person"""
+  person: PersonGroupByInput
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+input EventRoleOrderByInput {
+  """Order by fields of the related company"""
+  company: CompanyOrderByInput
+
+  companyId: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  part: OrderByDirection
+
+  """Order by fields of the related person"""
+  person: PersonOrderByInput
+
+  personId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+"""Aggregate-based ordering"""
+input EventRoleOrderByWithGroupByAggregateInput {
+  """Order by fields of the related company"""
+  company: CompanyOrderByInput
+
+  companyId: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for part"""
+  countEmptyPart: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for part"""
+  countNotEmptyPart: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for part"""
+  countUniqueValuesPart: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for part"""
+  percentageEmptyPart: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for part"""
+  percentageNotEmptyPart: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Order by fields of the related person"""
+  person: PersonOrderByInput
+
+  personId: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+input EventRoleOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: EventRoleOrderByWithGroupByAggregateInput
+
+  """Order by fields of the related company"""
+  company: CompanyOrderByWithGroupByInput
+
+  companyId: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByWithGroupByInput
+
+  eventProjectId: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  part: OrderByDirection
+
+  """Order by fields of the related person"""
+  person: PersonOrderByWithGroupByInput
+
+  personId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+input EventRolePartEnumFilter {
+  containsAny: [EventRolePartEnum]
+
+  eq: EventRolePartEnum
+
+  gt: EventRolePartEnum
+
+  gte: EventRolePartEnum
+
+  in: [EventRolePartEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: EventRolePartEnum
+
+  lte: EventRolePartEnum
+
+  neq: EventRolePartEnum
+}
+
+input EventRoleRelationInput {
+  """Connect to a eventRole record"""
+  connect: EventRoleConnectInput
+
+  """Create and connect a eventRole record"""
+  create: EventRoleCreateInput
+
+  """Disconnect from a eventRole record"""
+  disconnect: Boolean
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+input EventRoleUpdateInput {
+  company: CompanyRelationInput
+
+  companyId: ID
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  part: EventRolePartEnum
+
+  person: PersonRelationInput
+
+  personId: ID
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+}
+
+input EventRoleWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+}
+
+input EventSessionConnectInput {
+  """Find a eventSession record based on its unique fields: id"""
+  where: EventSessionWhereUniqueInput
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+input EventSessionCreateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  endsAt: DateTime
+
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
+
+  expectedPeople: Float
+
+  """ID"""
+  id: ID
+
+  layout: EventSessionLayoutEnum
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  space: VenueSpaceRelationInput
+
+  spaceId: ID
+
+  startsAt: DateTime
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  venue: VenueRelationInput
+
+  venueId: ID
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+input EventSessionFilterInput {
+  and: [EventSessionFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  endsAt: DateTimeFilter
+
+  """Filter on fields of the related eventProject"""
+  eventProject: EventProjectFilterInput
+
+  eventProjectId: UUIDFilter
+
+  expectedPeople: FloatFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  layout: EventSessionLayoutEnumFilter
+
+  name: StringFilter
+
+  not: EventSessionFilterInput
+
+  or: [EventSessionFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  """Filter on fields of the related venueSpace"""
+  space: VenueSpaceFilterInput
+
+  spaceId: UUIDFilter
+
+  startsAt: DateTimeFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  """Filter on fields of the related venue"""
+  venue: VenueFilterInput
+
+  venueId: UUIDFilter
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+input EventSessionGroupByInput {
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  endsAt: GroupByDateGranularityInput
+
+  """Group by fields of the related eventProject"""
+  eventProject: EventProjectGroupByInput
+
+  expectedPeople: Boolean
+
+  layout: Boolean
+
+  name: Boolean
+
+  """Group by fields of the related venueSpace"""
+  space: VenueSpaceGroupByInput
+
+  startsAt: GroupByDateGranularityInput
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+
+  """Group by fields of the related venue"""
+  venue: VenueGroupByInput
+}
+
+input EventSessionLayoutEnumFilter {
+  containsAny: [EventSessionLayoutEnum]
+
+  eq: EventSessionLayoutEnum
+
+  gt: EventSessionLayoutEnum
+
+  gte: EventSessionLayoutEnum
+
+  in: [EventSessionLayoutEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: EventSessionLayoutEnum
+
+  lte: EventSessionLayoutEnum
+
+  neq: EventSessionLayoutEnum
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+input EventSessionOrderByInput {
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  endsAt: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
+
+  expectedPeople: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  layout: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Order by fields of the related venueSpace"""
+  space: VenueSpaceOrderByInput
+
+  spaceId: OrderByDirection
+
+  startsAt: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByInput
+
+  venueId: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input EventSessionOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field expectedPeople"""
+  avgExpectedPeople: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for endsAt"""
+  countEmptyEndsAt: OrderByDirection
+
+  """Number of empty values for expectedPeople"""
+  countEmptyExpectedPeople: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for layout"""
+  countEmptyLayout: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for startsAt"""
+  countEmptyStartsAt: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for endsAt"""
+  countNotEmptyEndsAt: OrderByDirection
+
+  """Number of non-empty values for expectedPeople"""
+  countNotEmptyExpectedPeople: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for layout"""
+  countNotEmptyLayout: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for startsAt"""
+  countNotEmptyStartsAt: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for endsAt"""
+  countUniqueValuesEndsAt: OrderByDirection
+
+  """Number of unique values for expectedPeople"""
+  countUniqueValuesExpectedPeople: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for layout"""
+  countUniqueValuesLayout: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for startsAt"""
+  countUniqueValuesStartsAt: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field endsAt"""
+  maxEndsAt: OrderByDirection
+
+  """Maximum amount contained in the field expectedPeople"""
+  maxExpectedPeople: OrderByDirection
+
+  """Latest date contained in the field startsAt"""
+  maxStartsAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field endsAt"""
+  minEndsAt: OrderByDirection
+
+  """Minimum amount contained in the field expectedPeople"""
+  minExpectedPeople: OrderByDirection
+
+  """Earliest date contained in the field startsAt"""
+  minStartsAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for endsAt"""
+  percentageEmptyEndsAt: OrderByDirection
+
+  """Percentage of empty values for expectedPeople"""
+  percentageEmptyExpectedPeople: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for layout"""
+  percentageEmptyLayout: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for startsAt"""
+  percentageEmptyStartsAt: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for endsAt"""
+  percentageNotEmptyEndsAt: OrderByDirection
+
+  """Percentage of non-empty values for expectedPeople"""
+  percentageNotEmptyExpectedPeople: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for layout"""
+  percentageNotEmptyLayout: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for startsAt"""
+  percentageNotEmptyStartsAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Order by fields of the related venueSpace"""
+  space: VenueSpaceOrderByInput
+
+  spaceId: OrderByDirection
+
+  """Sum of amounts contained in the field expectedPeople"""
+  sumExpectedPeople: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByInput
+
+  venueId: OrderByDirection
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+input EventSessionOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: EventSessionOrderByWithGroupByAggregateInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  endsAt: OrderByDateGranularityInput
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByWithGroupByInput
+
+  eventProjectId: OrderByDirection
+
+  expectedPeople: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  layout: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Order by fields of the related venueSpace"""
+  space: VenueSpaceOrderByWithGroupByInput
+
+  spaceId: OrderByDirection
+
+  startsAt: OrderByDateGranularityInput
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByWithGroupByInput
+
+  venueId: OrderByDirection
+}
+
+input EventSessionRelationInput {
+  """Connect to a eventSession record"""
+  connect: EventSessionConnectInput
+
+  """Create and connect a eventSession record"""
+  create: EventSessionCreateInput
+
+  """Disconnect from a eventSession record"""
+  disconnect: Boolean
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+input EventSessionUpdateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  endsAt: DateTime
+
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
+
+  expectedPeople: Float
+
+  """ID"""
+  id: ID
+
+  layout: EventSessionLayoutEnum
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  space: VenueSpaceRelationInput
+
+  spaceId: ID
+
+  startsAt: DateTime
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  venue: VenueRelationInput
+
+  venueId: ID
+}
+
+input EventSessionWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+}
+
 input FileItemInput {
   fileId: UUID!
 
@@ -14601,6 +16401,24 @@ input InboxThreadTargetCreateInput {
   """Record the chat is attached to"""
   targetCompanyId: ID
 
+  """InboxThreadTargets Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """InboxThreadTargets Evento"""
+  targetEventProjectId: ID
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """InboxThreadTargets Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """InboxThreadTargets Sessione"""
+  targetEventSessionId: ID
+
   """Record the chat is attached to"""
   targetOpportunity: OpportunityRelationInput
 
@@ -14676,6 +16494,24 @@ input InboxThreadTargetFilterInput {
   """Record the chat is attached to"""
   targetCompanyId: UUIDFilter
 
+  """Filter on fields of the related eventProject"""
+  targetEventProject: EventProjectFilterInput
+
+  """InboxThreadTargets Evento"""
+  targetEventProjectId: UUIDFilter
+
+  """Filter on fields of the related eventRole"""
+  targetEventRole: EventRoleFilterInput
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRoleId: UUIDFilter
+
+  """Filter on fields of the related eventSession"""
+  targetEventSession: EventSessionFilterInput
+
+  """InboxThreadTargets Sessione"""
+  targetEventSessionId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -14730,6 +16566,15 @@ input InboxThreadTargetGroupByInput {
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
+  """Group by fields of the related eventProject"""
+  targetEventProject: EventProjectGroupByInput
+
+  """Group by fields of the related eventRole"""
+  targetEventRole: EventRoleGroupByInput
+
+  """Group by fields of the related eventSession"""
+  targetEventSession: EventSessionGroupByInput
+
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
 
@@ -14780,6 +16625,24 @@ input InboxThreadTargetOrderByInput {
 
   """Record the chat is attached to"""
   targetCompanyId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """InboxThreadTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """InboxThreadTargets Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -14919,6 +16782,24 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
   """Record the chat is attached to"""
   targetCompanyId: OrderByDirection
 
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """InboxThreadTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """InboxThreadTargets Sessione"""
+  targetEventSessionId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -14990,6 +16871,24 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """Record the chat is attached to"""
   targetCompanyId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByWithGroupByInput
+
+  """InboxThreadTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByWithGroupByInput
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByWithGroupByInput
+
+  """InboxThreadTargets Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -15070,6 +16969,24 @@ input InboxThreadTargetUpdateInput {
 
   """Record the chat is attached to"""
   targetCompanyId: ID
+
+  """InboxThreadTargets Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """InboxThreadTargets Evento"""
+  targetEventProjectId: ID
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """InboxThreadTargets Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """InboxThreadTargets Sessione"""
+  targetEventSessionId: ID
 
   """Record the chat is attached to"""
   targetOpportunity: OpportunityRelationInput
@@ -21179,6 +23096,24 @@ input NoteTargetCreateInput {
   """NoteTarget target"""
   targetCompanyId: ID
 
+  """NoteTargets Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """NoteTargets Evento"""
+  targetEventProjectId: ID
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """NoteTargets Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """NoteTargets Sessione"""
+  targetEventSessionId: ID
+
   """NoteTarget target"""
   targetOpportunity: OpportunityRelationInput
 
@@ -21266,6 +23201,24 @@ input NoteTargetFilterInput {
   """NoteTarget target"""
   targetCompanyId: UUIDFilter
 
+  """Filter on fields of the related eventProject"""
+  targetEventProject: EventProjectFilterInput
+
+  """NoteTargets Evento"""
+  targetEventProjectId: UUIDFilter
+
+  """Filter on fields of the related eventRole"""
+  targetEventRole: EventRoleFilterInput
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRoleId: UUIDFilter
+
+  """Filter on fields of the related eventSession"""
+  targetEventSession: EventSessionFilterInput
+
+  """NoteTargets Sessione"""
+  targetEventSessionId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -21322,6 +23275,15 @@ input NoteTargetGroupByInput {
 
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
+
+  """Group by fields of the related eventProject"""
+  targetEventProject: EventProjectGroupByInput
+
+  """Group by fields of the related eventRole"""
+  targetEventRole: EventRoleGroupByInput
+
+  """Group by fields of the related eventSession"""
+  targetEventSession: EventSessionGroupByInput
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
@@ -21388,6 +23350,24 @@ input NoteTargetOrderByInput {
 
   """NoteTarget target"""
   targetCompanyId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """NoteTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """NoteTargets Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -21590,6 +23570,24 @@ input NoteTargetOrderByWithGroupByAggregateInput {
   """NoteTarget target"""
   targetCompanyId: OrderByDirection
 
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """NoteTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """NoteTargets Sessione"""
+  targetEventSessionId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -21670,6 +23668,24 @@ input NoteTargetOrderByWithGroupByInput {
 
   """NoteTarget target"""
   targetCompanyId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByWithGroupByInput
+
+  """NoteTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByWithGroupByInput
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByWithGroupByInput
+
+  """NoteTargets Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -21762,6 +23778,24 @@ input NoteTargetUpdateInput {
 
   """NoteTarget target"""
   targetCompanyId: ID
+
+  """NoteTargets Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """NoteTargets Evento"""
+  targetEventProjectId: ID
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """NoteTargets Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """NoteTargets Sessione"""
+  targetEventSessionId: ID
 
   """NoteTarget target"""
   targetOpportunity: OpportunityRelationInput
@@ -21883,6 +23917,10 @@ input OpportunityCreateInput {
   """Date when the record was deleted"""
   deletedAt: DateTime
 
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
+
   """ID"""
   id: ID
 
@@ -21942,6 +23980,11 @@ input OpportunityFilterInput {
   """Date when the record was deleted"""
   deletedAt: DateTimeFilter
 
+  """Filter on fields of the related eventProject"""
+  eventProject: EventProjectFilterInput
+
+  eventProjectId: UUIDFilter
+
   """ID"""
   id: UUIDFilter
 
@@ -21997,6 +24040,9 @@ input OpportunityGroupByInput {
   """The creator of the record"""
   createdBy: ActorGroupByInput
 
+  """Group by fields of the related eventProject"""
+  eventProject: EventProjectGroupByInput
+
   """The opportunity name"""
   name: Boolean
 
@@ -22038,6 +24084,11 @@ input OpportunityOrderByInput {
 
   """Date when the record was deleted"""
   deletedAt: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
 
   """ID"""
   id: OrderByDirection
@@ -22192,6 +24243,11 @@ input OpportunityOrderByWithGroupByAggregateInput {
   """Number of unique values for updatedBy"""
   countUniqueValuesUpdatedBy: OrderByDirection
 
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByInput
+
+  eventProjectId: OrderByDirection
+
   """Maximal amount contained in the field amount"""
   maxAmountAmountMicros: OrderByDirection
 
@@ -22339,6 +24395,11 @@ input OpportunityOrderByWithGroupByInput {
   """Date when the record was deleted"""
   deletedAt: OrderByDateGranularityInput
 
+  """Order by fields of the related eventProject"""
+  eventProject: EventProjectOrderByWithGroupByInput
+
+  eventProjectId: OrderByDirection
+
   """ID"""
   id: OrderByDirection
 
@@ -22428,6 +24489,10 @@ input OpportunityUpdateInput {
 
   """Date when the record was deleted"""
   deletedAt: DateTime
+
+  eventProject: EventProjectRelationInput
+
+  eventProjectId: ID
 
   """ID"""
   id: ID
@@ -24728,6 +26793,24 @@ input TaskTargetCreateInput {
   """TaskTarget target"""
   targetCompanyId: ID
 
+  """TaskTargets Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """TaskTargets Evento"""
+  targetEventProjectId: ID
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """TaskTargets Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """TaskTargets Sessione"""
+  targetEventSessionId: ID
+
   """TaskTarget target"""
   targetOpportunity: OpportunityRelationInput
 
@@ -24815,6 +26898,24 @@ input TaskTargetFilterInput {
   """TaskTarget target"""
   targetCompanyId: UUIDFilter
 
+  """Filter on fields of the related eventProject"""
+  targetEventProject: EventProjectFilterInput
+
+  """TaskTargets Evento"""
+  targetEventProjectId: UUIDFilter
+
+  """Filter on fields of the related eventRole"""
+  targetEventRole: EventRoleFilterInput
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRoleId: UUIDFilter
+
+  """Filter on fields of the related eventSession"""
+  targetEventSession: EventSessionFilterInput
+
+  """TaskTargets Sessione"""
+  targetEventSessionId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -24874,6 +26975,15 @@ input TaskTargetGroupByInput {
 
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
+
+  """Group by fields of the related eventProject"""
+  targetEventProject: EventProjectGroupByInput
+
+  """Group by fields of the related eventRole"""
+  targetEventRole: EventRoleGroupByInput
+
+  """Group by fields of the related eventSession"""
+  targetEventSession: EventSessionGroupByInput
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
@@ -24937,6 +27047,24 @@ input TaskTargetOrderByInput {
 
   """TaskTarget target"""
   targetCompanyId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """TaskTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """TaskTargets Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -25139,6 +27267,24 @@ input TaskTargetOrderByWithGroupByAggregateInput {
   """TaskTarget target"""
   targetCompanyId: OrderByDirection
 
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """TaskTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """TaskTargets Sessione"""
+  targetEventSessionId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -25219,6 +27365,24 @@ input TaskTargetOrderByWithGroupByInput {
 
   """TaskTarget target"""
   targetCompanyId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByWithGroupByInput
+
+  """TaskTargets Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByWithGroupByInput
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByWithGroupByInput
+
+  """TaskTargets Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -25311,6 +27475,24 @@ input TaskTargetUpdateInput {
 
   """TaskTarget target"""
   targetCompanyId: ID
+
+  """TaskTargets Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """TaskTargets Evento"""
+  targetEventProjectId: ID
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """TaskTargets Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """TaskTargets Sessione"""
+  targetEventSessionId: ID
 
   """TaskTarget target"""
   targetOpportunity: OpportunityRelationInput
@@ -25486,6 +27668,24 @@ input TimelineActivityCreateInput {
   """Event target"""
   targetDashboardId: ID
 
+  """TimelineActivities Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """TimelineActivities Evento"""
+  targetEventProjectId: ID
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """TimelineActivities Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """TimelineActivities Sessione"""
+  targetEventSessionId: ID
+
   """Event target"""
   targetMessageCampaign: MessageCampaignRelationInput
 
@@ -25630,6 +27830,24 @@ input TimelineActivityFilterInput {
   """Event target"""
   targetDashboardId: UUIDFilter
 
+  """Filter on fields of the related eventProject"""
+  targetEventProject: EventProjectFilterInput
+
+  """TimelineActivities Evento"""
+  targetEventProjectId: UUIDFilter
+
+  """Filter on fields of the related eventRole"""
+  targetEventRole: EventRoleFilterInput
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRoleId: UUIDFilter
+
+  """Filter on fields of the related eventSession"""
+  targetEventSession: EventSessionFilterInput
+
+  """TimelineActivities Sessione"""
+  targetEventSessionId: UUIDFilter
+
   """Filter on fields of the related messageCampaign"""
   targetMessageCampaign: MessageCampaignFilterInput
 
@@ -25732,6 +27950,15 @@ input TimelineActivityGroupByInput {
   """Group by fields of the related dashboard"""
   targetDashboard: DashboardGroupByInput
 
+  """Group by fields of the related eventProject"""
+  targetEventProject: EventProjectGroupByInput
+
+  """Group by fields of the related eventRole"""
+  targetEventRole: EventRoleGroupByInput
+
+  """Group by fields of the related eventSession"""
+  targetEventSession: EventSessionGroupByInput
+
   """Group by fields of the related messageCampaign"""
   targetMessageCampaign: MessageCampaignGroupByInput
 
@@ -25830,6 +28057,24 @@ input TimelineActivityOrderByInput {
 
   """Event target"""
   targetDashboardId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """TimelineActivities Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """TimelineActivities Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related messageCampaign"""
   targetMessageCampaign: MessageCampaignOrderByInput
@@ -26185,6 +28430,24 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
   """Event target"""
   targetDashboardId: OrderByDirection
 
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByInput
+
+  """TimelineActivities Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByInput
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByInput
+
+  """TimelineActivities Sessione"""
+  targetEventSessionId: OrderByDirection
+
   """Order by fields of the related messageCampaign"""
   targetMessageCampaign: MessageCampaignOrderByInput
 
@@ -26316,6 +28579,24 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """Event target"""
   targetDashboardId: OrderByDirection
+
+  """Order by fields of the related eventProject"""
+  targetEventProject: EventProjectOrderByWithGroupByInput
+
+  """TimelineActivities Evento"""
+  targetEventProjectId: OrderByDirection
+
+  """Order by fields of the related eventRole"""
+  targetEventRole: EventRoleOrderByWithGroupByInput
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRoleId: OrderByDirection
+
+  """Order by fields of the related eventSession"""
+  targetEventSession: EventSessionOrderByWithGroupByInput
+
+  """TimelineActivities Sessione"""
+  targetEventSessionId: OrderByDirection
 
   """Order by fields of the related messageCampaign"""
   targetMessageCampaign: MessageCampaignOrderByWithGroupByInput
@@ -26465,6 +28746,24 @@ input TimelineActivityUpdateInput {
 
   """Event target"""
   targetDashboardId: ID
+
+  """TimelineActivities Evento"""
+  targetEventProject: EventProjectRelationInput
+
+  """TimelineActivities Evento"""
+  targetEventProjectId: ID
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRole: EventRoleRelationInput
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """TimelineActivities Sessione"""
+  targetEventSession: EventSessionRelationInput
+
+  """TimelineActivities Sessione"""
+  targetEventSessionId: ID
 
   """Event target"""
   targetMessageCampaign: MessageCampaignRelationInput
@@ -31273,6 +33572,24 @@ type Attachment {
   """Attachment target"""
   targetDashboardId: ID
 
+  """Attachments Evento"""
+  targetEventProject: EventProject
+
+  """Attachments Evento"""
+  targetEventProjectId: ID
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRole: EventRole
+
+  """Attachments Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """Attachments Sessione"""
+  targetEventSession: EventSession
+
+  """Attachments Sessione"""
+  targetEventSessionId: ID
+
   """Attachment target"""
   targetInboxThread: InboxThread
 
@@ -31378,6 +33695,15 @@ type AttachmentConnection {
   """Number of empty values for targetDashboard"""
   countEmptyTargetDashboard: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetInboxThread"""
   countEmptyTargetInboxThread: Int
 
@@ -31453,6 +33779,15 @@ type AttachmentConnection {
   """Number of non-empty values for targetDashboard"""
   countNotEmptyTargetDashboard: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetInboxThread"""
   countNotEmptyTargetInboxThread: Int
 
@@ -31527,6 +33862,15 @@ type AttachmentConnection {
 
   """Number of unique values for targetDashboard"""
   countUniqueValuesTargetDashboard: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetInboxThread"""
   countUniqueValuesTargetInboxThread: Int
@@ -31625,6 +33969,15 @@ type AttachmentConnection {
   """Percentage of empty values for targetDashboard"""
   percentageEmptyTargetDashboard: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetInboxThread"""
   percentageEmptyTargetInboxThread: Float
 
@@ -31699,6 +34052,15 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetDashboard"""
   percentageNotEmptyTargetDashboard: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetInboxThread"""
   percentageNotEmptyTargetInboxThread: Float
@@ -31788,6 +34150,15 @@ type AttachmentGroupByConnection {
   """Number of empty values for targetDashboard"""
   countEmptyTargetDashboard: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetInboxThread"""
   countEmptyTargetInboxThread: Int
 
@@ -31863,6 +34234,15 @@ type AttachmentGroupByConnection {
   """Number of non-empty values for targetDashboard"""
   countNotEmptyTargetDashboard: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetInboxThread"""
   countNotEmptyTargetInboxThread: Int
 
@@ -31937,6 +34317,15 @@ type AttachmentGroupByConnection {
 
   """Number of unique values for targetDashboard"""
   countUniqueValuesTargetDashboard: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetInboxThread"""
   countUniqueValuesTargetInboxThread: Int
@@ -32037,6 +34426,15 @@ type AttachmentGroupByConnection {
   """Percentage of empty values for targetDashboard"""
   percentageEmptyTargetDashboard: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetInboxThread"""
   percentageEmptyTargetInboxThread: Float
 
@@ -32111,6 +34509,15 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetDashboard"""
   percentageNotEmptyTargetDashboard: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetInboxThread"""
   percentageNotEmptyTargetInboxThread: Float
@@ -38122,6 +40529,8 @@ type Company {
   """The company website URL. We use this url to fetch the company icon"""
   domainName: Links
 
+  eventRoles(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventRoleFilterInput, orderBy: [EventRoleOrderByInput], viewId: UUID): EventRoleConnection
+
   """ID"""
   id: UUID!
 
@@ -39150,6 +41559,1579 @@ type Emails {
   categories: JSON
 
   primaryEmail: String
+}
+
+"""Un evento da organizzare, anche senza committente."""
+type EventProject {
+  """EventProjects tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """Per spostare anche le attività usa il comando «Sposta evento»"""
+  eventDate: Date
+
+  eventRoles(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventRoleFilterInput, orderBy: [EventRoleOrderByInput], viewId: UUID): EventRoleConnection
+
+  eventType: String
+
+  expectedGuests: Float
+
+  """ID"""
+  id: UUID!
+
+  """EventProjects tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """EventProjects tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  opportunities(first: Int, last: Int, offset: Int, before: String, after: String, filter: OpportunityFilterInput, orderBy: [OpportunityOrderByInput], viewId: UUID): OpportunityConnection
+
+  """Position"""
+  position: Position!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sessions(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventSessionFilterInput, orderBy: [EventSessionOrderByInput], viewId: UUID): EventSessionConnection
+
+  """Impedisce di creare due volte lo stesso evento"""
+  sourceKey: String
+
+  status: EventProjectStatusEnum
+
+  """EventProjects tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """EventProjects tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+}
+
+"""Un evento da organizzare, anche senza committente."""
+type EventProjectConnection {
+  """Average amount contained in the field expectedGuests"""
+  avgExpectedGuests: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for eventDate"""
+  countEmptyEventDate: Int
+
+  """Number of empty values for eventType"""
+  countEmptyEventType: Int
+
+  """Number of empty values for expectedGuests"""
+  countEmptyExpectedGuests: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for eventDate"""
+  countNotEmptyEventDate: Int
+
+  """Number of non-empty values for eventType"""
+  countNotEmptyEventType: Int
+
+  """Number of non-empty values for expectedGuests"""
+  countNotEmptyExpectedGuests: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for eventDate"""
+  countUniqueValuesEventDate: Int
+
+  """Number of unique values for eventType"""
+  countUniqueValuesEventType: Int
+
+  """Number of unique values for expectedGuests"""
+  countUniqueValuesExpectedGuests: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [EventProjectEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field eventDate"""
+  maxEventDate: DateTime
+
+  """Maximum amount contained in the field expectedGuests"""
+  maxExpectedGuests: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field eventDate"""
+  minEventDate: DateTime
+
+  """Minimum amount contained in the field expectedGuests"""
+  minExpectedGuests: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for eventDate"""
+  percentageEmptyEventDate: Float
+
+  """Percentage of empty values for eventType"""
+  percentageEmptyEventType: Float
+
+  """Percentage of empty values for expectedGuests"""
+  percentageEmptyExpectedGuests: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for eventDate"""
+  percentageNotEmptyEventDate: Float
+
+  """Percentage of non-empty values for eventType"""
+  percentageNotEmptyEventType: Float
+
+  """Percentage of non-empty values for expectedGuests"""
+  percentageNotEmptyExpectedGuests: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field expectedGuests"""
+  sumExpectedGuests: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Un evento da organizzare, anche senza committente."""
+type EventProjectEdge {
+  cursor: Cursor!
+
+  node: EventProject!
+}
+
+"""Un evento da organizzare, anche senza committente."""
+type EventProjectGroupByConnection {
+  """Average amount contained in the field expectedGuests"""
+  avgExpectedGuests: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for eventDate"""
+  countEmptyEventDate: Int
+
+  """Number of empty values for eventType"""
+  countEmptyEventType: Int
+
+  """Number of empty values for expectedGuests"""
+  countEmptyExpectedGuests: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for eventDate"""
+  countNotEmptyEventDate: Int
+
+  """Number of non-empty values for eventType"""
+  countNotEmptyEventType: Int
+
+  """Number of non-empty values for expectedGuests"""
+  countNotEmptyExpectedGuests: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for eventDate"""
+  countUniqueValuesEventDate: Int
+
+  """Number of unique values for eventType"""
+  countUniqueValuesEventType: Int
+
+  """Number of unique values for expectedGuests"""
+  countUniqueValuesExpectedGuests: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [EventProjectEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field eventDate"""
+  maxEventDate: DateTime
+
+  """Maximum amount contained in the field expectedGuests"""
+  maxExpectedGuests: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field eventDate"""
+  minEventDate: DateTime
+
+  """Minimum amount contained in the field expectedGuests"""
+  minExpectedGuests: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for eventDate"""
+  percentageEmptyEventDate: Float
+
+  """Percentage of empty values for eventType"""
+  percentageEmptyEventType: Float
+
+  """Percentage of empty values for expectedGuests"""
+  percentageEmptyExpectedGuests: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for eventDate"""
+  percentageNotEmptyEventDate: Float
+
+  """Percentage of non-empty values for eventType"""
+  percentageNotEmptyEventType: Float
+
+  """Percentage of non-empty values for expectedGuests"""
+  percentageNotEmptyExpectedGuests: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field expectedGuests"""
+  sumExpectedGuests: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+type EventRole {
+  """EventRoles tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  company: Company
+
+  companyId: ID
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  eventProject: EventProject
+
+  eventProjectId: ID
+
+  """ID"""
+  id: UUID!
+
+  """EventRoles tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """EventRoles tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  part: EventRolePartEnum
+
+  person: Person
+
+  personId: ID
+
+  """Position"""
+  position: Position!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """EventRoles tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """EventRoles tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+type EventRoleConnection {
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for part"""
+  countEmptyPart: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for part"""
+  countNotEmptyPart: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for part"""
+  countUniqueValuesPart: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [EventRoleEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for part"""
+  percentageEmptyPart: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for part"""
+  percentageNotEmptyPart: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+type EventRoleEdge {
+  cursor: Cursor!
+
+  node: EventRole!
+}
+
+"""Chi partecipa a un evento e con quale ruolo."""
+type EventRoleGroupByConnection {
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for part"""
+  countEmptyPart: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for part"""
+  countNotEmptyPart: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for part"""
+  countUniqueValuesPart: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [EventRoleEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for part"""
+  percentageEmptyPart: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for part"""
+  percentageNotEmptyPart: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+type EventSession {
+  """EventSessions tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  endsAt: DateTime
+
+  eventProject: EventProject
+
+  eventProjectId: ID
+
+  expectedPeople: Float
+
+  """ID"""
+  id: UUID!
+
+  """EventSessions tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  layout: EventSessionLayoutEnum
+
+  name: String
+
+  """EventSessions tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  """Position"""
+  position: Position!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  space: VenueSpace
+
+  spaceId: ID
+
+  startsAt: DateTime
+
+  """EventSessions tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """EventSessions tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  venue: Venue
+
+  venueId: ID
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+type EventSessionConnection {
+  """Average amount contained in the field expectedPeople"""
+  avgExpectedPeople: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for endsAt"""
+  countEmptyEndsAt: Int
+
+  """Number of empty values for expectedPeople"""
+  countEmptyExpectedPeople: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for layout"""
+  countEmptyLayout: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for startsAt"""
+  countEmptyStartsAt: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for endsAt"""
+  countNotEmptyEndsAt: Int
+
+  """Number of non-empty values for expectedPeople"""
+  countNotEmptyExpectedPeople: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for layout"""
+  countNotEmptyLayout: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for startsAt"""
+  countNotEmptyStartsAt: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for endsAt"""
+  countUniqueValuesEndsAt: Int
+
+  """Number of unique values for expectedPeople"""
+  countUniqueValuesExpectedPeople: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for layout"""
+  countUniqueValuesLayout: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for startsAt"""
+  countUniqueValuesStartsAt: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [EventSessionEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field endsAt"""
+  maxEndsAt: DateTime
+
+  """Maximum amount contained in the field expectedPeople"""
+  maxExpectedPeople: Float
+
+  """Latest date contained in the field startsAt"""
+  maxStartsAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field endsAt"""
+  minEndsAt: DateTime
+
+  """Minimum amount contained in the field expectedPeople"""
+  minExpectedPeople: Float
+
+  """Earliest date contained in the field startsAt"""
+  minStartsAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for endsAt"""
+  percentageEmptyEndsAt: Float
+
+  """Percentage of empty values for expectedPeople"""
+  percentageEmptyExpectedPeople: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for layout"""
+  percentageEmptyLayout: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for startsAt"""
+  percentageEmptyStartsAt: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for endsAt"""
+  percentageNotEmptyEndsAt: Float
+
+  """Percentage of non-empty values for expectedPeople"""
+  percentageNotEmptyExpectedPeople: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for layout"""
+  percentageNotEmptyLayout: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for startsAt"""
+  percentageNotEmptyStartsAt: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field expectedPeople"""
+  sumExpectedPeople: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+type EventSessionEdge {
+  cursor: Cursor!
+
+  node: EventSession!
+}
+
+"""Una parte dell’evento, in un luogo e a un orario."""
+type EventSessionGroupByConnection {
+  """Average amount contained in the field expectedPeople"""
+  avgExpectedPeople: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for endsAt"""
+  countEmptyEndsAt: Int
+
+  """Number of empty values for expectedPeople"""
+  countEmptyExpectedPeople: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for layout"""
+  countEmptyLayout: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for startsAt"""
+  countEmptyStartsAt: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for endsAt"""
+  countNotEmptyEndsAt: Int
+
+  """Number of non-empty values for expectedPeople"""
+  countNotEmptyExpectedPeople: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for layout"""
+  countNotEmptyLayout: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for startsAt"""
+  countNotEmptyStartsAt: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for endsAt"""
+  countUniqueValuesEndsAt: Int
+
+  """Number of unique values for expectedPeople"""
+  countUniqueValuesExpectedPeople: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for layout"""
+  countUniqueValuesLayout: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for startsAt"""
+  countUniqueValuesStartsAt: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [EventSessionEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field endsAt"""
+  maxEndsAt: DateTime
+
+  """Maximum amount contained in the field expectedPeople"""
+  maxExpectedPeople: Float
+
+  """Latest date contained in the field startsAt"""
+  maxStartsAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field endsAt"""
+  minEndsAt: DateTime
+
+  """Minimum amount contained in the field expectedPeople"""
+  minExpectedPeople: Float
+
+  """Earliest date contained in the field startsAt"""
+  minStartsAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for endsAt"""
+  percentageEmptyEndsAt: Float
+
+  """Percentage of empty values for expectedPeople"""
+  percentageEmptyExpectedPeople: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for layout"""
+  percentageEmptyLayout: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for startsAt"""
+  percentageEmptyStartsAt: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for endsAt"""
+  percentageNotEmptyEndsAt: Float
+
+  """Percentage of non-empty values for expectedPeople"""
+  percentageNotEmptyExpectedPeople: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for layout"""
+  percentageNotEmptyLayout: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for startsAt"""
+  percentageNotEmptyStartsAt: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field expectedPeople"""
+  sumExpectedPeople: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
 }
 
 type FileObject {
@@ -42531,6 +46513,24 @@ type InboxThreadTarget {
   """Record the chat is attached to"""
   targetCompanyId: ID
 
+  """InboxThreadTargets Evento"""
+  targetEventProject: EventProject
+
+  """InboxThreadTargets Evento"""
+  targetEventProjectId: ID
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRole: EventRole
+
+  """InboxThreadTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """InboxThreadTargets Sessione"""
+  targetEventSession: EventSession
+
+  """InboxThreadTargets Sessione"""
+  targetEventSessionId: ID
+
   """Record the chat is attached to"""
   targetOpportunity: Opportunity
 
@@ -42591,6 +46591,15 @@ type InboxThreadTargetConnection {
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -42627,6 +46636,15 @@ type InboxThreadTargetConnection {
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -42662,6 +46680,15 @@ type InboxThreadTargetConnection {
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -42721,6 +46748,15 @@ type InboxThreadTargetConnection {
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -42756,6 +46792,15 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -42806,6 +46851,15 @@ type InboxThreadTargetGroupByConnection {
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -42842,6 +46896,15 @@ type InboxThreadTargetGroupByConnection {
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -42877,6 +46940,15 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -42938,6 +47010,15 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -42973,6 +47054,15 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -48241,6 +52331,18 @@ type Mutation {
 
   createDashboards(data: [DashboardCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Dashboard!]
 
+  createEventProject(data: EventProjectCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): EventProject
+
+  createEventProjects(data: [EventProjectCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [EventProject!]
+
+  createEventRole(data: EventRoleCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): EventRole
+
+  createEventRoles(data: [EventRoleCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [EventRole!]
+
+  createEventSession(data: EventSessionCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): EventSession
+
+  createEventSessions(data: [EventSessionCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [EventSession!]
+
   createInboxMessage(data: InboxMessageCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): InboxMessage
 
   createInboxMessagePart(data: InboxMessagePartCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): InboxMessagePart
@@ -48420,6 +52522,18 @@ type Mutation {
   deleteDashboard(id: UUID!): Dashboard
 
   deleteDashboards(filter: DashboardFilterInput!): [Dashboard!]
+
+  deleteEventProject(id: UUID!): EventProject
+
+  deleteEventProjects(filter: EventProjectFilterInput!): [EventProject!]
+
+  deleteEventRole(id: UUID!): EventRole
+
+  deleteEventRoles(filter: EventRoleFilterInput!): [EventRole!]
+
+  deleteEventSession(id: UUID!): EventSession
+
+  deleteEventSessions(filter: EventSessionFilterInput!): [EventSession!]
 
   deleteInboxMessage(id: UUID!): InboxMessage
 
@@ -48601,6 +52715,18 @@ type Mutation {
 
   destroyDashboards(filter: DashboardFilterInput!): [Dashboard!]
 
+  destroyEventProject(id: UUID!): EventProject
+
+  destroyEventProjects(filter: EventProjectFilterInput!): [EventProject!]
+
+  destroyEventRole(id: UUID!): EventRole
+
+  destroyEventRoles(filter: EventRoleFilterInput!): [EventRole!]
+
+  destroyEventSession(id: UUID!): EventSession
+
+  destroyEventSessions(filter: EventSessionFilterInput!): [EventSession!]
+
   destroyInboxMessage(id: UUID!): InboxMessage
 
   destroyInboxMessagePart(id: UUID!): InboxMessagePart
@@ -48749,6 +52875,12 @@ type Mutation {
 
   mergeDashboards(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Dashboard
 
+  mergeEventProjects(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): EventProject
+
+  mergeEventRoles(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): EventRole
+
+  mergeEventSessions(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): EventSession
+
   mergeInboxMessageParts(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): InboxMessagePart
 
   mergeInboxMessageReactions(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): InboxMessageReaction
@@ -48870,6 +53002,18 @@ type Mutation {
   restoreDashboard(id: UUID!): Dashboard
 
   restoreDashboards(filter: DashboardFilterInput!): [Dashboard!]
+
+  restoreEventProject(id: UUID!): EventProject
+
+  restoreEventProjects(filter: EventProjectFilterInput!): [EventProject!]
+
+  restoreEventRole(id: UUID!): EventRole
+
+  restoreEventRoles(filter: EventRoleFilterInput!): [EventRole!]
+
+  restoreEventSession(id: UUID!): EventSession
+
+  restoreEventSessions(filter: EventSessionFilterInput!): [EventSession!]
 
   restoreInboxMessage(id: UUID!): InboxMessage
 
@@ -49050,6 +53194,18 @@ type Mutation {
   updateDashboard(id: UUID!, data: DashboardUpdateInput!): Dashboard
 
   updateDashboards(data: DashboardUpdateInput!, filter: DashboardFilterInput!): [Dashboard!]
+
+  updateEventProject(id: UUID!, data: EventProjectUpdateInput!): EventProject
+
+  updateEventProjects(data: EventProjectUpdateInput!, filter: EventProjectFilterInput!): [EventProject!]
+
+  updateEventRole(id: UUID!, data: EventRoleUpdateInput!): EventRole
+
+  updateEventRoles(data: EventRoleUpdateInput!, filter: EventRoleFilterInput!): [EventRole!]
+
+  updateEventSession(id: UUID!, data: EventSessionUpdateInput!): EventSession
+
+  updateEventSessions(data: EventSessionUpdateInput!, filter: EventSessionFilterInput!): [EventSession!]
 
   updateInboxMessage(id: UUID!, data: InboxMessageUpdateInput!): InboxMessage
 
@@ -49619,6 +53775,24 @@ type NoteTarget {
   """NoteTarget target"""
   targetCompanyId: ID
 
+  """NoteTargets Evento"""
+  targetEventProject: EventProject
+
+  """NoteTargets Evento"""
+  targetEventProjectId: ID
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRole: EventRole
+
+  """NoteTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """NoteTargets Sessione"""
+  targetEventSession: EventSession
+
+  """NoteTargets Sessione"""
+  targetEventSessionId: ID
+
   """NoteTarget target"""
   targetOpportunity: Opportunity
 
@@ -49685,6 +53859,15 @@ type NoteTargetConnection {
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -49733,6 +53916,15 @@ type NoteTargetConnection {
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -49780,6 +53972,15 @@ type NoteTargetConnection {
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -49851,6 +54052,15 @@ type NoteTargetConnection {
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -49898,6 +54108,15 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -49960,6 +54179,15 @@ type NoteTargetGroupByConnection {
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -50008,6 +54236,15 @@ type NoteTargetGroupByConnection {
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -50055,6 +54292,15 @@ type NoteTargetGroupByConnection {
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -50128,6 +54374,15 @@ type NoteTargetGroupByConnection {
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -50175,6 +54430,15 @@ type NoteTargetGroupByConnection {
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -50232,6 +54496,10 @@ type Opportunity {
 
   """Date when the record was deleted"""
   deletedAt: DateTime
+
+  eventProject: EventProject
+
+  eventProjectId: ID
 
   """ID"""
   id: UUID!
@@ -50793,6 +55061,8 @@ type Person {
 
   """Contact's Emails"""
   emails: Emails
+
+  eventRoles(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventRoleFilterInput, orderBy: [EventRoleOrderByInput], viewId: UUID): EventRoleConnection
 
   """ID"""
   id: UUID!
@@ -51475,6 +55745,24 @@ type Query {
   dashboards(first: Int, last: Int, offset: Int, before: String, after: String, filter: DashboardFilterInput, orderBy: [DashboardOrderByInput], viewId: UUID): DashboardConnection
 
   dashboardsGroupBy(groupBy: [DashboardGroupByInput!]!, filter: DashboardFilterInput, orderBy: [DashboardOrderByWithGroupByInput], orderByForRecords: [DashboardOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [DashboardGroupByConnection!]
+
+  eventProject(filter: EventProjectFilterInput!): EventProject
+
+  eventProjects(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventProjectFilterInput, orderBy: [EventProjectOrderByInput], viewId: UUID): EventProjectConnection
+
+  eventProjectsGroupBy(groupBy: [EventProjectGroupByInput!]!, filter: EventProjectFilterInput, orderBy: [EventProjectOrderByWithGroupByInput], orderByForRecords: [EventProjectOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [EventProjectGroupByConnection!]
+
+  eventRole(filter: EventRoleFilterInput!): EventRole
+
+  eventRoles(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventRoleFilterInput, orderBy: [EventRoleOrderByInput], viewId: UUID): EventRoleConnection
+
+  eventRolesGroupBy(groupBy: [EventRoleGroupByInput!]!, filter: EventRoleFilterInput, orderBy: [EventRoleOrderByWithGroupByInput], orderByForRecords: [EventRoleOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [EventRoleGroupByConnection!]
+
+  eventSession(filter: EventSessionFilterInput!): EventSession
+
+  eventSessions(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventSessionFilterInput, orderBy: [EventSessionOrderByInput], viewId: UUID): EventSessionConnection
+
+  eventSessionsGroupBy(groupBy: [EventSessionGroupByInput!]!, filter: EventSessionFilterInput, orderBy: [EventSessionOrderByWithGroupByInput], orderByForRecords: [EventSessionOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [EventSessionGroupByConnection!]
 
   inboxMessage(filter: InboxMessageFilterInput!): InboxMessage
 
@@ -53184,6 +57472,24 @@ type TaskTarget {
   """TaskTarget target"""
   targetCompanyId: ID
 
+  """TaskTargets Evento"""
+  targetEventProject: EventProject
+
+  """TaskTargets Evento"""
+  targetEventProjectId: ID
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRole: EventRole
+
+  """TaskTargets Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """TaskTargets Sessione"""
+  targetEventSession: EventSession
+
+  """TaskTargets Sessione"""
+  targetEventSessionId: ID
+
   """TaskTarget target"""
   targetOpportunity: Opportunity
 
@@ -53256,6 +57562,15 @@ type TaskTargetConnection {
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -53304,6 +57619,15 @@ type TaskTargetConnection {
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -53351,6 +57675,15 @@ type TaskTargetConnection {
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -53422,6 +57755,15 @@ type TaskTargetConnection {
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -53469,6 +57811,15 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -53531,6 +57882,15 @@ type TaskTargetGroupByConnection {
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -53579,6 +57939,15 @@ type TaskTargetGroupByConnection {
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -53626,6 +57995,15 @@ type TaskTargetGroupByConnection {
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -53699,6 +58077,15 @@ type TaskTargetGroupByConnection {
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -53746,6 +58133,15 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -53830,6 +58226,24 @@ type TimelineActivity {
 
   """Event target"""
   targetDashboardId: ID
+
+  """TimelineActivities Evento"""
+  targetEventProject: EventProject
+
+  """TimelineActivities Evento"""
+  targetEventProjectId: ID
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRole: EventRole
+
+  """TimelineActivities Ruolo nell’evento"""
+  targetEventRoleId: ID
+
+  """TimelineActivities Sessione"""
+  targetEventSession: EventSession
+
+  """TimelineActivities Sessione"""
+  targetEventSessionId: ID
 
   """Event target"""
   targetMessageCampaign: MessageCampaign
@@ -53957,6 +58371,15 @@ type TimelineActivityConnection {
   """Number of empty values for targetDashboard"""
   countEmptyTargetDashboard: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetMessageCampaign"""
   countEmptyTargetMessageCampaign: Int
 
@@ -54044,6 +58467,15 @@ type TimelineActivityConnection {
   """Number of non-empty values for targetDashboard"""
   countNotEmptyTargetDashboard: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetMessageCampaign"""
   countNotEmptyTargetMessageCampaign: Int
 
@@ -54130,6 +58562,15 @@ type TimelineActivityConnection {
 
   """Number of unique values for targetDashboard"""
   countUniqueValuesTargetDashboard: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetMessageCampaign"""
   countUniqueValuesTargetMessageCampaign: Int
@@ -54246,6 +58687,15 @@ type TimelineActivityConnection {
   """Percentage of empty values for targetDashboard"""
   percentageEmptyTargetDashboard: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetMessageCampaign"""
   percentageEmptyTargetMessageCampaign: Float
 
@@ -54332,6 +58782,15 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetDashboard"""
   percentageNotEmptyTargetDashboard: Float
+
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
 
   """Percentage of non-empty values for targetMessageCampaign"""
   percentageNotEmptyTargetMessageCampaign: Float
@@ -54433,6 +58892,15 @@ type TimelineActivityGroupByConnection {
   """Number of empty values for targetDashboard"""
   countEmptyTargetDashboard: Int
 
+  """Number of empty values for targetEventProject"""
+  countEmptyTargetEventProject: Int
+
+  """Number of empty values for targetEventRole"""
+  countEmptyTargetEventRole: Int
+
+  """Number of empty values for targetEventSession"""
+  countEmptyTargetEventSession: Int
+
   """Number of empty values for targetMessageCampaign"""
   countEmptyTargetMessageCampaign: Int
 
@@ -54520,6 +58988,15 @@ type TimelineActivityGroupByConnection {
   """Number of non-empty values for targetDashboard"""
   countNotEmptyTargetDashboard: Int
 
+  """Number of non-empty values for targetEventProject"""
+  countNotEmptyTargetEventProject: Int
+
+  """Number of non-empty values for targetEventRole"""
+  countNotEmptyTargetEventRole: Int
+
+  """Number of non-empty values for targetEventSession"""
+  countNotEmptyTargetEventSession: Int
+
   """Number of non-empty values for targetMessageCampaign"""
   countNotEmptyTargetMessageCampaign: Int
 
@@ -54606,6 +59083,15 @@ type TimelineActivityGroupByConnection {
 
   """Number of unique values for targetDashboard"""
   countUniqueValuesTargetDashboard: Int
+
+  """Number of unique values for targetEventProject"""
+  countUniqueValuesTargetEventProject: Int
+
+  """Number of unique values for targetEventRole"""
+  countUniqueValuesTargetEventRole: Int
+
+  """Number of unique values for targetEventSession"""
+  countUniqueValuesTargetEventSession: Int
 
   """Number of unique values for targetMessageCampaign"""
   countUniqueValuesTargetMessageCampaign: Int
@@ -54724,6 +59210,15 @@ type TimelineActivityGroupByConnection {
   """Percentage of empty values for targetDashboard"""
   percentageEmptyTargetDashboard: Float
 
+  """Percentage of empty values for targetEventProject"""
+  percentageEmptyTargetEventProject: Float
+
+  """Percentage of empty values for targetEventRole"""
+  percentageEmptyTargetEventRole: Float
+
+  """Percentage of empty values for targetEventSession"""
+  percentageEmptyTargetEventSession: Float
+
   """Percentage of empty values for targetMessageCampaign"""
   percentageEmptyTargetMessageCampaign: Float
 
@@ -54811,6 +59306,15 @@ type TimelineActivityGroupByConnection {
   """Percentage of non-empty values for targetDashboard"""
   percentageNotEmptyTargetDashboard: Float
 
+  """Percentage of non-empty values for targetEventProject"""
+  percentageNotEmptyTargetEventProject: Float
+
+  """Percentage of non-empty values for targetEventRole"""
+  percentageNotEmptyTargetEventRole: Float
+
+  """Percentage of non-empty values for targetEventSession"""
+  percentageNotEmptyTargetEventSession: Float
+
   """Percentage of non-empty values for targetMessageCampaign"""
   percentageNotEmptyTargetMessageCampaign: Float
 
@@ -54895,6 +59399,8 @@ type Venue {
 
   """Search vector"""
   searchVector: TSVector
+
+  sessions(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventSessionFilterInput, orderBy: [EventSessionOrderByInput], viewId: UUID): EventSessionConnection
 
   sourceUrl: Links
 
@@ -55414,6 +59920,8 @@ type VenueSpace {
 
   """Search vector"""
   searchVector: TSVector
+
+  sessions(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventSessionFilterInput, orderBy: [EventSessionOrderByInput], viewId: UUID): EventSessionConnection
 
   """VenueSpaces tied to the Task Target"""
   taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
