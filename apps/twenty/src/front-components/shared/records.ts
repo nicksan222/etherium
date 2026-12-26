@@ -43,6 +43,12 @@ export async function readRecords<T>(
 const nextPage = ({ hasNextPage, endCursor }: Page<unknown>['pageInfo']) =>
   hasNextPage ? endCursor : null;
 
+export async function readRecord<T>(objects: string, id: string): Promise<T | undefined> {
+  const [record] = await readRecords<T>(objects, { filter: equals('id', id) });
+
+  return record;
+}
+
 export const equals = (field: string, value: string) => `${field}[eq]:"${value}"`;
 
 /** Twenty refuses an empty list, so ask only when there is something to look for. */
