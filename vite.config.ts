@@ -15,6 +15,32 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['apps/**/*.test.ts', 'tooling/**/*.test.ts'],
-    testTimeout: 30_000
+    testTimeout: 30_000,
+    coverage: {
+      provider: 'v8',
+      // Listed so a file no test imports still counts. The tooling has no threshold of its own:
+      // Fallow reads its coverage to score complexity.
+      include: [
+        'apps/twenty/src/{domain,commands,repositories}/**/*.ts',
+        'tooling/{architecture,scripts}/**/*.ts'
+      ],
+      exclude: ['**/*.test.ts'],
+      reporter: ['text', 'json', 'lcov'],
+      thresholds: {
+        'apps/twenty/src/{domain,commands,repositories}/**/*.ts': {
+          lines: 90,
+          functions: 90,
+          statements: 90,
+          branches: 85
+        },
+        'apps/twenty/src/domain/**/*.ts': {
+          perFile: true,
+          lines: 100,
+          functions: 100,
+          statements: 100,
+          branches: 95
+        }
+      }
+    }
   }
 });

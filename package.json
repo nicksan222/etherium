@@ -16,10 +16,11 @@
     "test": "bun --bun vp test run",
     "test:coverage": "bun --bun vp test run --coverage",
     "test:integration": "bun --bun vp test run --config apps/twenty/vite.integration.config.ts",
+    "fallow:check": "bun --bun fallow --config tooling/fallow.jsonc --fail-on-issues",
     "build": "bun run --cwd apps/twenty build && bun run --cwd apps/landing build",
     "landing": "bun run --cwd apps/landing dev",
     "check:setup": "bun tooling/scripts/prerequisites.ts --install",
-    "check": "bun tooling/scripts/prerequisites.ts && bun run lint && bun run architecture:check && bun run typecheck && bun run test:coverage && bun run build"
+    "check": "bun tooling/scripts/prerequisites.ts && bun run lint && bun run architecture:check && bun run typecheck && bun run test:coverage && bun run fallow:check && bun run build"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "5.10.0",

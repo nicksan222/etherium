@@ -1,0 +1,153 @@
+{
+  "$schema": "../node_modules/fallow/schema.json",
+  "minimumVersion": "3.38.0",
+  // Not a root workspace: without this Fallow reports every Twenty entity as unused.
+  "workspaces": {
+    "patterns": ["apps/twenty"]
+  },
+  // Twenty gives these to front components; see frontComponentSharedDependencies.
+  "ignoreDependencies": ["react", "react-dom", "twenty-ui"],
+  // Exports of private workspaces must have a real consumer.
+  "includeEntryExports": true,
+  "failOnParseError": true,
+  "rules": {
+    "unused-files": "error",
+    "unused-exports": "error",
+    "unused-types": "error",
+    "unused-dependencies": "error",
+    "unused-dev-dependencies": "error",
+    "unused-optional-dependencies": "error",
+    "unused-enum-members": "error",
+    "unused-class-members": "error",
+    "unresolved-imports": "error",
+    "unlisted-dependencies": "error",
+    "duplicate-exports": "error",
+    "circular-dependencies": "error",
+    "re-export-cycle": "error",
+    "package-cycle": "error",
+    "boundary-violation": "error",
+    "stale-suppressions": "error",
+    "require-suppression-reason": "error"
+  },
+  // CRAP weighs complexity against the coverage `bun run test:coverage` measured just before.
+  "health": {
+    "maxCyclomatic": 10,
+    "maxCognitive": 15,
+    "maxUnitSize": 60,
+    "maxCrap": 30,
+    "coverage": "coverage/coverage-final.json",
+    // 111 is just above the score of an uncovered function at the cyclomatic limit of 10.
+    "thresholdOverrides": [
+      {
+        "files": ["tooling/oxc/**"],
+        "maxCrap": 111,
+        "reason": "Oxlint runs the rules in its own process, outside the measured coverage; wiring.test.ts requires a test for each rule."
+      },
+      {
+        "files": ["apps/twenty/src/__tests__/**"],
+        "maxCrap": 111,
+        "reason": "Runs only against a Twenty server, outside the measured coverage."
+      }
+    ]
+  },
+  // --fail-on-issues rejects every clone group; threshold: 0 alone would not.
+  "duplicates": {
+    "mode": "mild",
+    "minTokens": 50,
+    "minLines": 5,
+    "minOccurrences": 2,
+    // Tests count too.
+    "ignoreDefaults": false
+  },
+  "boundaries": {
+    // The first matching zone wins.
+    "zones": [
+      {
+        "name": "tests",
+        "patterns": ["**/*.test.*", "**/*.integration-test.ts", "apps/twenty/src/__tests__/**"]
+      },
+      { "name": "domain", "patterns": ["apps/twenty/src/domain/**"] },
+      { "name": "constants", "patterns": ["apps/twenty/src/constants/**"] },
+      { "name": "repositories", "patterns": ["apps/twenty/src/repositories/**"] },
+      { "name": "commands", "patterns": ["apps/twenty/src/commands/**"] },
+      { "name": "front-components", "patterns": ["apps/twenty/src/front-components/**"] },
+      { "name": "entities", "patterns": ["apps/twenty/src/**"] },
+      { "name": "twenty-scripts", "patterns": ["apps/twenty/scripts/**"] },
+      { "name": "landing", "patterns": ["apps/landing/**"] },
+      { "name": "packages", "patterns": ["packages/**"] },
+      { "name": "tooling", "patterns": ["tooling/**", "vite.config.ts", "apps/twenty/*.config.ts"] }
+    ],
+    "rules": [
+      { "from": "domain", "allow": ["domain"] },
+      { "from": "constants", "allow": ["constants"] },
+      { "from": "repositories", "allow": ["repositories", "domain"] },
+      { "from": "commands", "allow": ["commands", "domain", "repositories"] },
+      { "from": "front-components", "allow": ["front-components", "domain", "constants"] },
+      {
+        "from": "entities",
+        "allow": ["entities", "front-components", "constants", "domain", "repositories", "commands"]
+      },
+      { "from": "landing", "allow": ["landing", "packages"] },
+      { "from": "packages", "allow": ["packages"] },
+      { "from": "tooling", "allow": ["tooling"] },
+      {
+        "from": "twenty-scripts",
+        "allow": [
+          "twenty-scripts",
+          "entities",
+          "front-components",
+          "constants",
+          "domain",
+          "repositories",
+          "commands"
+        ]
+      },
+      {
+        "from": "tests",
+        "allow": [
+          "tests",
+          "entities",
+          "front-components",
+          "constants",
+          "domain",
+          "repositories",
+          "commands",
+          "twenty-scripts",
+          "landing",
+          "packages",
+          "tooling"
+        ]
+      }
+    ],
+    "coverage": { "requireAllFiles": true }
+  },
+  "framework": [
+    {
+      "name": "events-twenty",
+      "enablers": ["twenty-sdk"],
+      // Twenty finds entities by their default export; nothing imports them.
+      "entryPoints": [
+        "apps/twenty/src/application-config.ts",
+        "apps/twenty/src/default-role.ts",
+        "apps/twenty/src/{agents,command-menu-items,connection-providers,fields,front-components,indexes,logic-functions,navigation-menu-items,objects,page-layout-tabs,page-layout-widgets,page-layouts,permission-flags,roles,skills,timeline-activity-types,validation-rules,view-fields,views,workflows}/**/*.{ts,tsx}",
+        "apps/twenty/src/__tests__/**"
+      ],
+      "usedExports": [
+        { "pattern": "apps/twenty/src/**/*.{ts,tsx}", "exports": ["default"] },
+        { "pattern": "apps/twenty/src/__tests__/global-setup.ts", "exports": ["setup", "teardown"] }
+      ]
+    },
+    {
+      "name": "events-tooling",
+      "enablers": ["vite-plus"],
+      "toolingDependencies": ["@stylistic/eslint-plugin"],
+      // Oxlint loads the plugin from the specifier in tooling/oxc/lint.ts; the scripts run by path.
+      "entryPoints": [
+        "tooling/oxc/plugin/index.ts",
+        "tooling/architecture/check.ts",
+        "tooling/scripts/**/*.ts"
+      ],
+      "usedExports": [{ "pattern": "tooling/oxc/plugin/**/*.ts", "exports": ["default"] }]
+    }
+  ]
+}
