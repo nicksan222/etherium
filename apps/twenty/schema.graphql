@@ -11843,6 +11843,9 @@ type TaskTarget {
   """TaskTarget task"""
   taskId: ID
 
+  """TaskTargets Azione registrata"""
+  targetActionLogId: ID
+
   """TaskTarget target"""
   targetCompany: Company
 
@@ -11854,6 +11857,9 @@ type TaskTarget {
 
   """TaskTarget task"""
   task: Task
+
+  """TaskTargets Azione registrata"""
+  targetActionLog: ActionLog
 }
 
 """A task target"""
@@ -12049,6 +12055,21 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [TaskTargetEdge!]!
   pageInfo: PageInfo!
 }
@@ -12240,6 +12261,21 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [TaskTargetEdge!]!
   pageInfo: PageInfo!
   groupByDimensionValues: JSON!
@@ -12329,6 +12365,12 @@ input TaskTargetCreateInput {
 
   """TaskTarget task"""
   task: TaskRelationInput
+
+  """TaskTargets Azione registrata"""
+  targetActionLogId: ID
+
+  """TaskTargets Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """A task target"""
@@ -12380,6 +12422,12 @@ input TaskTargetUpdateInput {
 
   """TaskTarget task"""
   task: TaskRelationInput
+
+  """TaskTargets Azione registrata"""
+  targetActionLogId: ID
+
+  """TaskTargets Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """A task target"""
@@ -12431,6 +12479,12 @@ input TaskTargetFilterInput {
 
   """Filter on fields of the related task"""
   task: TaskFilterInput
+
+  """TaskTargets Azione registrata"""
+  targetActionLogId: UUIDFilter
+
+  """Filter on fields of the related actionLog"""
+  targetActionLog: ActionLogFilterInput
   and: [TaskTargetFilterInput]
   or: [TaskTargetFilterInput]
   not: TaskTargetFilterInput
@@ -12485,6 +12539,12 @@ input TaskTargetOrderByInput {
 
   """Order by fields of the related task"""
   task: TaskOrderByInput
+
+  """TaskTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """A task target"""
@@ -12539,6 +12599,12 @@ input TaskTargetOrderByWithGroupByInput {
 
   """Order by fields of the related task"""
   task: TaskOrderByWithGroupByInput
+
+  """TaskTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByWithGroupByInput
 }
 
 """Aggregate-based ordering"""
@@ -12707,6 +12773,12 @@ input TaskTargetOrderByWithGroupByAggregateInput {
 
   """Order by fields of the related task"""
   task: TaskOrderByInput
+
+  """TaskTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """A task target"""
@@ -12734,6 +12806,9 @@ input TaskTargetGroupByInput {
 
   """Group by fields of the related task"""
   task: TaskGroupByInput
+
+  """Group by fields of the related actionLog"""
+  targetActionLog: ActionLogGroupByInput
 }
 
 """Aggregated / filtered event to be displayed on the timeline"""
@@ -12813,6 +12888,9 @@ type TimelineActivity {
   """Event target"""
   targetWorkflowRunId: ID
 
+  """TimelineActivities Azione registrata"""
+  targetActionLogId: ID
+
   """Event target"""
   targetCompany: Company
 
@@ -12842,6 +12920,9 @@ type TimelineActivity {
 
   """Event target"""
   targetWorkflowRun: WorkflowRun
+
+  """TimelineActivities Azione registrata"""
+  targetActionLog: ActionLog
 }
 
 """Aggregated / filtered event to be displayed on the timeline"""
@@ -13238,6 +13319,21 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetWorkflowRun"""
   percentageNotEmptyTargetWorkflowRun: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [TimelineActivityEdge!]!
   pageInfo: PageInfo!
 }
@@ -13630,6 +13726,21 @@ type TimelineActivityGroupByConnection {
 
   """Percentage of non-empty values for targetWorkflowRun"""
   percentageNotEmptyTargetWorkflowRun: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [TimelineActivityEdge!]!
   pageInfo: PageInfo!
   groupByDimensionValues: JSON!
@@ -13762,6 +13873,12 @@ input TimelineActivityCreateInput {
 
   """Event target"""
   targetWorkflowRun: WorkflowRunRelationInput
+
+  """TimelineActivities Azione registrata"""
+  targetActionLogId: ID
+
+  """TimelineActivities Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """Aggregated / filtered event to be displayed on the timeline"""
@@ -13870,6 +13987,12 @@ input TimelineActivityUpdateInput {
 
   """Event target"""
   targetWorkflowRun: WorkflowRunRelationInput
+
+  """TimelineActivities Azione registrata"""
+  targetActionLogId: ID
+
+  """TimelineActivities Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """Aggregated / filtered event to be displayed on the timeline"""
@@ -13978,6 +14101,12 @@ input TimelineActivityFilterInput {
 
   """Filter on fields of the related workflowRun"""
   targetWorkflowRun: WorkflowRunFilterInput
+
+  """TimelineActivities Azione registrata"""
+  targetActionLogId: UUIDFilter
+
+  """Filter on fields of the related actionLog"""
+  targetActionLog: ActionLogFilterInput
   and: [TimelineActivityFilterInput]
   or: [TimelineActivityFilterInput]
   not: TimelineActivityFilterInput
@@ -14089,6 +14218,12 @@ input TimelineActivityOrderByInput {
 
   """Order by fields of the related workflowRun"""
   targetWorkflowRun: WorkflowRunOrderByInput
+
+  """TimelineActivities Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """Aggregated / filtered event to be displayed on the timeline"""
@@ -14200,6 +14335,12 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """Order by fields of the related workflowRun"""
   targetWorkflowRun: WorkflowRunOrderByWithGroupByInput
+
+  """TimelineActivities Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByWithGroupByInput
 }
 
 """Aggregate-based ordering"""
@@ -14515,6 +14656,12 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
 
   """Order by fields of the related workflowRun"""
   targetWorkflowRun: WorkflowRunOrderByInput
+
+  """TimelineActivities Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """Aggregated / filtered event to be displayed on the timeline"""
@@ -14563,6 +14710,9 @@ input TimelineActivityGroupByInput {
 
   """Group by fields of the related workflowRun"""
   targetWorkflowRun: WorkflowRunGroupByInput
+
+  """Group by fields of the related actionLog"""
+  targetActionLog: ActionLogGroupByInput
 }
 
 """Message Thread"""
@@ -23267,6 +23417,9 @@ type Attachment {
   """Attachment target"""
   targetMessageId: ID
 
+  """Attachments Azione registrata"""
+  targetActionLogId: ID
+
   """Attachment target"""
   targetInboxThread: InboxThread
 
@@ -23290,6 +23443,9 @@ type Attachment {
 
   """Attachment target"""
   targetMessage: Message
+
+  """Attachments Azione registrata"""
+  targetActionLog: ActionLog
 }
 
 """An attachment"""
@@ -23620,6 +23776,21 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetMessage"""
   percentageNotEmptyTargetMessage: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [AttachmentEdge!]!
   pageInfo: PageInfo!
 }
@@ -23946,6 +24117,21 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetMessage"""
   percentageNotEmptyTargetMessage: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [AttachmentEdge!]!
   pageInfo: PageInfo!
   groupByDimensionValues: JSON!
@@ -24057,6 +24243,12 @@ input AttachmentCreateInput {
 
   """Attachment target"""
   targetMessage: MessageRelationInput
+
+  """Attachments Azione registrata"""
+  targetActionLogId: ID
+
+  """Attachments Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """An attachment"""
@@ -24144,6 +24336,12 @@ input AttachmentUpdateInput {
 
   """Attachment target"""
   targetMessage: MessageRelationInput
+
+  """Attachments Azione registrata"""
+  targetActionLogId: ID
+
+  """Attachments Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """An attachment"""
@@ -24231,6 +24429,12 @@ input AttachmentFilterInput {
 
   """Filter on fields of the related message"""
   targetMessage: MessageFilterInput
+
+  """Attachments Azione registrata"""
+  targetActionLogId: UUIDFilter
+
+  """Filter on fields of the related actionLog"""
+  targetActionLog: ActionLogFilterInput
   and: [AttachmentFilterInput]
   or: [AttachmentFilterInput]
   not: AttachmentFilterInput
@@ -24334,6 +24538,12 @@ input AttachmentOrderByInput {
 
   """Order by fields of the related message"""
   targetMessage: MessageOrderByInput
+
+  """Attachments Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """An attachment"""
@@ -24424,6 +24634,12 @@ input AttachmentOrderByWithGroupByInput {
 
   """Order by fields of the related message"""
   targetMessage: MessageOrderByWithGroupByInput
+
+  """Attachments Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByWithGroupByInput
 }
 
 """Aggregate-based ordering"""
@@ -24676,6 +24892,12 @@ input AttachmentOrderByWithGroupByAggregateInput {
 
   """Order by fields of the related message"""
   targetMessage: MessageOrderByInput
+
+  """Attachments Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """An attachment"""
@@ -24718,6 +24940,9 @@ input AttachmentGroupByInput {
 
   """Group by fields of the related message"""
   targetMessage: MessageGroupByInput
+
+  """Group by fields of the related actionLog"""
+  targetActionLog: ActionLogGroupByInput
 }
 
 """A person"""
@@ -25953,6 +26178,9 @@ type NoteTarget {
   """NoteTarget target"""
   targetOpportunityId: ID
 
+  """NoteTargets Azione registrata"""
+  targetActionLogId: ID
+
   """NoteTarget target"""
   targetCompany: Company
 
@@ -25964,6 +26192,9 @@ type NoteTarget {
 
   """NoteTarget target"""
   targetOpportunity: Opportunity
+
+  """NoteTargets Azione registrata"""
+  targetActionLog: ActionLog
 }
 
 """A note target"""
@@ -26159,6 +26390,21 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [NoteTargetEdge!]!
   pageInfo: PageInfo!
 }
@@ -26350,6 +26596,21 @@ type NoteTargetGroupByConnection {
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [NoteTargetEdge!]!
   pageInfo: PageInfo!
   groupByDimensionValues: JSON!
@@ -26439,6 +26700,12 @@ input NoteTargetCreateInput {
 
   """NoteTarget target"""
   targetOpportunity: OpportunityRelationInput
+
+  """NoteTargets Azione registrata"""
+  targetActionLogId: ID
+
+  """NoteTargets Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """A note target"""
@@ -26490,6 +26757,12 @@ input NoteTargetUpdateInput {
 
   """NoteTarget target"""
   targetOpportunity: OpportunityRelationInput
+
+  """NoteTargets Azione registrata"""
+  targetActionLogId: ID
+
+  """NoteTargets Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """A note target"""
@@ -26541,6 +26814,12 @@ input NoteTargetFilterInput {
 
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
+
+  """NoteTargets Azione registrata"""
+  targetActionLogId: UUIDFilter
+
+  """Filter on fields of the related actionLog"""
+  targetActionLog: ActionLogFilterInput
   and: [NoteTargetFilterInput]
   or: [NoteTargetFilterInput]
   not: NoteTargetFilterInput
@@ -26595,6 +26874,12 @@ input NoteTargetOrderByInput {
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
+
+  """NoteTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """A note target"""
@@ -26649,6 +26934,12 @@ input NoteTargetOrderByWithGroupByInput {
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
+
+  """NoteTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByWithGroupByInput
 }
 
 """Aggregate-based ordering"""
@@ -26817,6 +27108,12 @@ input NoteTargetOrderByWithGroupByAggregateInput {
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
+
+  """NoteTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """A note target"""
@@ -26844,6 +27141,9 @@ input NoteTargetGroupByInput {
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
+
+  """Group by fields of the related actionLog"""
+  targetActionLog: ActionLogGroupByInput
 }
 
 """Agent message part"""
@@ -41684,6 +41984,9 @@ type InboxThreadTarget {
   """Record the chat is attached to"""
   targetOpportunityId: ID
 
+  """InboxThreadTargets Azione registrata"""
+  targetActionLogId: ID
+
   """Thread"""
   thread: InboxThread
 
@@ -41695,6 +41998,9 @@ type InboxThreadTarget {
 
   """Record the chat is attached to"""
   targetOpportunity: Opportunity
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLog: ActionLog
 }
 
 """Record an agent chat thread is attached to"""
@@ -41830,6 +42136,21 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [InboxThreadTargetEdge!]!
   pageInfo: PageInfo!
 }
@@ -41961,6 +42282,21 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
+
+  """Number of unique values for targetActionLog"""
+  countUniqueValuesTargetActionLog: Int
+
+  """Number of empty values for targetActionLog"""
+  countEmptyTargetActionLog: Int
+
+  """Number of non-empty values for targetActionLog"""
+  countNotEmptyTargetActionLog: Int
+
+  """Percentage of empty values for targetActionLog"""
+  percentageEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetActionLog"""
+  percentageNotEmptyTargetActionLog: Float
   edges: [InboxThreadTargetEdge!]!
   pageInfo: PageInfo!
   groupByDimensionValues: JSON!
@@ -42038,6 +42374,12 @@ input InboxThreadTargetCreateInput {
 
   """Record the chat is attached to"""
   targetOpportunity: OpportunityRelationInput
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLogId: ID
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """Record an agent chat thread is attached to"""
@@ -42077,6 +42419,12 @@ input InboxThreadTargetUpdateInput {
 
   """Record the chat is attached to"""
   targetOpportunity: OpportunityRelationInput
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLogId: ID
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLog: ActionLogRelationInput
 }
 
 """Record an agent chat thread is attached to"""
@@ -42116,6 +42464,12 @@ input InboxThreadTargetFilterInput {
 
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLogId: UUIDFilter
+
+  """Filter on fields of the related actionLog"""
+  targetActionLog: ActionLogFilterInput
   and: [InboxThreadTargetFilterInput]
   or: [InboxThreadTargetFilterInput]
   not: InboxThreadTargetFilterInput
@@ -42158,6 +42512,12 @@ input InboxThreadTargetOrderByInput {
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """Record an agent chat thread is attached to"""
@@ -42200,6 +42560,12 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByWithGroupByInput
 }
 
 """Aggregate-based ordering"""
@@ -42308,6 +42674,12 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
+
+  """InboxThreadTargets Azione registrata"""
+  targetActionLogId: OrderByDirection
+
+  """Order by fields of the related actionLog"""
+  targetActionLog: ActionLogOrderByInput
 }
 
 """Record an agent chat thread is attached to"""
@@ -42329,6 +42701,9 @@ input InboxThreadTargetGroupByInput {
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
+
+  """Group by fields of the related actionLog"""
+  targetActionLog: ActionLogGroupByInput
 }
 
 """Read and inbox state of a member in a chat thread"""
@@ -47250,6 +47625,1394 @@ input InboxThreadGroupByInput {
   assignee: WorkspaceMemberGroupByInput
 }
 
+enum ActionLogActorKindEnum {
+  """Persona"""
+  MEMBER
+
+  """Sistema"""
+  SYSTEM
+}
+
+enum ActionLogStatusEnum {
+  """Iniziato"""
+  STARTED
+
+  """Riuscito"""
+  DONE
+
+  """Fallito"""
+  FAILED
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+type ActionLog {
+  """Impedisce di eseguire due volte lo stesso comando"""
+  idempotencyKey: String
+  command: String
+  actorKind: ActionLogActorKindEnum
+  actorMemberId: String
+  subjectType: String
+  subjectId: String
+  status: ActionLogStatusEnum
+  errorCode: String
+  finishedAt: DateTime
+  deleteAfter: Date
+
+  """Name"""
+  name: String
+
+  """ID"""
+  id: UUID!
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """Position"""
+  position: Position!
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """ActionLogs tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """ActionLogs tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """ActionLogs tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  """ActionLogs tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """ActionLogs tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+}
+
+"""
+Date custom scalar type, as a string in format yyyy-MM-dd (ex: 2025-12-31), we don't signify time nor timezone for DATE.
+"""
+scalar Date
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+type ActionLogEdge {
+  node: ActionLog!
+  cursor: Cursor!
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+type ActionLogConnection {
+  """Total number of records in the connection"""
+  totalCount: Int
+
+  """Number of unique values for idempotencyKey"""
+  countUniqueValuesIdempotencyKey: Int
+
+  """Number of empty values for idempotencyKey"""
+  countEmptyIdempotencyKey: Int
+
+  """Number of non-empty values for idempotencyKey"""
+  countNotEmptyIdempotencyKey: Int
+
+  """Percentage of empty values for idempotencyKey"""
+  percentageEmptyIdempotencyKey: Float
+
+  """Percentage of non-empty values for idempotencyKey"""
+  percentageNotEmptyIdempotencyKey: Float
+
+  """Number of unique values for command"""
+  countUniqueValuesCommand: Int
+
+  """Number of empty values for command"""
+  countEmptyCommand: Int
+
+  """Number of non-empty values for command"""
+  countNotEmptyCommand: Int
+
+  """Percentage of empty values for command"""
+  percentageEmptyCommand: Float
+
+  """Percentage of non-empty values for command"""
+  percentageNotEmptyCommand: Float
+
+  """Number of unique values for actorKind"""
+  countUniqueValuesActorKind: Int
+
+  """Number of empty values for actorKind"""
+  countEmptyActorKind: Int
+
+  """Number of non-empty values for actorKind"""
+  countNotEmptyActorKind: Int
+
+  """Percentage of empty values for actorKind"""
+  percentageEmptyActorKind: Float
+
+  """Percentage of non-empty values for actorKind"""
+  percentageNotEmptyActorKind: Float
+
+  """Number of unique values for actorMemberId"""
+  countUniqueValuesActorMemberId: Int
+
+  """Number of empty values for actorMemberId"""
+  countEmptyActorMemberId: Int
+
+  """Number of non-empty values for actorMemberId"""
+  countNotEmptyActorMemberId: Int
+
+  """Percentage of empty values for actorMemberId"""
+  percentageEmptyActorMemberId: Float
+
+  """Percentage of non-empty values for actorMemberId"""
+  percentageNotEmptyActorMemberId: Float
+
+  """Number of unique values for subjectType"""
+  countUniqueValuesSubjectType: Int
+
+  """Number of empty values for subjectType"""
+  countEmptySubjectType: Int
+
+  """Number of non-empty values for subjectType"""
+  countNotEmptySubjectType: Int
+
+  """Percentage of empty values for subjectType"""
+  percentageEmptySubjectType: Float
+
+  """Percentage of non-empty values for subjectType"""
+  percentageNotEmptySubjectType: Float
+
+  """Number of unique values for subjectId"""
+  countUniqueValuesSubjectId: Int
+
+  """Number of empty values for subjectId"""
+  countEmptySubjectId: Int
+
+  """Number of non-empty values for subjectId"""
+  countNotEmptySubjectId: Int
+
+  """Percentage of empty values for subjectId"""
+  percentageEmptySubjectId: Float
+
+  """Percentage of non-empty values for subjectId"""
+  percentageNotEmptySubjectId: Float
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Number of unique values for errorCode"""
+  countUniqueValuesErrorCode: Int
+
+  """Number of empty values for errorCode"""
+  countEmptyErrorCode: Int
+
+  """Number of non-empty values for errorCode"""
+  countNotEmptyErrorCode: Int
+
+  """Percentage of empty values for errorCode"""
+  percentageEmptyErrorCode: Float
+
+  """Percentage of non-empty values for errorCode"""
+  percentageNotEmptyErrorCode: Float
+
+  """Number of unique values for finishedAt"""
+  countUniqueValuesFinishedAt: Int
+
+  """Number of empty values for finishedAt"""
+  countEmptyFinishedAt: Int
+
+  """Number of non-empty values for finishedAt"""
+  countNotEmptyFinishedAt: Int
+
+  """Percentage of empty values for finishedAt"""
+  percentageEmptyFinishedAt: Float
+
+  """Percentage of non-empty values for finishedAt"""
+  percentageNotEmptyFinishedAt: Float
+
+  """Earliest date contained in the field finishedAt"""
+  minFinishedAt: DateTime
+
+  """Latest date contained in the field finishedAt"""
+  maxFinishedAt: DateTime
+
+  """Number of unique values for deleteAfter"""
+  countUniqueValuesDeleteAfter: Int
+
+  """Number of empty values for deleteAfter"""
+  countEmptyDeleteAfter: Int
+
+  """Number of non-empty values for deleteAfter"""
+  countNotEmptyDeleteAfter: Int
+
+  """Percentage of empty values for deleteAfter"""
+  percentageEmptyDeleteAfter: Float
+
+  """Percentage of non-empty values for deleteAfter"""
+  percentageNotEmptyDeleteAfter: Float
+
+  """Earliest date contained in the field deleteAfter"""
+  minDeleteAfter: DateTime
+
+  """Latest date contained in the field deleteAfter"""
+  maxDeleteAfter: DateTime
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+  edges: [ActionLogEdge!]!
+  pageInfo: PageInfo!
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+type ActionLogGroupByConnection {
+  """Total number of records in the connection"""
+  totalCount: Int
+
+  """Number of unique values for idempotencyKey"""
+  countUniqueValuesIdempotencyKey: Int
+
+  """Number of empty values for idempotencyKey"""
+  countEmptyIdempotencyKey: Int
+
+  """Number of non-empty values for idempotencyKey"""
+  countNotEmptyIdempotencyKey: Int
+
+  """Percentage of empty values for idempotencyKey"""
+  percentageEmptyIdempotencyKey: Float
+
+  """Percentage of non-empty values for idempotencyKey"""
+  percentageNotEmptyIdempotencyKey: Float
+
+  """Number of unique values for command"""
+  countUniqueValuesCommand: Int
+
+  """Number of empty values for command"""
+  countEmptyCommand: Int
+
+  """Number of non-empty values for command"""
+  countNotEmptyCommand: Int
+
+  """Percentage of empty values for command"""
+  percentageEmptyCommand: Float
+
+  """Percentage of non-empty values for command"""
+  percentageNotEmptyCommand: Float
+
+  """Number of unique values for actorKind"""
+  countUniqueValuesActorKind: Int
+
+  """Number of empty values for actorKind"""
+  countEmptyActorKind: Int
+
+  """Number of non-empty values for actorKind"""
+  countNotEmptyActorKind: Int
+
+  """Percentage of empty values for actorKind"""
+  percentageEmptyActorKind: Float
+
+  """Percentage of non-empty values for actorKind"""
+  percentageNotEmptyActorKind: Float
+
+  """Number of unique values for actorMemberId"""
+  countUniqueValuesActorMemberId: Int
+
+  """Number of empty values for actorMemberId"""
+  countEmptyActorMemberId: Int
+
+  """Number of non-empty values for actorMemberId"""
+  countNotEmptyActorMemberId: Int
+
+  """Percentage of empty values for actorMemberId"""
+  percentageEmptyActorMemberId: Float
+
+  """Percentage of non-empty values for actorMemberId"""
+  percentageNotEmptyActorMemberId: Float
+
+  """Number of unique values for subjectType"""
+  countUniqueValuesSubjectType: Int
+
+  """Number of empty values for subjectType"""
+  countEmptySubjectType: Int
+
+  """Number of non-empty values for subjectType"""
+  countNotEmptySubjectType: Int
+
+  """Percentage of empty values for subjectType"""
+  percentageEmptySubjectType: Float
+
+  """Percentage of non-empty values for subjectType"""
+  percentageNotEmptySubjectType: Float
+
+  """Number of unique values for subjectId"""
+  countUniqueValuesSubjectId: Int
+
+  """Number of empty values for subjectId"""
+  countEmptySubjectId: Int
+
+  """Number of non-empty values for subjectId"""
+  countNotEmptySubjectId: Int
+
+  """Percentage of empty values for subjectId"""
+  percentageEmptySubjectId: Float
+
+  """Percentage of non-empty values for subjectId"""
+  percentageNotEmptySubjectId: Float
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Number of unique values for errorCode"""
+  countUniqueValuesErrorCode: Int
+
+  """Number of empty values for errorCode"""
+  countEmptyErrorCode: Int
+
+  """Number of non-empty values for errorCode"""
+  countNotEmptyErrorCode: Int
+
+  """Percentage of empty values for errorCode"""
+  percentageEmptyErrorCode: Float
+
+  """Percentage of non-empty values for errorCode"""
+  percentageNotEmptyErrorCode: Float
+
+  """Number of unique values for finishedAt"""
+  countUniqueValuesFinishedAt: Int
+
+  """Number of empty values for finishedAt"""
+  countEmptyFinishedAt: Int
+
+  """Number of non-empty values for finishedAt"""
+  countNotEmptyFinishedAt: Int
+
+  """Percentage of empty values for finishedAt"""
+  percentageEmptyFinishedAt: Float
+
+  """Percentage of non-empty values for finishedAt"""
+  percentageNotEmptyFinishedAt: Float
+
+  """Earliest date contained in the field finishedAt"""
+  minFinishedAt: DateTime
+
+  """Latest date contained in the field finishedAt"""
+  maxFinishedAt: DateTime
+
+  """Number of unique values for deleteAfter"""
+  countUniqueValuesDeleteAfter: Int
+
+  """Number of empty values for deleteAfter"""
+  countEmptyDeleteAfter: Int
+
+  """Number of non-empty values for deleteAfter"""
+  countNotEmptyDeleteAfter: Int
+
+  """Percentage of empty values for deleteAfter"""
+  percentageEmptyDeleteAfter: Float
+
+  """Percentage of non-empty values for deleteAfter"""
+  percentageNotEmptyDeleteAfter: Float
+
+  """Earliest date contained in the field deleteAfter"""
+  minDeleteAfter: DateTime
+
+  """Latest date contained in the field deleteAfter"""
+  maxDeleteAfter: DateTime
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+  edges: [ActionLogEdge!]!
+  pageInfo: PageInfo!
+  groupByDimensionValues: JSON!
+}
+
+input ActionLogRelationInput {
+  """Connect to a actionLog record"""
+  connect: ActionLogConnectInput
+
+  """Create and connect a actionLog record"""
+  create: ActionLogCreateInput
+
+  """Disconnect from a actionLog record"""
+  disconnect: Boolean
+}
+
+input ActionLogConnectInput {
+  """
+  Find a actionLog record based on its unique fields: id or idempotencyKey
+  """
+  where: ActionLogWhereUniqueInput
+}
+
+input ActionLogWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+
+  """Connect by Chiave"""
+  idempotencyKey: String
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+input ActionLogCreateInput {
+  """Impedisce di eseguire due volte lo stesso comando"""
+  idempotencyKey: String
+  command: String
+  actorKind: ActionLogActorKindEnum
+  actorMemberId: String
+  subjectType: String
+  subjectId: String
+  status: ActionLogStatusEnum
+  errorCode: String
+  finishedAt: DateTime
+  deleteAfter: Date
+
+  """Name"""
+  name: String
+
+  """ID"""
+  id: ID
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """Position"""
+  position: Position
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  """Search vector"""
+  searchVector: TSVector
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+input ActionLogUpdateInput {
+  """Impedisce di eseguire due volte lo stesso comando"""
+  idempotencyKey: String
+  command: String
+  actorKind: ActionLogActorKindEnum
+  actorMemberId: String
+  subjectType: String
+  subjectId: String
+  status: ActionLogStatusEnum
+  errorCode: String
+  finishedAt: DateTime
+  deleteAfter: Date
+
+  """Name"""
+  name: String
+
+  """ID"""
+  id: ID
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """Position"""
+  position: Position
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  """Search vector"""
+  searchVector: TSVector
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+input ActionLogFilterInput {
+  """Impedisce di eseguire due volte lo stesso comando"""
+  idempotencyKey: StringFilter
+  command: StringFilter
+  actorKind: ActionLogActorKindEnumFilter
+  actorMemberId: StringFilter
+  subjectType: StringFilter
+  subjectId: StringFilter
+  status: ActionLogStatusEnumFilter
+  errorCode: StringFilter
+  finishedAt: DateTimeFilter
+  deleteAfter: DateFilter
+
+  """Name"""
+  name: StringFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  """Position"""
+  position: FloatFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+  and: [ActionLogFilterInput]
+  or: [ActionLogFilterInput]
+  not: ActionLogFilterInput
+}
+
+input ActionLogActorKindEnumFilter {
+  eq: ActionLogActorKindEnum
+  neq: ActionLogActorKindEnum
+  in: [ActionLogActorKindEnum]
+  containsAny: [ActionLogActorKindEnum]
+  is: FilterIs
+  isEmptyArray: Boolean
+  gt: ActionLogActorKindEnum
+  gte: ActionLogActorKindEnum
+  lt: ActionLogActorKindEnum
+  lte: ActionLogActorKindEnum
+}
+
+input ActionLogStatusEnumFilter {
+  eq: ActionLogStatusEnum
+  neq: ActionLogStatusEnum
+  in: [ActionLogStatusEnum]
+  containsAny: [ActionLogStatusEnum]
+  is: FilterIs
+  isEmptyArray: Boolean
+  gt: ActionLogStatusEnum
+  gte: ActionLogStatusEnum
+  lt: ActionLogStatusEnum
+  lte: ActionLogStatusEnum
+}
+
+input DateFilter {
+  eq: Date
+  gt: Date
+  gte: Date
+  in: [Date!]
+  lt: Date
+  lte: Date
+  neq: Date
+  is: FilterIs
+  gtField: String
+  gteField: String
+  ltField: String
+  lteField: String
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+input ActionLogOrderByInput {
+  """Impedisce di eseguire due volte lo stesso comando"""
+  idempotencyKey: OrderByDirection
+  command: OrderByDirection
+  actorKind: OrderByDirection
+  actorMemberId: OrderByDirection
+  subjectType: OrderByDirection
+  subjectId: OrderByDirection
+  status: OrderByDirection
+  errorCode: OrderByDirection
+  finishedAt: OrderByDirection
+  deleteAfter: OrderByDirection
+
+  """Name"""
+  name: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Search vector"""
+  searchVector: OrderByDirection
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+input ActionLogOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: ActionLogOrderByWithGroupByAggregateInput
+
+  """Impedisce di eseguire due volte lo stesso comando"""
+  idempotencyKey: OrderByDirection
+  command: OrderByDirection
+  actorKind: OrderByDirection
+  actorMemberId: OrderByDirection
+  subjectType: OrderByDirection
+  subjectId: OrderByDirection
+  status: OrderByDirection
+  errorCode: OrderByDirection
+  finishedAt: OrderByDateGranularityInput
+  deleteAfter: OrderByDateGranularityInput
+
+  """Name"""
+  name: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  """Position"""
+  position: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Search vector"""
+  searchVector: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input ActionLogOrderByWithGroupByAggregateInput {
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+
+  """Number of unique values for idempotencyKey"""
+  countUniqueValuesIdempotencyKey: OrderByDirection
+
+  """Number of empty values for idempotencyKey"""
+  countEmptyIdempotencyKey: OrderByDirection
+
+  """Number of non-empty values for idempotencyKey"""
+  countNotEmptyIdempotencyKey: OrderByDirection
+
+  """Percentage of empty values for idempotencyKey"""
+  percentageEmptyIdempotencyKey: OrderByDirection
+
+  """Percentage of non-empty values for idempotencyKey"""
+  percentageNotEmptyIdempotencyKey: OrderByDirection
+
+  """Number of unique values for command"""
+  countUniqueValuesCommand: OrderByDirection
+
+  """Number of empty values for command"""
+  countEmptyCommand: OrderByDirection
+
+  """Number of non-empty values for command"""
+  countNotEmptyCommand: OrderByDirection
+
+  """Percentage of empty values for command"""
+  percentageEmptyCommand: OrderByDirection
+
+  """Percentage of non-empty values for command"""
+  percentageNotEmptyCommand: OrderByDirection
+
+  """Number of unique values for actorKind"""
+  countUniqueValuesActorKind: OrderByDirection
+
+  """Number of empty values for actorKind"""
+  countEmptyActorKind: OrderByDirection
+
+  """Number of non-empty values for actorKind"""
+  countNotEmptyActorKind: OrderByDirection
+
+  """Percentage of empty values for actorKind"""
+  percentageEmptyActorKind: OrderByDirection
+
+  """Percentage of non-empty values for actorKind"""
+  percentageNotEmptyActorKind: OrderByDirection
+
+  """Number of unique values for actorMemberId"""
+  countUniqueValuesActorMemberId: OrderByDirection
+
+  """Number of empty values for actorMemberId"""
+  countEmptyActorMemberId: OrderByDirection
+
+  """Number of non-empty values for actorMemberId"""
+  countNotEmptyActorMemberId: OrderByDirection
+
+  """Percentage of empty values for actorMemberId"""
+  percentageEmptyActorMemberId: OrderByDirection
+
+  """Percentage of non-empty values for actorMemberId"""
+  percentageNotEmptyActorMemberId: OrderByDirection
+
+  """Number of unique values for subjectType"""
+  countUniqueValuesSubjectType: OrderByDirection
+
+  """Number of empty values for subjectType"""
+  countEmptySubjectType: OrderByDirection
+
+  """Number of non-empty values for subjectType"""
+  countNotEmptySubjectType: OrderByDirection
+
+  """Percentage of empty values for subjectType"""
+  percentageEmptySubjectType: OrderByDirection
+
+  """Percentage of non-empty values for subjectType"""
+  percentageNotEmptySubjectType: OrderByDirection
+
+  """Number of unique values for subjectId"""
+  countUniqueValuesSubjectId: OrderByDirection
+
+  """Number of empty values for subjectId"""
+  countEmptySubjectId: OrderByDirection
+
+  """Number of non-empty values for subjectId"""
+  countNotEmptySubjectId: OrderByDirection
+
+  """Percentage of empty values for subjectId"""
+  percentageEmptySubjectId: OrderByDirection
+
+  """Percentage of non-empty values for subjectId"""
+  percentageNotEmptySubjectId: OrderByDirection
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: OrderByDirection
+
+  """Number of empty values for status"""
+  countEmptyStatus: OrderByDirection
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: OrderByDirection
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: OrderByDirection
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: OrderByDirection
+
+  """Number of unique values for errorCode"""
+  countUniqueValuesErrorCode: OrderByDirection
+
+  """Number of empty values for errorCode"""
+  countEmptyErrorCode: OrderByDirection
+
+  """Number of non-empty values for errorCode"""
+  countNotEmptyErrorCode: OrderByDirection
+
+  """Percentage of empty values for errorCode"""
+  percentageEmptyErrorCode: OrderByDirection
+
+  """Percentage of non-empty values for errorCode"""
+  percentageNotEmptyErrorCode: OrderByDirection
+
+  """Number of unique values for finishedAt"""
+  countUniqueValuesFinishedAt: OrderByDirection
+
+  """Number of empty values for finishedAt"""
+  countEmptyFinishedAt: OrderByDirection
+
+  """Number of non-empty values for finishedAt"""
+  countNotEmptyFinishedAt: OrderByDirection
+
+  """Percentage of empty values for finishedAt"""
+  percentageEmptyFinishedAt: OrderByDirection
+
+  """Percentage of non-empty values for finishedAt"""
+  percentageNotEmptyFinishedAt: OrderByDirection
+
+  """Earliest date contained in the field finishedAt"""
+  minFinishedAt: OrderByDirection
+
+  """Latest date contained in the field finishedAt"""
+  maxFinishedAt: OrderByDirection
+
+  """Number of unique values for deleteAfter"""
+  countUniqueValuesDeleteAfter: OrderByDirection
+
+  """Number of empty values for deleteAfter"""
+  countEmptyDeleteAfter: OrderByDirection
+
+  """Number of non-empty values for deleteAfter"""
+  countNotEmptyDeleteAfter: OrderByDirection
+
+  """Percentage of empty values for deleteAfter"""
+  percentageEmptyDeleteAfter: OrderByDirection
+
+  """Percentage of non-empty values for deleteAfter"""
+  percentageNotEmptyDeleteAfter: OrderByDirection
+
+  """Earliest date contained in the field deleteAfter"""
+  minDeleteAfter: OrderByDirection
+
+  """Latest date contained in the field deleteAfter"""
+  maxDeleteAfter: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+}
+
+"""
+Ogni comando critico, eseguito una volta sola. Nessun dato personale in chiaro.
+"""
+input ActionLogGroupByInput {
+  """Impedisce di eseguire due volte lo stesso comando"""
+  idempotencyKey: Boolean
+  command: Boolean
+  actorKind: Boolean
+  actorMemberId: Boolean
+  subjectType: Boolean
+  subjectId: Boolean
+  status: Boolean
+  errorCode: Boolean
+  finishedAt: GroupByDateGranularityInput
+  deleteAfter: GroupByDateGranularityInput
+
+  """Name"""
+  name: Boolean
+
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+}
+
 type Query {
   campaignDeliveries(first: Int, last: Int, offset: Int, before: String, after: String, filter: CampaignDeliveryFilterInput, orderBy: [CampaignDeliveryOrderByInput], viewId: UUID): CampaignDeliveryConnection
   campaignDelivery(filter: CampaignDeliveryFilterInput!): CampaignDelivery
@@ -47373,6 +49136,9 @@ type Query {
   inboxThreads(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadFilterInput, orderBy: [InboxThreadOrderByInput], viewId: UUID): InboxThreadConnection
   inboxThread(filter: InboxThreadFilterInput!): InboxThread
   inboxThreadsGroupBy(groupBy: [InboxThreadGroupByInput!]!, filter: InboxThreadFilterInput, orderBy: [InboxThreadOrderByWithGroupByInput], orderByForRecords: [InboxThreadOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [InboxThreadGroupByConnection!]
+  actionLogs(first: Int, last: Int, offset: Int, before: String, after: String, filter: ActionLogFilterInput, orderBy: [ActionLogOrderByInput], viewId: UUID): ActionLogConnection
+  actionLog(filter: ActionLogFilterInput!): ActionLog
+  actionLogsGroupBy(groupBy: [ActionLogGroupByInput!]!, filter: ActionLogFilterInput, orderBy: [ActionLogOrderByWithGroupByInput], orderByForRecords: [ActionLogOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [ActionLogGroupByConnection!]
   coreWorkflowVersionsByCoreWorkflowId(coreWorkflowId: UUID!): [CoreWorkflowVersionDTO!]!
   coreWorkflows(after: String, filter: CoreWorkflowFilterInput, first: Int = 60, orderBy: CoreWorkflowOrderByField = UPDATED_AT, orderByDirection: CoreWorkflowOrderByDirection = DESC): CoreWorkflowConnection!
 }
@@ -47818,6 +49584,17 @@ type Mutation {
   restoreInboxThread(id: UUID!): InboxThread
   restoreInboxThreads(filter: InboxThreadFilterInput!): [InboxThread!]
   mergeInboxThreads(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): InboxThread
+  createActionLogs(data: [ActionLogCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [ActionLog!]
+  createActionLog(data: ActionLogCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): ActionLog
+  updateActionLog(id: UUID!, data: ActionLogUpdateInput!): ActionLog
+  deleteActionLog(id: UUID!): ActionLog
+  updateActionLogs(data: ActionLogUpdateInput!, filter: ActionLogFilterInput!): [ActionLog!]
+  deleteActionLogs(filter: ActionLogFilterInput!): [ActionLog!]
+  destroyActionLog(id: UUID!): ActionLog
+  destroyActionLogs(filter: ActionLogFilterInput!): [ActionLog!]
+  restoreActionLog(id: UUID!): ActionLog
+  restoreActionLogs(filter: ActionLogFilterInput!): [ActionLog!]
+  mergeActionLogs(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): ActionLog
 }
 
 """
