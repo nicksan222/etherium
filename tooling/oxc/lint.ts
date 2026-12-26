@@ -40,6 +40,7 @@ export const lint = {
     // Shape of the repository.
     'events/source-layout': 'error',
     'events/entity-shape': 'error',
+    'events/stable-identifiers': 'error',
 
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
