@@ -49,6 +49,28 @@ enum ActorSourceEnum {
   WORKFLOW
 }
 
+enum ApprovalStatusEnum {
+  """Rifiutata"""
+  REJECTED
+
+  """Richiesta"""
+  REQUESTED
+
+  """Superata"""
+  SUPERSEDED
+
+  """Usata"""
+  USED
+
+  """Valida"""
+  VALID
+}
+
+enum ApprovalSubjectTypeEnum {
+  """Offerta"""
+  OFFER
+}
+
 """Attachment file category"""
 enum AttachmentFileCategoryEnum {
   """Archive"""
@@ -2045,6 +2067,713 @@ input AgentTurnWhereUniqueInput {
   id: ID
 }
 
+input ApprovalConnectInput {
+  """Find a approval record based on its unique fields: id"""
+  where: ApprovalWhereUniqueInput
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+input ApprovalCreateInput {
+  amount: CurrencyCreateInput
+
+  approvedAt: DateTime
+
+  approvedByMemberId: String
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  expiresAt: DateTime
+
+  fingerprint: String
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  recipient: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  status: ApprovalStatusEnum
+
+  subjectId: String
+
+  subjectType: ApprovalSubjectTypeEnum
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  usedAt: DateTime
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+input ApprovalFilterInput {
+  amount: CurrencyFilterInput
+
+  and: [ApprovalFilterInput]
+
+  approvedAt: DateTimeFilter
+
+  approvedByMemberId: StringFilter
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  expiresAt: DateTimeFilter
+
+  fingerprint: StringFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: ApprovalFilterInput
+
+  or: [ApprovalFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  recipient: StringFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  status: ApprovalStatusEnumFilter
+
+  subjectId: StringFilter
+
+  subjectType: ApprovalSubjectTypeEnumFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  usedAt: DateTimeFilter
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+input ApprovalGroupByInput {
+  amount: CurrencyGroupByInput
+
+  approvedAt: GroupByDateGranularityInput
+
+  approvedByMemberId: Boolean
+
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  expiresAt: GroupByDateGranularityInput
+
+  fingerprint: Boolean
+
+  name: Boolean
+
+  recipient: Boolean
+
+  status: Boolean
+
+  subjectId: Boolean
+
+  subjectType: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+
+  usedAt: GroupByDateGranularityInput
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+input ApprovalOrderByInput {
+  amount: CurrencyOrderByInput
+
+  approvedAt: OrderByDirection
+
+  approvedByMemberId: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  expiresAt: OrderByDirection
+
+  fingerprint: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  recipient: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  status: OrderByDirection
+
+  subjectId: OrderByDirection
+
+  subjectType: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  usedAt: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input ApprovalOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field amount"""
+  avgAmountAmountMicros: OrderByDirection
+
+  """Number of empty values for amount"""
+  countEmptyAmount: OrderByDirection
+
+  """Number of empty values for approvedAt"""
+  countEmptyApprovedAt: OrderByDirection
+
+  """Number of empty values for approvedByMemberId"""
+  countEmptyApprovedByMemberId: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for expiresAt"""
+  countEmptyExpiresAt: OrderByDirection
+
+  """Number of empty values for fingerprint"""
+  countEmptyFingerprint: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for recipient"""
+  countEmptyRecipient: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for status"""
+  countEmptyStatus: OrderByDirection
+
+  """Number of empty values for subjectId"""
+  countEmptySubjectId: OrderByDirection
+
+  """Number of empty values for subjectType"""
+  countEmptySubjectType: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of empty values for usedAt"""
+  countEmptyUsedAt: OrderByDirection
+
+  """Number of non-empty values for amount"""
+  countNotEmptyAmount: OrderByDirection
+
+  """Number of non-empty values for approvedAt"""
+  countNotEmptyApprovedAt: OrderByDirection
+
+  """Number of non-empty values for approvedByMemberId"""
+  countNotEmptyApprovedByMemberId: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for expiresAt"""
+  countNotEmptyExpiresAt: OrderByDirection
+
+  """Number of non-empty values for fingerprint"""
+  countNotEmptyFingerprint: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for recipient"""
+  countNotEmptyRecipient: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: OrderByDirection
+
+  """Number of non-empty values for subjectId"""
+  countNotEmptySubjectId: OrderByDirection
+
+  """Number of non-empty values for subjectType"""
+  countNotEmptySubjectType: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for usedAt"""
+  countNotEmptyUsedAt: OrderByDirection
+
+  """Number of unique values for amount"""
+  countUniqueValuesAmount: OrderByDirection
+
+  """Number of unique values for approvedAt"""
+  countUniqueValuesApprovedAt: OrderByDirection
+
+  """Number of unique values for approvedByMemberId"""
+  countUniqueValuesApprovedByMemberId: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for expiresAt"""
+  countUniqueValuesExpiresAt: OrderByDirection
+
+  """Number of unique values for fingerprint"""
+  countUniqueValuesFingerprint: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for recipient"""
+  countUniqueValuesRecipient: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: OrderByDirection
+
+  """Number of unique values for subjectId"""
+  countUniqueValuesSubjectId: OrderByDirection
+
+  """Number of unique values for subjectType"""
+  countUniqueValuesSubjectType: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Number of unique values for usedAt"""
+  countUniqueValuesUsedAt: OrderByDirection
+
+  """Maximal amount contained in the field amount"""
+  maxAmountAmountMicros: OrderByDirection
+
+  """Latest date contained in the field approvedAt"""
+  maxApprovedAt: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field expiresAt"""
+  maxExpiresAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Latest date contained in the field usedAt"""
+  maxUsedAt: OrderByDirection
+
+  """Minimum amount contained in the field amount"""
+  minAmountAmountMicros: OrderByDirection
+
+  """Earliest date contained in the field approvedAt"""
+  minApprovedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field expiresAt"""
+  minExpiresAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field usedAt"""
+  minUsedAt: OrderByDirection
+
+  """Percentage of empty values for amount"""
+  percentageEmptyAmount: OrderByDirection
+
+  """Percentage of empty values for approvedAt"""
+  percentageEmptyApprovedAt: OrderByDirection
+
+  """Percentage of empty values for approvedByMemberId"""
+  percentageEmptyApprovedByMemberId: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for expiresAt"""
+  percentageEmptyExpiresAt: OrderByDirection
+
+  """Percentage of empty values for fingerprint"""
+  percentageEmptyFingerprint: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for recipient"""
+  percentageEmptyRecipient: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: OrderByDirection
+
+  """Percentage of empty values for subjectId"""
+  percentageEmptySubjectId: OrderByDirection
+
+  """Percentage of empty values for subjectType"""
+  percentageEmptySubjectType: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of empty values for usedAt"""
+  percentageEmptyUsedAt: OrderByDirection
+
+  """Percentage of non-empty values for amount"""
+  percentageNotEmptyAmount: OrderByDirection
+
+  """Percentage of non-empty values for approvedAt"""
+  percentageNotEmptyApprovedAt: OrderByDirection
+
+  """Percentage of non-empty values for approvedByMemberId"""
+  percentageNotEmptyApprovedByMemberId: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for expiresAt"""
+  percentageNotEmptyExpiresAt: OrderByDirection
+
+  """Percentage of non-empty values for fingerprint"""
+  percentageNotEmptyFingerprint: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for recipient"""
+  percentageNotEmptyRecipient: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: OrderByDirection
+
+  """Percentage of non-empty values for subjectId"""
+  percentageNotEmptySubjectId: OrderByDirection
+
+  """Percentage of non-empty values for subjectType"""
+  percentageNotEmptySubjectType: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for usedAt"""
+  percentageNotEmptyUsedAt: OrderByDirection
+
+  """Sum of amounts contained in the field amount"""
+  sumAmountAmountMicros: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+input ApprovalOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: ApprovalOrderByWithGroupByAggregateInput
+
+  amount: CurrencyOrderByInput
+
+  approvedAt: OrderByDateGranularityInput
+
+  approvedByMemberId: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  expiresAt: OrderByDateGranularityInput
+
+  fingerprint: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  recipient: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  status: OrderByDirection
+
+  subjectId: OrderByDirection
+
+  subjectType: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  usedAt: OrderByDateGranularityInput
+}
+
+input ApprovalRelationInput {
+  """Connect to a approval record"""
+  connect: ApprovalConnectInput
+
+  """Create and connect a approval record"""
+  create: ApprovalCreateInput
+
+  """Disconnect from a approval record"""
+  disconnect: Boolean
+}
+
+input ApprovalStatusEnumFilter {
+  containsAny: [ApprovalStatusEnum]
+
+  eq: ApprovalStatusEnum
+
+  gt: ApprovalStatusEnum
+
+  gte: ApprovalStatusEnum
+
+  in: [ApprovalStatusEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: ApprovalStatusEnum
+
+  lte: ApprovalStatusEnum
+
+  neq: ApprovalStatusEnum
+}
+
+input ApprovalSubjectTypeEnumFilter {
+  containsAny: [ApprovalSubjectTypeEnum]
+
+  eq: ApprovalSubjectTypeEnum
+
+  gt: ApprovalSubjectTypeEnum
+
+  gte: ApprovalSubjectTypeEnum
+
+  in: [ApprovalSubjectTypeEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: ApprovalSubjectTypeEnum
+
+  lte: ApprovalSubjectTypeEnum
+
+  neq: ApprovalSubjectTypeEnum
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+input ApprovalUpdateInput {
+  amount: CurrencyUpdateInput
+
+  approvedAt: DateTime
+
+  approvedByMemberId: String
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  expiresAt: DateTime
+
+  fingerprint: String
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  recipient: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  status: ApprovalStatusEnum
+
+  subjectId: String
+
+  subjectType: ApprovalSubjectTypeEnum
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  usedAt: DateTime
+}
+
+input ApprovalWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+}
+
 input ArrayFilter {
   """Case-insensitive match with % wildcard (e.g. %value%)"""
   containsIlike: String
@@ -2096,6 +2825,12 @@ input AttachmentCreateInput {
 
   """Attachments Azione registrata"""
   targetActionLogId: ID
+
+  """Attachments Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """Attachments Approvazione"""
+  targetApprovalId: ID
 
   """Attachment target"""
   targetCompany: CompanyRelationInput
@@ -2218,6 +2953,12 @@ input AttachmentFilterInput {
   """Attachments Azione registrata"""
   targetActionLogId: UUIDFilter
 
+  """Filter on fields of the related approval"""
+  targetApproval: ApprovalFilterInput
+
+  """Attachments Approvazione"""
+  targetApprovalId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -2287,6 +3028,9 @@ input AttachmentGroupByInput {
   """Group by fields of the related actionLog"""
   targetActionLog: ActionLogGroupByInput
 
+  """Group by fields of the related approval"""
+  targetApproval: ApprovalGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -2355,6 +3099,12 @@ input AttachmentOrderByInput {
 
   """Attachments Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """Attachments Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -2617,6 +3367,12 @@ input AttachmentOrderByWithGroupByAggregateInput {
   """Attachments Azione registrata"""
   targetActionLogId: OrderByDirection
 
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """Attachments Approvazione"""
+  targetApprovalId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -2709,6 +3465,12 @@ input AttachmentOrderByWithGroupByInput {
 
   """Attachments Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByWithGroupByInput
+
+  """Attachments Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -2813,6 +3575,12 @@ input AttachmentUpdateInput {
 
   """Attachments Azione registrata"""
   targetActionLogId: ID
+
+  """Attachments Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """Attachments Approvazione"""
+  targetApprovalId: ID
 
   """Attachment target"""
   targetCompany: CompanyRelationInput
@@ -13687,6 +14455,12 @@ input InboxThreadTargetCreateInput {
   """InboxThreadTargets Azione registrata"""
   targetActionLogId: ID
 
+  """InboxThreadTargets Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """InboxThreadTargets Approvazione"""
+  targetApprovalId: ID
+
   """Record the chat is attached to"""
   targetCompany: CompanyRelationInput
 
@@ -13738,6 +14512,12 @@ input InboxThreadTargetFilterInput {
   """InboxThreadTargets Azione registrata"""
   targetActionLogId: UUIDFilter
 
+  """Filter on fields of the related approval"""
+  targetApproval: ApprovalFilterInput
+
+  """InboxThreadTargets Approvazione"""
+  targetApprovalId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -13774,6 +14554,9 @@ input InboxThreadTargetGroupByInput {
   """Group by fields of the related actionLog"""
   targetActionLog: ActionLogGroupByInput
 
+  """Group by fields of the related approval"""
+  targetApproval: ApprovalGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -13806,6 +14589,12 @@ input InboxThreadTargetOrderByInput {
 
   """InboxThreadTargets Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """InboxThreadTargets Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -13921,6 +14710,12 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
   """InboxThreadTargets Azione registrata"""
   targetActionLogId: OrderByDirection
 
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """InboxThreadTargets Approvazione"""
+  targetApprovalId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -13968,6 +14763,12 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """InboxThreadTargets Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByWithGroupByInput
+
+  """InboxThreadTargets Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -14024,6 +14825,12 @@ input InboxThreadTargetUpdateInput {
 
   """InboxThreadTargets Azione registrata"""
   targetActionLogId: ID
+
+  """InboxThreadTargets Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """InboxThreadTargets Approvazione"""
+  targetApprovalId: ID
 
   """Record the chat is attached to"""
   targetCompany: CompanyRelationInput
@@ -20109,6 +20916,12 @@ input NoteTargetCreateInput {
   """NoteTargets Azione registrata"""
   targetActionLogId: ID
 
+  """NoteTargets Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """NoteTargets Approvazione"""
+  targetApprovalId: ID
+
   """NoteTarget target"""
   targetCompany: CompanyRelationInput
 
@@ -20172,6 +20985,12 @@ input NoteTargetFilterInput {
   """NoteTargets Azione registrata"""
   targetActionLogId: UUIDFilter
 
+  """Filter on fields of the related approval"""
+  targetApproval: ApprovalFilterInput
+
+  """NoteTargets Approvazione"""
+  targetApprovalId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -20210,6 +21029,9 @@ input NoteTargetGroupByInput {
 
   """Group by fields of the related actionLog"""
   targetActionLog: ActionLogGroupByInput
+
+  """Group by fields of the related approval"""
+  targetApproval: ApprovalGroupByInput
 
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
@@ -20258,6 +21080,12 @@ input NoteTargetOrderByInput {
 
   """NoteTargets Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """NoteTargets Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -20436,6 +21264,12 @@ input NoteTargetOrderByWithGroupByAggregateInput {
   """NoteTargets Azione registrata"""
   targetActionLogId: OrderByDirection
 
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """NoteTargets Approvazione"""
+  targetApprovalId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -20492,6 +21326,12 @@ input NoteTargetOrderByWithGroupByInput {
 
   """NoteTargets Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByWithGroupByInput
+
+  """NoteTargets Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -20560,6 +21400,12 @@ input NoteTargetUpdateInput {
 
   """NoteTargets Azione registrata"""
   targetActionLogId: ID
+
+  """NoteTargets Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """NoteTargets Approvazione"""
+  targetApprovalId: ID
 
   """NoteTarget target"""
   targetCompany: CompanyRelationInput
@@ -22952,6 +23798,12 @@ input TaskTargetCreateInput {
   """TaskTargets Azione registrata"""
   targetActionLogId: ID
 
+  """TaskTargets Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """TaskTargets Approvazione"""
+  targetApprovalId: ID
+
   """TaskTarget target"""
   targetCompany: CompanyRelationInput
 
@@ -23015,6 +23867,12 @@ input TaskTargetFilterInput {
   """TaskTargets Azione registrata"""
   targetActionLogId: UUIDFilter
 
+  """Filter on fields of the related approval"""
+  targetApproval: ApprovalFilterInput
+
+  """TaskTargets Approvazione"""
+  targetApprovalId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -23056,6 +23914,9 @@ input TaskTargetGroupByInput {
 
   """Group by fields of the related actionLog"""
   targetActionLog: ActionLogGroupByInput
+
+  """Group by fields of the related approval"""
+  targetApproval: ApprovalGroupByInput
 
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
@@ -23101,6 +23962,12 @@ input TaskTargetOrderByInput {
 
   """TaskTargets Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """TaskTargets Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -23279,6 +24146,12 @@ input TaskTargetOrderByWithGroupByAggregateInput {
   """TaskTargets Azione registrata"""
   targetActionLogId: OrderByDirection
 
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """TaskTargets Approvazione"""
+  targetApprovalId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -23335,6 +24208,12 @@ input TaskTargetOrderByWithGroupByInput {
 
   """TaskTargets Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByWithGroupByInput
+
+  """TaskTargets Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -23403,6 +24282,12 @@ input TaskTargetUpdateInput {
 
   """TaskTargets Azione registrata"""
   targetActionLogId: ID
+
+  """TaskTargets Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """TaskTargets Approvazione"""
+  targetApprovalId: ID
 
   """TaskTarget target"""
   targetCompany: CompanyRelationInput
@@ -23548,6 +24433,12 @@ input TimelineActivityCreateInput {
   """TimelineActivities Azione registrata"""
   targetActionLogId: ID
 
+  """TimelineActivities Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """TimelineActivities Approvazione"""
+  targetApprovalId: ID
+
   """Event target"""
   targetCompany: CompanyRelationInput
 
@@ -23668,6 +24559,12 @@ input TimelineActivityFilterInput {
   """TimelineActivities Azione registrata"""
   targetActionLogId: UUIDFilter
 
+  """Filter on fields of the related approval"""
+  targetApproval: ApprovalFilterInput
+
+  """TimelineActivities Approvazione"""
+  targetApprovalId: UUIDFilter
+
   """Filter on fields of the related company"""
   targetCompany: CompanyFilterInput
 
@@ -23755,6 +24652,9 @@ input TimelineActivityGroupByInput {
   """Group by fields of the related actionLog"""
   targetActionLog: ActionLogGroupByInput
 
+  """Group by fields of the related approval"""
+  targetApproval: ApprovalGroupByInput
+
   """Group by fields of the related company"""
   targetCompany: CompanyGroupByInput
 
@@ -23832,6 +24732,12 @@ input TimelineActivityOrderByInput {
 
   """TimelineActivities Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """TimelineActivities Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
@@ -24163,6 +25069,12 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
   """TimelineActivities Azione registrata"""
   targetActionLogId: OrderByDirection
 
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByInput
+
+  """TimelineActivities Approvazione"""
+  targetApprovalId: OrderByDirection
+
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByInput
 
@@ -24270,6 +25182,12 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """TimelineActivities Azione registrata"""
   targetActionLogId: OrderByDirection
+
+  """Order by fields of the related approval"""
+  targetApproval: ApprovalOrderByWithGroupByInput
+
+  """TimelineActivities Approvazione"""
+  targetApprovalId: OrderByDirection
 
   """Order by fields of the related company"""
   targetCompany: CompanyOrderByWithGroupByInput
@@ -24395,6 +25313,12 @@ input TimelineActivityUpdateInput {
 
   """TimelineActivities Azione registrata"""
   targetActionLogId: ID
+
+  """TimelineActivities Approvazione"""
+  targetApproval: ApprovalRelationInput
+
+  """TimelineActivities Approvazione"""
+  targetApprovalId: ID
 
   """Event target"""
   targetCompany: CompanyRelationInput
@@ -27496,6 +28420,773 @@ type AgentTurnGroupByConnection {
   totalCount: Int
 }
 
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+type Approval {
+  amount: Currency
+
+  approvedAt: DateTime
+
+  approvedByMemberId: String
+
+  """Approvals tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  expiresAt: DateTime
+
+  fingerprint: String
+
+  """ID"""
+  id: UUID!
+
+  """Approvals tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """Approvals tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  """Position"""
+  position: Position!
+
+  recipient: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  status: ApprovalStatusEnum
+
+  subjectId: String
+
+  subjectType: ApprovalSubjectTypeEnum
+
+  """Approvals tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """Approvals tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  usedAt: DateTime
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+type ApprovalConnection {
+  """Average amount contained in the field amount"""
+  avgAmountAmountMicros: Float
+
+  """Number of empty values for amount"""
+  countEmptyAmount: Int
+
+  """Number of empty values for approvedAt"""
+  countEmptyApprovedAt: Int
+
+  """Number of empty values for approvedByMemberId"""
+  countEmptyApprovedByMemberId: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for expiresAt"""
+  countEmptyExpiresAt: Int
+
+  """Number of empty values for fingerprint"""
+  countEmptyFingerprint: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for recipient"""
+  countEmptyRecipient: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for subjectId"""
+  countEmptySubjectId: Int
+
+  """Number of empty values for subjectType"""
+  countEmptySubjectType: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for usedAt"""
+  countEmptyUsedAt: Int
+
+  """Number of non-empty values for amount"""
+  countNotEmptyAmount: Int
+
+  """Number of non-empty values for approvedAt"""
+  countNotEmptyApprovedAt: Int
+
+  """Number of non-empty values for approvedByMemberId"""
+  countNotEmptyApprovedByMemberId: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for expiresAt"""
+  countNotEmptyExpiresAt: Int
+
+  """Number of non-empty values for fingerprint"""
+  countNotEmptyFingerprint: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for recipient"""
+  countNotEmptyRecipient: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for subjectId"""
+  countNotEmptySubjectId: Int
+
+  """Number of non-empty values for subjectType"""
+  countNotEmptySubjectType: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for usedAt"""
+  countNotEmptyUsedAt: Int
+
+  """Number of unique values for amount"""
+  countUniqueValuesAmount: Int
+
+  """Number of unique values for approvedAt"""
+  countUniqueValuesApprovedAt: Int
+
+  """Number of unique values for approvedByMemberId"""
+  countUniqueValuesApprovedByMemberId: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for expiresAt"""
+  countUniqueValuesExpiresAt: Int
+
+  """Number of unique values for fingerprint"""
+  countUniqueValuesFingerprint: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for recipient"""
+  countUniqueValuesRecipient: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for subjectId"""
+  countUniqueValuesSubjectId: Int
+
+  """Number of unique values for subjectType"""
+  countUniqueValuesSubjectType: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for usedAt"""
+  countUniqueValuesUsedAt: Int
+
+  edges: [ApprovalEdge!]!
+
+  """Maximal amount contained in the field amount"""
+  maxAmountAmountMicros: Float
+
+  """Latest date contained in the field approvedAt"""
+  maxApprovedAt: DateTime
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field expiresAt"""
+  maxExpiresAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Latest date contained in the field usedAt"""
+  maxUsedAt: DateTime
+
+  """Minimum amount contained in the field amount"""
+  minAmountAmountMicros: Float
+
+  """Earliest date contained in the field approvedAt"""
+  minApprovedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field expiresAt"""
+  minExpiresAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Earliest date contained in the field usedAt"""
+  minUsedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for amount"""
+  percentageEmptyAmount: Float
+
+  """Percentage of empty values for approvedAt"""
+  percentageEmptyApprovedAt: Float
+
+  """Percentage of empty values for approvedByMemberId"""
+  percentageEmptyApprovedByMemberId: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for expiresAt"""
+  percentageEmptyExpiresAt: Float
+
+  """Percentage of empty values for fingerprint"""
+  percentageEmptyFingerprint: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for recipient"""
+  percentageEmptyRecipient: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for subjectId"""
+  percentageEmptySubjectId: Float
+
+  """Percentage of empty values for subjectType"""
+  percentageEmptySubjectType: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for usedAt"""
+  percentageEmptyUsedAt: Float
+
+  """Percentage of non-empty values for amount"""
+  percentageNotEmptyAmount: Float
+
+  """Percentage of non-empty values for approvedAt"""
+  percentageNotEmptyApprovedAt: Float
+
+  """Percentage of non-empty values for approvedByMemberId"""
+  percentageNotEmptyApprovedByMemberId: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for expiresAt"""
+  percentageNotEmptyExpiresAt: Float
+
+  """Percentage of non-empty values for fingerprint"""
+  percentageNotEmptyFingerprint: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for recipient"""
+  percentageNotEmptyRecipient: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for subjectId"""
+  percentageNotEmptySubjectId: Float
+
+  """Percentage of non-empty values for subjectType"""
+  percentageNotEmptySubjectType: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for usedAt"""
+  percentageNotEmptyUsedAt: Float
+
+  """Sum of amounts contained in the field amount"""
+  sumAmountAmountMicros: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+type ApprovalEdge {
+  cursor: Cursor!
+
+  node: Approval!
+}
+
+"""
+Un sì legato al contenuto esatto: se il contenuto cambia, non vale più.
+"""
+type ApprovalGroupByConnection {
+  """Average amount contained in the field amount"""
+  avgAmountAmountMicros: Float
+
+  """Number of empty values for amount"""
+  countEmptyAmount: Int
+
+  """Number of empty values for approvedAt"""
+  countEmptyApprovedAt: Int
+
+  """Number of empty values for approvedByMemberId"""
+  countEmptyApprovedByMemberId: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for expiresAt"""
+  countEmptyExpiresAt: Int
+
+  """Number of empty values for fingerprint"""
+  countEmptyFingerprint: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for recipient"""
+  countEmptyRecipient: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for subjectId"""
+  countEmptySubjectId: Int
+
+  """Number of empty values for subjectType"""
+  countEmptySubjectType: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for usedAt"""
+  countEmptyUsedAt: Int
+
+  """Number of non-empty values for amount"""
+  countNotEmptyAmount: Int
+
+  """Number of non-empty values for approvedAt"""
+  countNotEmptyApprovedAt: Int
+
+  """Number of non-empty values for approvedByMemberId"""
+  countNotEmptyApprovedByMemberId: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for expiresAt"""
+  countNotEmptyExpiresAt: Int
+
+  """Number of non-empty values for fingerprint"""
+  countNotEmptyFingerprint: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for recipient"""
+  countNotEmptyRecipient: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for subjectId"""
+  countNotEmptySubjectId: Int
+
+  """Number of non-empty values for subjectType"""
+  countNotEmptySubjectType: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for usedAt"""
+  countNotEmptyUsedAt: Int
+
+  """Number of unique values for amount"""
+  countUniqueValuesAmount: Int
+
+  """Number of unique values for approvedAt"""
+  countUniqueValuesApprovedAt: Int
+
+  """Number of unique values for approvedByMemberId"""
+  countUniqueValuesApprovedByMemberId: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for expiresAt"""
+  countUniqueValuesExpiresAt: Int
+
+  """Number of unique values for fingerprint"""
+  countUniqueValuesFingerprint: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for recipient"""
+  countUniqueValuesRecipient: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for subjectId"""
+  countUniqueValuesSubjectId: Int
+
+  """Number of unique values for subjectType"""
+  countUniqueValuesSubjectType: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for usedAt"""
+  countUniqueValuesUsedAt: Int
+
+  edges: [ApprovalEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Maximal amount contained in the field amount"""
+  maxAmountAmountMicros: Float
+
+  """Latest date contained in the field approvedAt"""
+  maxApprovedAt: DateTime
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field expiresAt"""
+  maxExpiresAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Latest date contained in the field usedAt"""
+  maxUsedAt: DateTime
+
+  """Minimum amount contained in the field amount"""
+  minAmountAmountMicros: Float
+
+  """Earliest date contained in the field approvedAt"""
+  minApprovedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field expiresAt"""
+  minExpiresAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Earliest date contained in the field usedAt"""
+  minUsedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for amount"""
+  percentageEmptyAmount: Float
+
+  """Percentage of empty values for approvedAt"""
+  percentageEmptyApprovedAt: Float
+
+  """Percentage of empty values for approvedByMemberId"""
+  percentageEmptyApprovedByMemberId: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for expiresAt"""
+  percentageEmptyExpiresAt: Float
+
+  """Percentage of empty values for fingerprint"""
+  percentageEmptyFingerprint: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for recipient"""
+  percentageEmptyRecipient: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for subjectId"""
+  percentageEmptySubjectId: Float
+
+  """Percentage of empty values for subjectType"""
+  percentageEmptySubjectType: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for usedAt"""
+  percentageEmptyUsedAt: Float
+
+  """Percentage of non-empty values for amount"""
+  percentageNotEmptyAmount: Float
+
+  """Percentage of non-empty values for approvedAt"""
+  percentageNotEmptyApprovedAt: Float
+
+  """Percentage of non-empty values for approvedByMemberId"""
+  percentageNotEmptyApprovedByMemberId: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for expiresAt"""
+  percentageNotEmptyExpiresAt: Float
+
+  """Percentage of non-empty values for fingerprint"""
+  percentageNotEmptyFingerprint: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for recipient"""
+  percentageNotEmptyRecipient: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for subjectId"""
+  percentageNotEmptySubjectId: Float
+
+  """Percentage of non-empty values for subjectType"""
+  percentageNotEmptySubjectType: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for usedAt"""
+  percentageNotEmptyUsedAt: Float
+
+  """Sum of amounts contained in the field amount"""
+  sumAmountAmountMicros: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
 """An attachment"""
 type Attachment {
   """Creation date"""
@@ -27533,6 +29224,12 @@ type Attachment {
 
   """Attachments Azione registrata"""
   targetActionLogId: ID
+
+  """Attachments Approvazione"""
+  targetApproval: Approval
+
+  """Attachments Approvazione"""
+  targetApprovalId: ID
 
   """Attachment target"""
   targetCompany: Company
@@ -27624,6 +29321,9 @@ type AttachmentConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -27687,6 +29387,9 @@ type AttachmentConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -27749,6 +29452,9 @@ type AttachmentConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -27835,6 +29541,9 @@ type AttachmentConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -27897,6 +29606,9 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -27974,6 +29686,9 @@ type AttachmentGroupByConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -28037,6 +29752,9 @@ type AttachmentGroupByConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -28099,6 +29817,9 @@ type AttachmentGroupByConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -28187,6 +29908,9 @@ type AttachmentGroupByConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -28249,6 +29973,9 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -38652,6 +40379,12 @@ type InboxThreadTarget {
   """InboxThreadTargets Azione registrata"""
   targetActionLogId: ID
 
+  """InboxThreadTargets Approvazione"""
+  targetApproval: Approval
+
+  """InboxThreadTargets Approvazione"""
+  targetApprovalId: ID
+
   """Record the chat is attached to"""
   targetCompany: Company
 
@@ -38694,6 +40427,9 @@ type InboxThreadTargetConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -38718,6 +40454,9 @@ type InboxThreadTargetConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -38741,6 +40480,9 @@ type InboxThreadTargetConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -38788,6 +40530,9 @@ type InboxThreadTargetConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -38811,6 +40556,9 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -38849,6 +40597,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -38873,6 +40624,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -38896,6 +40650,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -38945,6 +40702,9 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -38968,6 +40728,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -44174,6 +45937,10 @@ type Mutation {
 
   createAgentTurns(data: [AgentTurnCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [AgentTurn!]
 
+  createApproval(data: ApprovalCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): Approval
+
+  createApprovals(data: [ApprovalCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Approval!]
+
   createAttachment(data: AttachmentCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): Attachment
 
   createAttachments(data: [AttachmentCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Attachment!]
@@ -44337,6 +46104,10 @@ type Mutation {
   deleteAgentTurn(id: UUID!): AgentTurn
 
   deleteAgentTurns(filter: AgentTurnFilterInput!): [AgentTurn!]
+
+  deleteApproval(id: UUID!): Approval
+
+  deleteApprovals(filter: ApprovalFilterInput!): [Approval!]
 
   deleteAttachment(id: UUID!): Attachment
 
@@ -44502,6 +46273,10 @@ type Mutation {
 
   destroyAgentTurns(filter: AgentTurnFilterInput!): [AgentTurn!]
 
+  destroyApproval(id: UUID!): Approval
+
+  destroyApprovals(filter: ApprovalFilterInput!): [Approval!]
+
   destroyAttachment(id: UUID!): Attachment
 
   destroyAttachments(filter: AttachmentFilterInput!): [Attachment!]
@@ -44662,6 +46437,8 @@ type Mutation {
 
   mergeAgentTurns(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): AgentTurn
 
+  mergeApprovals(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Approval
+
   mergeAttachments(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Attachment
 
   mergeBlocklists(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Blocklist
@@ -44747,6 +46524,10 @@ type Mutation {
   restoreAgentTurn(id: UUID!): AgentTurn
 
   restoreAgentTurns(filter: AgentTurnFilterInput!): [AgentTurn!]
+
+  restoreApproval(id: UUID!): Approval
+
+  restoreApprovals(filter: ApprovalFilterInput!): [Approval!]
 
   restoreAttachment(id: UUID!): Attachment
 
@@ -44911,6 +46692,10 @@ type Mutation {
   updateAgentTurn(id: UUID!, data: AgentTurnUpdateInput!): AgentTurn
 
   updateAgentTurns(data: AgentTurnUpdateInput!, filter: AgentTurnFilterInput!): [AgentTurn!]
+
+  updateApproval(id: UUID!, data: ApprovalUpdateInput!): Approval
+
+  updateApprovals(data: ApprovalUpdateInput!, filter: ApprovalFilterInput!): [Approval!]
 
   updateAttachment(id: UUID!, data: AttachmentUpdateInput!): Attachment
 
@@ -45508,6 +47293,12 @@ type NoteTarget {
   """NoteTargets Azione registrata"""
   targetActionLogId: ID
 
+  """NoteTargets Approvazione"""
+  targetApproval: Approval
+
+  """NoteTargets Approvazione"""
+  targetApprovalId: ID
+
   """NoteTarget target"""
   targetCompany: Company
 
@@ -45556,6 +47347,9 @@ type NoteTargetConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -45592,6 +47386,9 @@ type NoteTargetConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -45627,6 +47424,9 @@ type NoteTargetConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -45686,6 +47486,9 @@ type NoteTargetConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -45721,6 +47524,9 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -45771,6 +47577,9 @@ type NoteTargetGroupByConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -45807,6 +47616,9 @@ type NoteTargetGroupByConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -45842,6 +47654,9 @@ type NoteTargetGroupByConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -45903,6 +47718,9 @@ type NoteTargetGroupByConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -45938,6 +47756,9 @@ type NoteTargetGroupByConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -47142,6 +48963,12 @@ type Query {
   agentTurns(first: Int, last: Int, offset: Int, before: String, after: String, filter: AgentTurnFilterInput, orderBy: [AgentTurnOrderByInput], viewId: UUID): AgentTurnConnection
 
   agentTurnsGroupBy(groupBy: [AgentTurnGroupByInput!]!, filter: AgentTurnFilterInput, orderBy: [AgentTurnOrderByWithGroupByInput], orderByForRecords: [AgentTurnOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [AgentTurnGroupByConnection!]
+
+  approval(filter: ApprovalFilterInput!): Approval
+
+  approvals(first: Int, last: Int, offset: Int, before: String, after: String, filter: ApprovalFilterInput, orderBy: [ApprovalOrderByInput], viewId: UUID): ApprovalConnection
+
+  approvalsGroupBy(groupBy: [ApprovalGroupByInput!]!, filter: ApprovalFilterInput, orderBy: [ApprovalOrderByWithGroupByInput], orderByForRecords: [ApprovalOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [ApprovalGroupByConnection!]
 
   attachment(filter: AttachmentFilterInput!): Attachment
 
@@ -48350,6 +50177,12 @@ type TaskTarget {
   """TaskTargets Azione registrata"""
   targetActionLogId: ID
 
+  """TaskTargets Approvazione"""
+  targetApproval: Approval
+
+  """TaskTargets Approvazione"""
+  targetApprovalId: ID
+
   """TaskTarget target"""
   targetCompany: Company
 
@@ -48404,6 +50237,9 @@ type TaskTargetConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -48440,6 +50276,9 @@ type TaskTargetConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -48475,6 +50314,9 @@ type TaskTargetConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -48534,6 +50376,9 @@ type TaskTargetConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -48569,6 +50414,9 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -48619,6 +50467,9 @@ type TaskTargetGroupByConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -48655,6 +50506,9 @@ type TaskTargetGroupByConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -48690,6 +50544,9 @@ type TaskTargetGroupByConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -48751,6 +50608,9 @@ type TaskTargetGroupByConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -48786,6 +50646,9 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -48846,6 +50709,12 @@ type TimelineActivity {
 
   """TimelineActivities Azione registrata"""
   targetActionLogId: ID
+
+  """TimelineActivities Approvazione"""
+  targetApproval: Approval
+
+  """TimelineActivities Approvazione"""
+  targetApprovalId: ID
 
   """Event target"""
   targetCompany: Company
@@ -48958,6 +50827,9 @@ type TimelineActivityConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -49033,6 +50905,9 @@ type TimelineActivityConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -49107,6 +50982,9 @@ type TimelineActivityConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -49211,6 +51089,9 @@ type TimelineActivityConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -49285,6 +51166,9 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float
@@ -49374,6 +51258,9 @@ type TimelineActivityGroupByConnection {
   """Number of empty values for targetActionLog"""
   countEmptyTargetActionLog: Int
 
+  """Number of empty values for targetApproval"""
+  countEmptyTargetApproval: Int
+
   """Number of empty values for targetCompany"""
   countEmptyTargetCompany: Int
 
@@ -49449,6 +51336,9 @@ type TimelineActivityGroupByConnection {
   """Number of non-empty values for targetActionLog"""
   countNotEmptyTargetActionLog: Int
 
+  """Number of non-empty values for targetApproval"""
+  countNotEmptyTargetApproval: Int
+
   """Number of non-empty values for targetCompany"""
   countNotEmptyTargetCompany: Int
 
@@ -49523,6 +51413,9 @@ type TimelineActivityGroupByConnection {
 
   """Number of unique values for targetActionLog"""
   countUniqueValuesTargetActionLog: Int
+
+  """Number of unique values for targetApproval"""
+  countUniqueValuesTargetApproval: Int
 
   """Number of unique values for targetCompany"""
   countUniqueValuesTargetCompany: Int
@@ -49629,6 +51522,9 @@ type TimelineActivityGroupByConnection {
   """Percentage of empty values for targetActionLog"""
   percentageEmptyTargetActionLog: Float
 
+  """Percentage of empty values for targetApproval"""
+  percentageEmptyTargetApproval: Float
+
   """Percentage of empty values for targetCompany"""
   percentageEmptyTargetCompany: Float
 
@@ -49703,6 +51599,9 @@ type TimelineActivityGroupByConnection {
 
   """Percentage of non-empty values for targetActionLog"""
   percentageNotEmptyTargetActionLog: Float
+
+  """Percentage of non-empty values for targetApproval"""
+  percentageNotEmptyTargetApproval: Float
 
   """Percentage of non-empty values for targetCompany"""
   percentageNotEmptyTargetCompany: Float

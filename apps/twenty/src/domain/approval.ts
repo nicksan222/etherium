@@ -73,3 +73,6 @@ function toTime(instant: string): number {
 
   return isInstant.test(instant) && dayExists ? Date.parse(instant) : Number.NaN;
 }
+
+/** The permission an administrator adds to the role of whoever approves offers. */
+export const approveOffersFlag = 'APPROVE_OFFERS';
