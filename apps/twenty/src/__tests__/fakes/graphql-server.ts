@@ -40,3 +40,6 @@ export function page(objects: string, nodes: object[], endCursor: string | null 
 
   return { data: { [objects]: { edges: nodes.map((node) => ({ node })), pageInfo } } };
 }
+
+/** The answer to a unique key somebody else already used. */
+export const duplicate = { errors: [{ message: 'A duplicate entry was detected' }] };
