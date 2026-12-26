@@ -40,8 +40,8 @@ const messages = {
 
     if (!home)
       return (
-        `Add a folder for ${factory} to tooling/oxc/plugin/entity-folders.ts, ` +
-        'then move this call to its own file there.'
+        `Add a folder for ${factory} to tooling/oxc/plugin/entity-folders.ts and to the ` +
+        'entryPoints in tooling/fallow.jsonc, then move this call to its own file there.'
       );
 
     const target = home in rootEntities ? home : `${home}/`;
@@ -51,13 +51,14 @@ const messages = {
 };
 
 /**
- * The `defineX` functions a file may export an entity with; none outside entity files. The code
- * steps of a workflow, `workflows/<workflow>/<step>.code.ts`, sit beside it but are no entities.
+ * The `defineX` functions a file may export an entity with; none outside entity files. Two kinds of
+ * file sit beside entities without being one: the code steps of a workflow,
+ * `workflows/<workflow>/<step>.code.ts`, and what components share, `front-components/shared/`.
  */
 export function entityFactories(filename: string): readonly string[] {
   const path = twentySource(filename) ?? '';
 
-  if (/^workflows\/.+\.code\.ts$/.test(path)) return [];
+  if (/^workflows\/.+\.code\.ts$|^front-components\/shared\//.test(path)) return [];
 
   return factories.get(sourceFolder(filename) || path) ?? [];
 }

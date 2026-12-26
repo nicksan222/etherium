@@ -5,7 +5,7 @@
  * │ Prevents:                                                                                │
  * │ Identifiers that are generated, computed or passed around. Twenty matches entities by    │
  * │ identifier: when one changes, the entity and its data are deleted and created again.     │
- * │ Keys that point to another entity may also name one of Twenty's standard entities.       │
+ * │ Keys that point to another entity may also name one of Twenty's standard or system ones. │
  * │ Tests are exempt.                                                                        │
  * │                                                                                          │
  * │ Allowed:                                                                                 │
@@ -29,6 +29,8 @@ import { definition, exportedName, reference, staticName, unwrapped } from '../s
 
 const uuidV4 = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
 
+const identifierKey = /^universalIdentifier$|UniversalIdentifiers?$/;
+
 const constantName = /^(?:\*\.)?\w*UNIVERSAL_IDENTIFIER$/;
 
 /** Exports of the SDK that list the identifiers of Twenty's own entities, not all of them v4. */
@@ -38,8 +40,9 @@ const standardName =
 const messages = {
   own: 'Write a UUID v4 literal here, or import a *_UNIVERSAL_IDENTIFIER constant from src/constants.',
   reference:
-    'Point to a UUID v4 literal, a *_UNIVERSAL_IDENTIFIER constant from src/constants, or a ' +
-    'standard identifier of twenty-sdk/define such as STANDARD_OBJECT.',
+    'Point to a UUID v4 literal, a *_UNIVERSAL_IDENTIFIER constant from src/constants, or what ' +
+    'twenty-sdk/define offers: STANDARD_OBJECT for standard entities, ' +
+    'getFieldUniversalIdentifier({ … }) for system fields.',
   constant: 'Declare this constant as a UUID v4 literal: the identifier must stay the same forever.'
 };
 
@@ -72,6 +75,29 @@ function isStandard(context: Context, value: ESTree.Node): boolean {
   return module === 'twenty-sdk/define' && standardName.test(name);
 }
 
+/**
+ * A call to an SDK function that derives the identifier Twenty gives a system entity, such as the
+ * `createdAt` field of an object. The identifiers it starts from are checked like any other.
+ */
+function isDerived(context: Context, value: ESTree.Node): boolean {
+  if (value.type !== 'CallExpression') return false;
+
+  const { module, name = '' } = importedExport(context, value.callee) ?? {};
+  const [options] = value.arguments;
+
+  return (
+    module === 'twenty-sdk/define' &&
+    /^(?:\*\.)?get\w*UniversalIdentifier$/.test(name) &&
+    options?.type === 'ObjectExpression' &&
+    options.properties.every(
+      (option) =>
+        option.type === 'Property' &&
+        (option.value.type === 'Literal' ||
+          identifierKey.test(staticName(option.key, option.computed) ?? ''))
+    )
+  );
+}
+
 /** An explicit null or, in a GraphQL query, a selection or a filter instead of an identifier. */
 const holdsNoIdentifier = (node: ESTree.Node) =>
   node.type === 'ObjectExpression' || (node.type === 'Literal' && typeof node.value !== 'string');
@@ -81,8 +107,7 @@ function propertyMessage(context: Context, property: ESTree.ObjectProperty): str
   const { value } = property;
   const key = staticName(property.key, property.computed) ?? '';
 
-  if (!/^universalIdentifier$|UniversalIdentifiers?$/.test(key) || holdsNoIdentifier(value))
-    return undefined;
+  if (!identifierKey.test(key) || holdsNoIdentifier(value)) return undefined;
 
   const stable = (node: ESTree.Node) => isUuid(node) || isConstant(context, node);
 
@@ -90,9 +115,10 @@ function propertyMessage(context: Context, property: ESTree.ObjectProperty): str
 
   const list = value.type === 'ArrayExpression' ? value.elements : [value];
 
-  return list.every((node) => node && (stable(node) || isStandard(context, node)))
-    ? undefined
-    : messages.reference;
+  const pointsAtOne = (node: ESTree.Node) =>
+    stable(node) || isStandard(context, node) || isDerived(context, node);
+
+  return list.every((node) => node && pointsAtOne(node)) ? undefined : messages.reference;
 }
 
 function isStableDeclaration(context: Context, { node, name, parent }: Definition): boolean {

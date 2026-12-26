@@ -13,7 +13,7 @@ const own =
   'Write a UUID v4 literal here, or import a *_UNIVERSAL_IDENTIFIER constant from src/constants.';
 
 const referenced =
-  'Point to a UUID v4 literal, a *_UNIVERSAL_IDENTIFIER constant from src/constants, or a standard identifier of twenty-sdk/define such as STANDARD_OBJECT.';
+  'Point to a UUID v4 literal, a *_UNIVERSAL_IDENTIFIER constant from src/constants, or what twenty-sdk/define offers: STANDARD_OBJECT for standard entities, getFieldUniversalIdentifier({ … }) for system fields.';
 
 const declared =
   'Declare this constant as a UUID v4 literal: the identifier must stay the same forever.';
@@ -50,6 +50,7 @@ test('identifiers are literals, app constants or, in references, standard ones',
       standard:
         "import { STANDARD_OBJECT as standard, STANDARD_PAGE_LAYOUT_UNIVERSAL_IDENTIFIERS } from 'twenty-sdk/define';\nexport default { objectUniversalIdentifier: standard.person.fields['name'].universalIdentifier, pageLayoutUniversalIdentifier: STANDARD_PAGE_LAYOUT_UNIVERSAL_IDENTIFIERS.personRecordPage.universalIdentifier };",
       list: `${constant}import { SystemPermissionFlag } from 'twenty-sdk/define';\nexport default { permissionFlagUniversalIdentifiers: [SystemPermissionFlag.VIEWS, EVENT_UNIVERSAL_IDENTIFIER, ${uuid}] };`,
+      derived: `${constant}import { getFieldUniversalIdentifier } from 'twenty-sdk/define';\nexport default { fieldMetadataUniversalIdentifier: getFieldUniversalIdentifier({ applicationUniversalIdentifier: ${uuid}, objectUniversalIdentifier: EVENT_UNIVERSAL_IDENTIFIER, name: 'createdAt' }) };`,
       none: 'export default { imageIdentifierFieldMetadataUniversalIdentifier: null };',
       query:
         'export const query = (eq: string) => ({ objects: { __args: { filter: { universalIdentifier: { eq } } }, universalIdentifier: true } });',
@@ -92,8 +93,12 @@ test('an own identifier is never generated, local or malformed', async () => {
 test('a reference is checked in the same way, one by one inside a list', async () => {
   const cases = {
     generated: 'export default { objectUniversalIdentifier: crypto.randomUUID() };',
-    derived:
-      "import { getFieldUniversalIdentifier } from 'twenty-sdk/define';\nexport default { fieldMetadataUniversalIdentifier: getFieldUniversalIdentifier({}) };",
+    'derived-from-a-variable':
+      "import { getFieldUniversalIdentifier } from 'twenty-sdk/define';\nexport const point = (name: string) => ({ fieldMetadataUniversalIdentifier: getFieldUniversalIdentifier({ name }) });",
+    'derived-from-unknown-options':
+      "import { getFieldUniversalIdentifier } from 'twenty-sdk/define';\nexport const point = (options: object) => ({ fieldMetadataUniversalIdentifier: getFieldUniversalIdentifier({ ...options }) });",
+    'derived-elsewhere':
+      "import { getFieldUniversalIdentifier } from './ids';\nexport default { fieldMetadataUniversalIdentifier: getFieldUniversalIdentifier({ name: 'createdAt' }) };",
     dynamic:
       "import { STANDARD_OBJECT } from 'twenty-sdk/define';\nexport const point = (name: string) => ({ objectUniversalIdentifier: STANDARD_OBJECT[name].universalIdentifier });",
     'local-lookalike':
