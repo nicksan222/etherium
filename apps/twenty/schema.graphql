@@ -3084,6 +3084,12 @@ input AttachmentCreateInput {
   """Attachment target"""
   targetPersonId: ID
 
+  """Attachments Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """Attachments Offerta inviata"""
+  targetSentOfferId: ID
+
   """Attachments Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
 
@@ -3283,6 +3289,12 @@ input AttachmentFilterInput {
   """Attachment target"""
   targetPersonId: UUIDFilter
 
+  """Filter on fields of the related sentOffer"""
+  targetSentOffer: SentOfferFilterInput
+
+  """Attachments Offerta inviata"""
+  targetSentOfferId: UUIDFilter
+
   """Filter on fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityFilterInput
 
@@ -3381,6 +3393,9 @@ input AttachmentGroupByInput {
 
   """Group by fields of the related person"""
   targetPerson: PersonGroupByInput
+
+  """Group by fields of the related sentOffer"""
+  targetSentOffer: SentOfferGroupByInput
 
   """Group by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityGroupByInput
@@ -3537,6 +3552,12 @@ input AttachmentOrderByInput {
 
   """Attachment target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """Attachments Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
@@ -3877,6 +3898,12 @@ input AttachmentOrderByWithGroupByAggregateInput {
   """Attachment target"""
   targetPersonId: OrderByDirection
 
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """Attachments Offerta inviata"""
+  targetSentOfferId: OrderByDirection
+
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
 
@@ -4047,6 +4074,12 @@ input AttachmentOrderByWithGroupByInput {
 
   """Attachment target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByWithGroupByInput
+
+  """Attachments Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByWithGroupByInput
@@ -4229,6 +4262,12 @@ input AttachmentUpdateInput {
 
   """Attachment target"""
   targetPersonId: ID
+
+  """Attachments Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """Attachments Offerta inviata"""
+  targetSentOfferId: ID
 
   """Attachments Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
@@ -17788,6 +17827,12 @@ input InboxThreadTargetCreateInput {
   """Record the chat is attached to"""
   targetPersonId: ID
 
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOfferId: ID
+
   """InboxThreadTargets Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
 
@@ -17917,6 +17962,12 @@ input InboxThreadTargetFilterInput {
   """Record the chat is attached to"""
   targetPersonId: UUIDFilter
 
+  """Filter on fields of the related sentOffer"""
+  targetSentOffer: SentOfferFilterInput
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOfferId: UUIDFilter
+
   """Filter on fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityFilterInput
 
@@ -17994,6 +18045,9 @@ input InboxThreadTargetGroupByInput {
 
   """Group by fields of the related person"""
   targetPerson: PersonGroupByInput
+
+  """Group by fields of the related sentOffer"""
+  targetSentOffer: SentOfferGroupByInput
 
   """Group by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityGroupByInput
@@ -18102,6 +18156,12 @@ input InboxThreadTargetOrderByInput {
 
   """Record the chat is attached to"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
@@ -18295,6 +18355,12 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
   """Record the chat is attached to"""
   targetPersonId: OrderByDirection
 
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
+
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
 
@@ -18420,6 +18486,12 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """Record the chat is attached to"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByWithGroupByInput
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByWithGroupByInput
@@ -18554,6 +18626,12 @@ input InboxThreadTargetUpdateInput {
 
   """Record the chat is attached to"""
   targetPersonId: ID
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOfferId: ID
 
   """InboxThreadTargets Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
@@ -24717,6 +24795,12 @@ input NoteTargetCreateInput {
   """NoteTarget target"""
   targetPersonId: ID
 
+  """NoteTargets Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """NoteTargets Offerta inviata"""
+  targetSentOfferId: ID
+
   """NoteTargets Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
 
@@ -24858,6 +24942,12 @@ input NoteTargetFilterInput {
   """NoteTarget target"""
   targetPersonId: UUIDFilter
 
+  """Filter on fields of the related sentOffer"""
+  targetSentOffer: SentOfferFilterInput
+
+  """NoteTargets Offerta inviata"""
+  targetSentOfferId: UUIDFilter
+
   """Filter on fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityFilterInput
 
@@ -24938,6 +25028,9 @@ input NoteTargetGroupByInput {
 
   """Group by fields of the related person"""
   targetPerson: PersonGroupByInput
+
+  """Group by fields of the related sentOffer"""
+  targetSentOffer: SentOfferGroupByInput
 
   """Group by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityGroupByInput
@@ -25061,6 +25154,12 @@ input NoteTargetOrderByInput {
 
   """NoteTarget target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """NoteTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
@@ -25317,6 +25416,12 @@ input NoteTargetOrderByWithGroupByAggregateInput {
   """NoteTarget target"""
   targetPersonId: OrderByDirection
 
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """NoteTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
+
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
 
@@ -25451,6 +25556,12 @@ input NoteTargetOrderByWithGroupByInput {
 
   """NoteTarget target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByWithGroupByInput
+
+  """NoteTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByWithGroupByInput
@@ -25597,6 +25708,12 @@ input NoteTargetUpdateInput {
 
   """NoteTarget target"""
   targetPersonId: ID
+
+  """NoteTargets Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """NoteTargets Offerta inviata"""
+  targetSentOfferId: ID
 
   """NoteTargets Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
@@ -28864,6 +28981,746 @@ input SecondaryLinkInput {
   url: String
 }
 
+input SentOfferConnectInput {
+  """
+  Find a sentOffer record based on its unique fields: id or offer and version
+  """
+  where: SentOfferWhereUniqueInput
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+input SentOfferCreateInput {
+  acceptanceEvidence: String
+
+  acceptedAt: DateTime
+
+  acceptedByName: String
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  document: [FileItemInput]
+
+  fingerprint: String
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  offer: OfferRelationInput
+
+  offerId: ID
+
+  """Position"""
+  position: Position
+
+  recipient: String
+
+  recordedByMemberId: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sentAt: DateTime
+
+  sentByMemberId: String
+
+  snapshot: JSON
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  validUntil: Date
+
+  version: Float
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+input SentOfferFilterInput {
+  acceptanceEvidence: StringFilter
+
+  acceptedAt: DateTimeFilter
+
+  acceptedByName: StringFilter
+
+  and: [SentOfferFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  document: RawJsonFilter
+
+  fingerprint: StringFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: SentOfferFilterInput
+
+  """Filter on fields of the related offer"""
+  offer: OfferFilterInput
+
+  offerId: UUIDFilter
+
+  or: [SentOfferFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  recipient: StringFilter
+
+  recordedByMemberId: StringFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  sentAt: DateTimeFilter
+
+  sentByMemberId: StringFilter
+
+  snapshot: RawJsonFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  validUntil: DateFilter
+
+  version: FloatFilter
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+input SentOfferGroupByInput {
+  acceptanceEvidence: Boolean
+
+  acceptedAt: GroupByDateGranularityInput
+
+  acceptedByName: Boolean
+
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  fingerprint: Boolean
+
+  name: Boolean
+
+  """Group by fields of the related offer"""
+  offer: OfferGroupByInput
+
+  recipient: Boolean
+
+  recordedByMemberId: Boolean
+
+  sentAt: GroupByDateGranularityInput
+
+  sentByMemberId: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+
+  validUntil: GroupByDateGranularityInput
+
+  version: Boolean
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+input SentOfferOrderByInput {
+  acceptanceEvidence: OrderByDirection
+
+  acceptedAt: OrderByDirection
+
+  acceptedByName: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  document: OrderByDirection
+
+  fingerprint: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByInput
+
+  offerId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  recipient: OrderByDirection
+
+  recordedByMemberId: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  sentAt: OrderByDirection
+
+  sentByMemberId: OrderByDirection
+
+  snapshot: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  validUntil: OrderByDirection
+
+  version: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input SentOfferOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field version"""
+  avgVersion: OrderByDirection
+
+  """Number of empty values for acceptanceEvidence"""
+  countEmptyAcceptanceEvidence: OrderByDirection
+
+  """Number of empty values for acceptedAt"""
+  countEmptyAcceptedAt: OrderByDirection
+
+  """Number of empty values for acceptedByName"""
+  countEmptyAcceptedByName: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for document"""
+  countEmptyDocument: OrderByDirection
+
+  """Number of empty values for fingerprint"""
+  countEmptyFingerprint: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for recipient"""
+  countEmptyRecipient: OrderByDirection
+
+  """Number of empty values for recordedByMemberId"""
+  countEmptyRecordedByMemberId: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for sentAt"""
+  countEmptySentAt: OrderByDirection
+
+  """Number of empty values for sentByMemberId"""
+  countEmptySentByMemberId: OrderByDirection
+
+  """Number of empty values for snapshot"""
+  countEmptySnapshot: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of empty values for validUntil"""
+  countEmptyValidUntil: OrderByDirection
+
+  """Number of empty values for version"""
+  countEmptyVersion: OrderByDirection
+
+  """Number of non-empty values for acceptanceEvidence"""
+  countNotEmptyAcceptanceEvidence: OrderByDirection
+
+  """Number of non-empty values for acceptedAt"""
+  countNotEmptyAcceptedAt: OrderByDirection
+
+  """Number of non-empty values for acceptedByName"""
+  countNotEmptyAcceptedByName: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for document"""
+  countNotEmptyDocument: OrderByDirection
+
+  """Number of non-empty values for fingerprint"""
+  countNotEmptyFingerprint: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for recipient"""
+  countNotEmptyRecipient: OrderByDirection
+
+  """Number of non-empty values for recordedByMemberId"""
+  countNotEmptyRecordedByMemberId: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for sentAt"""
+  countNotEmptySentAt: OrderByDirection
+
+  """Number of non-empty values for sentByMemberId"""
+  countNotEmptySentByMemberId: OrderByDirection
+
+  """Number of non-empty values for snapshot"""
+  countNotEmptySnapshot: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for validUntil"""
+  countNotEmptyValidUntil: OrderByDirection
+
+  """Number of non-empty values for version"""
+  countNotEmptyVersion: OrderByDirection
+
+  """Number of unique values for acceptanceEvidence"""
+  countUniqueValuesAcceptanceEvidence: OrderByDirection
+
+  """Number of unique values for acceptedAt"""
+  countUniqueValuesAcceptedAt: OrderByDirection
+
+  """Number of unique values for acceptedByName"""
+  countUniqueValuesAcceptedByName: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for document"""
+  countUniqueValuesDocument: OrderByDirection
+
+  """Number of unique values for fingerprint"""
+  countUniqueValuesFingerprint: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for recipient"""
+  countUniqueValuesRecipient: OrderByDirection
+
+  """Number of unique values for recordedByMemberId"""
+  countUniqueValuesRecordedByMemberId: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for sentAt"""
+  countUniqueValuesSentAt: OrderByDirection
+
+  """Number of unique values for sentByMemberId"""
+  countUniqueValuesSentByMemberId: OrderByDirection
+
+  """Number of unique values for snapshot"""
+  countUniqueValuesSnapshot: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Number of unique values for validUntil"""
+  countUniqueValuesValidUntil: OrderByDirection
+
+  """Number of unique values for version"""
+  countUniqueValuesVersion: OrderByDirection
+
+  """Latest date contained in the field acceptedAt"""
+  maxAcceptedAt: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field sentAt"""
+  maxSentAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Latest date contained in the field validUntil"""
+  maxValidUntil: OrderByDirection
+
+  """Maximum amount contained in the field version"""
+  maxVersion: OrderByDirection
+
+  """Earliest date contained in the field acceptedAt"""
+  minAcceptedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field sentAt"""
+  minSentAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field validUntil"""
+  minValidUntil: OrderByDirection
+
+  """Minimum amount contained in the field version"""
+  minVersion: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByInput
+
+  offerId: OrderByDirection
+
+  """Percentage of empty values for acceptanceEvidence"""
+  percentageEmptyAcceptanceEvidence: OrderByDirection
+
+  """Percentage of empty values for acceptedAt"""
+  percentageEmptyAcceptedAt: OrderByDirection
+
+  """Percentage of empty values for acceptedByName"""
+  percentageEmptyAcceptedByName: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for document"""
+  percentageEmptyDocument: OrderByDirection
+
+  """Percentage of empty values for fingerprint"""
+  percentageEmptyFingerprint: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for recipient"""
+  percentageEmptyRecipient: OrderByDirection
+
+  """Percentage of empty values for recordedByMemberId"""
+  percentageEmptyRecordedByMemberId: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for sentAt"""
+  percentageEmptySentAt: OrderByDirection
+
+  """Percentage of empty values for sentByMemberId"""
+  percentageEmptySentByMemberId: OrderByDirection
+
+  """Percentage of empty values for snapshot"""
+  percentageEmptySnapshot: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of empty values for validUntil"""
+  percentageEmptyValidUntil: OrderByDirection
+
+  """Percentage of empty values for version"""
+  percentageEmptyVersion: OrderByDirection
+
+  """Percentage of non-empty values for acceptanceEvidence"""
+  percentageNotEmptyAcceptanceEvidence: OrderByDirection
+
+  """Percentage of non-empty values for acceptedAt"""
+  percentageNotEmptyAcceptedAt: OrderByDirection
+
+  """Percentage of non-empty values for acceptedByName"""
+  percentageNotEmptyAcceptedByName: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for document"""
+  percentageNotEmptyDocument: OrderByDirection
+
+  """Percentage of non-empty values for fingerprint"""
+  percentageNotEmptyFingerprint: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for recipient"""
+  percentageNotEmptyRecipient: OrderByDirection
+
+  """Percentage of non-empty values for recordedByMemberId"""
+  percentageNotEmptyRecordedByMemberId: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for sentAt"""
+  percentageNotEmptySentAt: OrderByDirection
+
+  """Percentage of non-empty values for sentByMemberId"""
+  percentageNotEmptySentByMemberId: OrderByDirection
+
+  """Percentage of non-empty values for snapshot"""
+  percentageNotEmptySnapshot: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for validUntil"""
+  percentageNotEmptyValidUntil: OrderByDirection
+
+  """Percentage of non-empty values for version"""
+  percentageNotEmptyVersion: OrderByDirection
+
+  """Sum of amounts contained in the field version"""
+  sumVersion: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+input SentOfferOrderByWithGroupByInput {
+  acceptanceEvidence: OrderByDirection
+
+  acceptedAt: OrderByDateGranularityInput
+
+  acceptedByName: OrderByDirection
+
+  """Order by aggregate values"""
+  aggregate: SentOfferOrderByWithGroupByAggregateInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  document: OrderByDirection
+
+  fingerprint: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByWithGroupByInput
+
+  offerId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  recipient: OrderByDirection
+
+  recordedByMemberId: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  sentAt: OrderByDateGranularityInput
+
+  sentByMemberId: OrderByDirection
+
+  snapshot: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  validUntil: OrderByDateGranularityInput
+
+  version: OrderByDirection
+}
+
+input SentOfferRelationInput {
+  """Connect to a sentOffer record"""
+  connect: SentOfferConnectInput
+
+  """Create and connect a sentOffer record"""
+  create: SentOfferCreateInput
+
+  """Disconnect from a sentOffer record"""
+  disconnect: Boolean
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+input SentOfferUpdateInput {
+  acceptanceEvidence: String
+
+  acceptedAt: DateTime
+
+  acceptedByName: String
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  document: [FileItemInput]
+
+  fingerprint: String
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  offer: OfferRelationInput
+
+  offerId: ID
+
+  """Position"""
+  position: Position
+
+  recipient: String
+
+  recordedByMemberId: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sentAt: DateTime
+
+  sentByMemberId: String
+
+  snapshot: JSON
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  validUntil: Date
+
+  version: Float
+}
+
+input SentOfferWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+
+  """Connect by Offerta"""
+  offer: ID
+
+  """Connect by Versione"""
+  version: Float
+}
+
 """
 Grants access on the created record to exactly one of a workspace member, a role or everyone
 """
@@ -30581,6 +31438,12 @@ input TaskTargetCreateInput {
   """TaskTarget target"""
   targetPersonId: ID
 
+  """TaskTargets Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """TaskTargets Offerta inviata"""
+  targetSentOfferId: ID
+
   """TaskTargets Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
 
@@ -30722,6 +31585,12 @@ input TaskTargetFilterInput {
   """TaskTarget target"""
   targetPersonId: UUIDFilter
 
+  """Filter on fields of the related sentOffer"""
+  targetSentOffer: SentOfferFilterInput
+
+  """TaskTargets Offerta inviata"""
+  targetSentOfferId: UUIDFilter
+
   """Filter on fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityFilterInput
 
@@ -30805,6 +31674,9 @@ input TaskTargetGroupByInput {
 
   """Group by fields of the related person"""
   targetPerson: PersonGroupByInput
+
+  """Group by fields of the related sentOffer"""
+  targetSentOffer: SentOfferGroupByInput
 
   """Group by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityGroupByInput
@@ -30925,6 +31797,12 @@ input TaskTargetOrderByInput {
 
   """TaskTarget target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """TaskTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
@@ -31181,6 +32059,12 @@ input TaskTargetOrderByWithGroupByAggregateInput {
   """TaskTarget target"""
   targetPersonId: OrderByDirection
 
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """TaskTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
+
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
 
@@ -31315,6 +32199,12 @@ input TaskTargetOrderByWithGroupByInput {
 
   """TaskTarget target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByWithGroupByInput
+
+  """TaskTargets Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByWithGroupByInput
@@ -31461,6 +32351,12 @@ input TaskTargetUpdateInput {
 
   """TaskTarget target"""
   targetPersonId: ID
+
+  """TaskTargets Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """TaskTargets Offerta inviata"""
+  targetSentOfferId: ID
 
   """TaskTargets Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
@@ -32477,6 +33373,12 @@ input TimelineActivityCreateInput {
   """Event target"""
   targetPersonId: ID
 
+  """TimelineActivities Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOfferId: ID
+
   """TimelineActivities Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
 
@@ -32675,6 +33577,12 @@ input TimelineActivityFilterInput {
   """Event target"""
   targetPersonId: UUIDFilter
 
+  """Filter on fields of the related sentOffer"""
+  targetSentOffer: SentOfferFilterInput
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOfferId: UUIDFilter
+
   """Filter on fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityFilterInput
 
@@ -32791,6 +33699,9 @@ input TimelineActivityGroupByInput {
 
   """Group by fields of the related person"""
   targetPerson: PersonGroupByInput
+
+  """Group by fields of the related sentOffer"""
+  targetSentOffer: SentOfferGroupByInput
 
   """Group by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityGroupByInput
@@ -32956,6 +33867,12 @@ input TimelineActivityOrderByInput {
 
   """Event target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
@@ -33365,6 +34282,12 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
   """Event target"""
   targetPersonId: OrderByDirection
 
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByInput
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOfferId: OrderByDirection
+
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByInput
 
@@ -33550,6 +34473,12 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """Event target"""
   targetPersonId: OrderByDirection
+
+  """Order by fields of the related sentOffer"""
+  targetSentOffer: SentOfferOrderByWithGroupByInput
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOfferId: OrderByDirection
 
   """Order by fields of the related spaceCapacity"""
   targetSpaceCapacity: SpaceCapacityOrderByWithGroupByInput
@@ -33753,6 +34682,12 @@ input TimelineActivityUpdateInput {
 
   """Event target"""
   targetPersonId: ID
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOffer: SentOfferRelationInput
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOfferId: ID
 
   """TimelineActivities Capienza"""
   targetSpaceCapacity: SpaceCapacityRelationInput
@@ -38615,6 +39550,12 @@ type Attachment {
   """Attachment target"""
   targetPersonId: ID
 
+  """Attachments Offerta inviata"""
+  targetSentOffer: SentOffer
+
+  """Attachments Offerta inviata"""
+  targetSentOfferId: ID
+
   """Attachments Capienza"""
   targetSpaceCapacity: SpaceCapacity
 
@@ -38735,6 +39676,9 @@ type AttachmentConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -38837,6 +39781,9 @@ type AttachmentConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -38938,6 +39885,9 @@ type AttachmentConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -39063,6 +40013,9 @@ type AttachmentConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -39164,6 +40117,9 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -39280,6 +40236,9 @@ type AttachmentGroupByConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -39382,6 +40341,9 @@ type AttachmentGroupByConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -39483,6 +40445,9 @@ type AttachmentGroupByConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -39610,6 +40575,9 @@ type AttachmentGroupByConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -39711,6 +40679,9 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -52795,6 +53766,12 @@ type InboxThreadTarget {
   """Record the chat is attached to"""
   targetPersonId: ID
 
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOffer: SentOffer
+
+  """InboxThreadTargets Offerta inviata"""
+  targetSentOfferId: ID
+
   """InboxThreadTargets Capienza"""
   targetSpaceCapacity: SpaceCapacity
 
@@ -52879,6 +53856,9 @@ type InboxThreadTargetConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -52942,6 +53922,9 @@ type InboxThreadTargetConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -53004,6 +53987,9 @@ type InboxThreadTargetConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -53090,6 +54076,9 @@ type InboxThreadTargetConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -53152,6 +54141,9 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -53229,6 +54221,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -53292,6 +54287,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -53354,6 +54352,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -53442,6 +54443,9 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -53504,6 +54508,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -58881,6 +59888,10 @@ type Mutation {
 
   createPerson(data: PersonCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): Person
 
+  createSentOffer(data: SentOfferCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): SentOffer
+
+  createSentOffers(data: [SentOfferCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [SentOffer!]
+
   createShortLink(data: ShortLinkCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): ShortLink
 
   createShortLinks(data: [ShortLinkCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [ShortLink!]
@@ -59096,6 +60107,10 @@ type Mutation {
   deletePeople(filter: PersonFilterInput!): [Person!]
 
   deletePerson(id: UUID!): Person
+
+  deleteSentOffer(id: UUID!): SentOffer
+
+  deleteSentOffers(filter: SentOfferFilterInput!): [SentOffer!]
 
   deleteShortLink(id: UUID!): ShortLink
 
@@ -59313,6 +60328,10 @@ type Mutation {
 
   destroyPerson(id: UUID!): Person
 
+  destroySentOffer(id: UUID!): SentOffer
+
+  destroySentOffers(filter: SentOfferFilterInput!): [SentOffer!]
+
   destroyShortLink(id: UUID!): ShortLink
 
   destroyShortLinks(filter: ShortLinkFilterInput!): [ShortLink!]
@@ -59440,6 +60459,8 @@ type Mutation {
   mergeOpportunities(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Opportunity
 
   mergePeople(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Person
+
+  mergeSentOffers(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): SentOffer
 
   mergeShortLinks(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): ShortLink
 
@@ -59636,6 +60657,10 @@ type Mutation {
   restorePeople(filter: PersonFilterInput!): [Person!]
 
   restorePerson(id: UUID!): Person
+
+  restoreSentOffer(id: UUID!): SentOffer
+
+  restoreSentOffers(filter: SentOfferFilterInput!): [SentOffer!]
 
   restoreShortLink(id: UUID!): ShortLink
 
@@ -59852,6 +60877,10 @@ type Mutation {
   updatePeople(data: PersonUpdateInput!, filter: PersonFilterInput!): [Person!]
 
   updatePerson(id: UUID!, data: PersonUpdateInput!): Person
+
+  updateSentOffer(id: UUID!, data: SentOfferUpdateInput!): SentOffer
+
+  updateSentOffers(data: SentOfferUpdateInput!, filter: SentOfferFilterInput!): [SentOffer!]
 
   updateShortLink(id: UUID!, data: ShortLinkUpdateInput!): ShortLink
 
@@ -60405,6 +61434,12 @@ type NoteTarget {
   """NoteTarget target"""
   targetPersonId: ID
 
+  """NoteTargets Offerta inviata"""
+  targetSentOffer: SentOffer
+
+  """NoteTargets Offerta inviata"""
+  targetSentOfferId: ID
+
   """NoteTargets Capienza"""
   targetSpaceCapacity: SpaceCapacity
 
@@ -60495,6 +61530,9 @@ type NoteTargetConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -60570,6 +61608,9 @@ type NoteTargetConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -60644,6 +61685,9 @@ type NoteTargetConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -60742,6 +61786,9 @@ type NoteTargetConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -60816,6 +61863,9 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -60905,6 +61955,9 @@ type NoteTargetGroupByConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -60980,6 +62033,9 @@ type NoteTargetGroupByConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -61054,6 +62110,9 @@ type NoteTargetGroupByConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -61154,6 +62213,9 @@ type NoteTargetGroupByConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -61229,6 +62291,9 @@ type NoteTargetGroupByConnection {
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
 
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
+
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
 
@@ -61289,6 +62354,8 @@ type Offer {
 
   """Search vector"""
   searchVector: TSVector
+
+  sentOffers(first: Int, last: Int, offset: Int, before: String, after: String, filter: SentOfferFilterInput, orderBy: [SentOfferOrderByInput], viewId: UUID): SentOfferConnection
 
   status: OfferStatusEnum
 
@@ -64627,6 +65694,12 @@ type Query {
 
   personDuplicates(ids: [UUID], data: [PersonCreateInput]): [PersonConnection!]
 
+  sentOffer(filter: SentOfferFilterInput!): SentOffer
+
+  sentOffers(first: Int, last: Int, offset: Int, before: String, after: String, filter: SentOfferFilterInput, orderBy: [SentOfferOrderByInput], viewId: UUID): SentOfferConnection
+
+  sentOffersGroupBy(groupBy: [SentOfferGroupByInput!]!, filter: SentOfferFilterInput, orderBy: [SentOfferOrderByWithGroupByInput], orderByForRecords: [SentOfferOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [SentOfferGroupByConnection!]
+
   shortLink(filter: ShortLinkFilterInput!): ShortLink
 
   shortLinks(first: Int, last: Int, offset: Int, before: String, after: String, filter: ShortLinkFilterInput, orderBy: [ShortLinkOrderByInput], viewId: UUID): ShortLinkConnection
@@ -64702,6 +65775,833 @@ type SecondaryLink {
   label: String
 
   url: String
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+type SentOffer {
+  acceptanceEvidence: String
+
+  acceptedAt: DateTime
+
+  acceptedByName: String
+
+  """SentOffers tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  document: [FileObject]
+
+  fingerprint: String
+
+  """ID"""
+  id: UUID!
+
+  """SentOffers tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """SentOffers tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  offer: Offer
+
+  offerId: ID
+
+  """Position"""
+  position: Position!
+
+  recipient: String
+
+  recordedByMemberId: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sentAt: DateTime
+
+  sentByMemberId: String
+
+  snapshot: JSON
+
+  """SentOffers tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """SentOffers tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  validUntil: Date
+
+  version: Float
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+type SentOfferConnection {
+  """Average amount contained in the field version"""
+  avgVersion: Float
+
+  """Number of empty values for acceptanceEvidence"""
+  countEmptyAcceptanceEvidence: Int
+
+  """Number of empty values for acceptedAt"""
+  countEmptyAcceptedAt: Int
+
+  """Number of empty values for acceptedByName"""
+  countEmptyAcceptedByName: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for document"""
+  countEmptyDocument: Int
+
+  """Number of empty values for fingerprint"""
+  countEmptyFingerprint: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for recipient"""
+  countEmptyRecipient: Int
+
+  """Number of empty values for recordedByMemberId"""
+  countEmptyRecordedByMemberId: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sentAt"""
+  countEmptySentAt: Int
+
+  """Number of empty values for sentByMemberId"""
+  countEmptySentByMemberId: Int
+
+  """Number of empty values for snapshot"""
+  countEmptySnapshot: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for validUntil"""
+  countEmptyValidUntil: Int
+
+  """Number of empty values for version"""
+  countEmptyVersion: Int
+
+  """Number of non-empty values for acceptanceEvidence"""
+  countNotEmptyAcceptanceEvidence: Int
+
+  """Number of non-empty values for acceptedAt"""
+  countNotEmptyAcceptedAt: Int
+
+  """Number of non-empty values for acceptedByName"""
+  countNotEmptyAcceptedByName: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for document"""
+  countNotEmptyDocument: Int
+
+  """Number of non-empty values for fingerprint"""
+  countNotEmptyFingerprint: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for recipient"""
+  countNotEmptyRecipient: Int
+
+  """Number of non-empty values for recordedByMemberId"""
+  countNotEmptyRecordedByMemberId: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sentAt"""
+  countNotEmptySentAt: Int
+
+  """Number of non-empty values for sentByMemberId"""
+  countNotEmptySentByMemberId: Int
+
+  """Number of non-empty values for snapshot"""
+  countNotEmptySnapshot: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for validUntil"""
+  countNotEmptyValidUntil: Int
+
+  """Number of non-empty values for version"""
+  countNotEmptyVersion: Int
+
+  """Number of unique values for acceptanceEvidence"""
+  countUniqueValuesAcceptanceEvidence: Int
+
+  """Number of unique values for acceptedAt"""
+  countUniqueValuesAcceptedAt: Int
+
+  """Number of unique values for acceptedByName"""
+  countUniqueValuesAcceptedByName: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for document"""
+  countUniqueValuesDocument: Int
+
+  """Number of unique values for fingerprint"""
+  countUniqueValuesFingerprint: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for recipient"""
+  countUniqueValuesRecipient: Int
+
+  """Number of unique values for recordedByMemberId"""
+  countUniqueValuesRecordedByMemberId: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sentAt"""
+  countUniqueValuesSentAt: Int
+
+  """Number of unique values for sentByMemberId"""
+  countUniqueValuesSentByMemberId: Int
+
+  """Number of unique values for snapshot"""
+  countUniqueValuesSnapshot: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for validUntil"""
+  countUniqueValuesValidUntil: Int
+
+  """Number of unique values for version"""
+  countUniqueValuesVersion: Int
+
+  edges: [SentOfferEdge!]!
+
+  """Latest date contained in the field acceptedAt"""
+  maxAcceptedAt: DateTime
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field sentAt"""
+  maxSentAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Latest date contained in the field validUntil"""
+  maxValidUntil: DateTime
+
+  """Maximum amount contained in the field version"""
+  maxVersion: Float
+
+  """Earliest date contained in the field acceptedAt"""
+  minAcceptedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field sentAt"""
+  minSentAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Earliest date contained in the field validUntil"""
+  minValidUntil: DateTime
+
+  """Minimum amount contained in the field version"""
+  minVersion: Float
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for acceptanceEvidence"""
+  percentageEmptyAcceptanceEvidence: Float
+
+  """Percentage of empty values for acceptedAt"""
+  percentageEmptyAcceptedAt: Float
+
+  """Percentage of empty values for acceptedByName"""
+  percentageEmptyAcceptedByName: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for document"""
+  percentageEmptyDocument: Float
+
+  """Percentage of empty values for fingerprint"""
+  percentageEmptyFingerprint: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for recipient"""
+  percentageEmptyRecipient: Float
+
+  """Percentage of empty values for recordedByMemberId"""
+  percentageEmptyRecordedByMemberId: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sentAt"""
+  percentageEmptySentAt: Float
+
+  """Percentage of empty values for sentByMemberId"""
+  percentageEmptySentByMemberId: Float
+
+  """Percentage of empty values for snapshot"""
+  percentageEmptySnapshot: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for validUntil"""
+  percentageEmptyValidUntil: Float
+
+  """Percentage of empty values for version"""
+  percentageEmptyVersion: Float
+
+  """Percentage of non-empty values for acceptanceEvidence"""
+  percentageNotEmptyAcceptanceEvidence: Float
+
+  """Percentage of non-empty values for acceptedAt"""
+  percentageNotEmptyAcceptedAt: Float
+
+  """Percentage of non-empty values for acceptedByName"""
+  percentageNotEmptyAcceptedByName: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for document"""
+  percentageNotEmptyDocument: Float
+
+  """Percentage of non-empty values for fingerprint"""
+  percentageNotEmptyFingerprint: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for recipient"""
+  percentageNotEmptyRecipient: Float
+
+  """Percentage of non-empty values for recordedByMemberId"""
+  percentageNotEmptyRecordedByMemberId: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sentAt"""
+  percentageNotEmptySentAt: Float
+
+  """Percentage of non-empty values for sentByMemberId"""
+  percentageNotEmptySentByMemberId: Float
+
+  """Percentage of non-empty values for snapshot"""
+  percentageNotEmptySnapshot: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for validUntil"""
+  percentageNotEmptyValidUntil: Float
+
+  """Percentage of non-empty values for version"""
+  percentageNotEmptyVersion: Float
+
+  """Sum of amounts contained in the field version"""
+  sumVersion: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+type SentOfferEdge {
+  cursor: Cursor!
+
+  node: SentOffer!
+}
+
+"""La copia esatta di un’offerta inviata. Non cambia più."""
+type SentOfferGroupByConnection {
+  """Average amount contained in the field version"""
+  avgVersion: Float
+
+  """Number of empty values for acceptanceEvidence"""
+  countEmptyAcceptanceEvidence: Int
+
+  """Number of empty values for acceptedAt"""
+  countEmptyAcceptedAt: Int
+
+  """Number of empty values for acceptedByName"""
+  countEmptyAcceptedByName: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for document"""
+  countEmptyDocument: Int
+
+  """Number of empty values for fingerprint"""
+  countEmptyFingerprint: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for recipient"""
+  countEmptyRecipient: Int
+
+  """Number of empty values for recordedByMemberId"""
+  countEmptyRecordedByMemberId: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sentAt"""
+  countEmptySentAt: Int
+
+  """Number of empty values for sentByMemberId"""
+  countEmptySentByMemberId: Int
+
+  """Number of empty values for snapshot"""
+  countEmptySnapshot: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for validUntil"""
+  countEmptyValidUntil: Int
+
+  """Number of empty values for version"""
+  countEmptyVersion: Int
+
+  """Number of non-empty values for acceptanceEvidence"""
+  countNotEmptyAcceptanceEvidence: Int
+
+  """Number of non-empty values for acceptedAt"""
+  countNotEmptyAcceptedAt: Int
+
+  """Number of non-empty values for acceptedByName"""
+  countNotEmptyAcceptedByName: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for document"""
+  countNotEmptyDocument: Int
+
+  """Number of non-empty values for fingerprint"""
+  countNotEmptyFingerprint: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for recipient"""
+  countNotEmptyRecipient: Int
+
+  """Number of non-empty values for recordedByMemberId"""
+  countNotEmptyRecordedByMemberId: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sentAt"""
+  countNotEmptySentAt: Int
+
+  """Number of non-empty values for sentByMemberId"""
+  countNotEmptySentByMemberId: Int
+
+  """Number of non-empty values for snapshot"""
+  countNotEmptySnapshot: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for validUntil"""
+  countNotEmptyValidUntil: Int
+
+  """Number of non-empty values for version"""
+  countNotEmptyVersion: Int
+
+  """Number of unique values for acceptanceEvidence"""
+  countUniqueValuesAcceptanceEvidence: Int
+
+  """Number of unique values for acceptedAt"""
+  countUniqueValuesAcceptedAt: Int
+
+  """Number of unique values for acceptedByName"""
+  countUniqueValuesAcceptedByName: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for document"""
+  countUniqueValuesDocument: Int
+
+  """Number of unique values for fingerprint"""
+  countUniqueValuesFingerprint: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for recipient"""
+  countUniqueValuesRecipient: Int
+
+  """Number of unique values for recordedByMemberId"""
+  countUniqueValuesRecordedByMemberId: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sentAt"""
+  countUniqueValuesSentAt: Int
+
+  """Number of unique values for sentByMemberId"""
+  countUniqueValuesSentByMemberId: Int
+
+  """Number of unique values for snapshot"""
+  countUniqueValuesSnapshot: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for validUntil"""
+  countUniqueValuesValidUntil: Int
+
+  """Number of unique values for version"""
+  countUniqueValuesVersion: Int
+
+  edges: [SentOfferEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field acceptedAt"""
+  maxAcceptedAt: DateTime
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field sentAt"""
+  maxSentAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Latest date contained in the field validUntil"""
+  maxValidUntil: DateTime
+
+  """Maximum amount contained in the field version"""
+  maxVersion: Float
+
+  """Earliest date contained in the field acceptedAt"""
+  minAcceptedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field sentAt"""
+  minSentAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Earliest date contained in the field validUntil"""
+  minValidUntil: DateTime
+
+  """Minimum amount contained in the field version"""
+  minVersion: Float
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for acceptanceEvidence"""
+  percentageEmptyAcceptanceEvidence: Float
+
+  """Percentage of empty values for acceptedAt"""
+  percentageEmptyAcceptedAt: Float
+
+  """Percentage of empty values for acceptedByName"""
+  percentageEmptyAcceptedByName: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for document"""
+  percentageEmptyDocument: Float
+
+  """Percentage of empty values for fingerprint"""
+  percentageEmptyFingerprint: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for recipient"""
+  percentageEmptyRecipient: Float
+
+  """Percentage of empty values for recordedByMemberId"""
+  percentageEmptyRecordedByMemberId: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sentAt"""
+  percentageEmptySentAt: Float
+
+  """Percentage of empty values for sentByMemberId"""
+  percentageEmptySentByMemberId: Float
+
+  """Percentage of empty values for snapshot"""
+  percentageEmptySnapshot: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for validUntil"""
+  percentageEmptyValidUntil: Float
+
+  """Percentage of empty values for version"""
+  percentageEmptyVersion: Float
+
+  """Percentage of non-empty values for acceptanceEvidence"""
+  percentageNotEmptyAcceptanceEvidence: Float
+
+  """Percentage of non-empty values for acceptedAt"""
+  percentageNotEmptyAcceptedAt: Float
+
+  """Percentage of non-empty values for acceptedByName"""
+  percentageNotEmptyAcceptedByName: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for document"""
+  percentageNotEmptyDocument: Float
+
+  """Percentage of non-empty values for fingerprint"""
+  percentageNotEmptyFingerprint: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for recipient"""
+  percentageNotEmptyRecipient: Float
+
+  """Percentage of non-empty values for recordedByMemberId"""
+  percentageNotEmptyRecordedByMemberId: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sentAt"""
+  percentageNotEmptySentAt: Float
+
+  """Percentage of non-empty values for sentByMemberId"""
+  percentageNotEmptySentByMemberId: Float
+
+  """Percentage of non-empty values for snapshot"""
+  percentageNotEmptySnapshot: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for validUntil"""
+  percentageNotEmptyValidUntil: Float
+
+  """Percentage of non-empty values for version"""
+  percentageNotEmptyVersion: Float
+
+  """Sum of amounts contained in the field version"""
+  sumVersion: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
 }
 
 """A link tracked in a campaign"""
@@ -66378,6 +68278,12 @@ type TaskTarget {
   """TaskTarget target"""
   targetPersonId: ID
 
+  """TaskTargets Offerta inviata"""
+  targetSentOffer: SentOffer
+
+  """TaskTargets Offerta inviata"""
+  targetSentOfferId: ID
+
   """TaskTargets Capienza"""
   targetSpaceCapacity: SpaceCapacity
 
@@ -66474,6 +68380,9 @@ type TaskTargetConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -66549,6 +68458,9 @@ type TaskTargetConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -66623,6 +68535,9 @@ type TaskTargetConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -66721,6 +68636,9 @@ type TaskTargetConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -66795,6 +68713,9 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -66884,6 +68805,9 @@ type TaskTargetGroupByConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -66959,6 +68883,9 @@ type TaskTargetGroupByConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -67033,6 +68960,9 @@ type TaskTargetGroupByConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -67133,6 +69063,9 @@ type TaskTargetGroupByConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -67207,6 +69140,9 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -68113,6 +70049,12 @@ type TimelineActivity {
   """Event target"""
   targetPersonId: ID
 
+  """TimelineActivities Offerta inviata"""
+  targetSentOffer: SentOffer
+
+  """TimelineActivities Offerta inviata"""
+  targetSentOfferId: ID
+
   """TimelineActivities Capienza"""
   targetSpaceCapacity: SpaceCapacity
 
@@ -68254,6 +70196,9 @@ type TimelineActivityConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -68368,6 +70313,9 @@ type TimelineActivityConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -68481,6 +70429,9 @@ type TimelineActivityConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -68624,6 +70575,9 @@ type TimelineActivityConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -68737,6 +70691,9 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
@@ -68865,6 +70822,9 @@ type TimelineActivityGroupByConnection {
   """Number of empty values for targetPerson"""
   countEmptyTargetPerson: Int
 
+  """Number of empty values for targetSentOffer"""
+  countEmptyTargetSentOffer: Int
+
   """Number of empty values for targetSpaceCapacity"""
   countEmptyTargetSpaceCapacity: Int
 
@@ -68979,6 +70939,9 @@ type TimelineActivityGroupByConnection {
   """Number of non-empty values for targetPerson"""
   countNotEmptyTargetPerson: Int
 
+  """Number of non-empty values for targetSentOffer"""
+  countNotEmptyTargetSentOffer: Int
+
   """Number of non-empty values for targetSpaceCapacity"""
   countNotEmptyTargetSpaceCapacity: Int
 
@@ -69092,6 +71055,9 @@ type TimelineActivityGroupByConnection {
 
   """Number of unique values for targetPerson"""
   countUniqueValuesTargetPerson: Int
+
+  """Number of unique values for targetSentOffer"""
+  countUniqueValuesTargetSentOffer: Int
 
   """Number of unique values for targetSpaceCapacity"""
   countUniqueValuesTargetSpaceCapacity: Int
@@ -69237,6 +71203,9 @@ type TimelineActivityGroupByConnection {
   """Percentage of empty values for targetPerson"""
   percentageEmptyTargetPerson: Float
 
+  """Percentage of empty values for targetSentOffer"""
+  percentageEmptyTargetSentOffer: Float
+
   """Percentage of empty values for targetSpaceCapacity"""
   percentageEmptyTargetSpaceCapacity: Float
 
@@ -69350,6 +71319,9 @@ type TimelineActivityGroupByConnection {
 
   """Percentage of non-empty values for targetPerson"""
   percentageNotEmptyTargetPerson: Float
+
+  """Percentage of non-empty values for targetSentOffer"""
+  percentageNotEmptyTargetSentOffer: Float
 
   """Percentage of non-empty values for targetSpaceCapacity"""
   percentageNotEmptyTargetSpaceCapacity: Float
