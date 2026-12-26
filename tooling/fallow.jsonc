@@ -6,7 +6,7 @@
     "patterns": ["apps/twenty"]
   },
   // Twenty gives these to front components; see frontComponentSharedDependencies.
-  "ignoreDependencies": ["react", "react-dom", "twenty-ui"],
+  "ignoreDependencies": ["react", "react-dom"],
   // Exports of private workspaces must have a real consumer.
   "includeEntryExports": true,
   "failOnParseError": true,
@@ -80,12 +80,23 @@
     "rules": [
       { "from": "domain", "allow": ["domain"] },
       { "from": "constants", "allow": ["constants"] },
-      { "from": "repositories", "allow": ["repositories", "domain"] },
-      { "from": "commands", "allow": ["commands", "domain", "repositories"] },
-      { "from": "front-components", "allow": ["front-components", "domain", "constants"] },
+      { "from": "repositories", "allow": ["repositories", "domain", "packages"] },
+      { "from": "commands", "allow": ["commands", "domain", "repositories", "packages"] },
+      {
+        "from": "front-components",
+        "allow": ["front-components", "domain", "constants", "packages"]
+      },
       {
         "from": "entities",
-        "allow": ["entities", "front-components", "constants", "domain", "repositories", "commands"]
+        "allow": [
+          "entities",
+          "front-components",
+          "constants",
+          "domain",
+          "repositories",
+          "commands",
+          "packages"
+        ]
       },
       { "from": "landing", "allow": ["landing", "packages"] },
       { "from": "packages", "allow": ["packages"] },
@@ -99,23 +110,8 @@
           "constants",
           "domain",
           "repositories",
-          "commands"
-        ]
-      },
-      {
-        "from": "tests",
-        "allow": [
-          "tests",
-          "entities",
-          "front-components",
-          "constants",
-          "domain",
-          "repositories",
           "commands",
-          "twenty-scripts",
-          "landing",
-          "packages",
-          "tooling"
+          "packages"
         ]
       }
     ],
@@ -130,7 +126,8 @@
         "apps/twenty/src/application-config.ts",
         "apps/twenty/src/default-role.ts",
         "apps/twenty/src/{agents,command-menu-items,connection-providers,fields,front-components,indexes,logic-functions,navigation-menu-items,objects,page-layout-tabs,page-layout-widgets,page-layouts,permission-flags,roles,skills,timeline-activity-types,validation-rules,view-fields,views,workflows}/**/*.{ts,tsx}",
-        "apps/twenty/src/__tests__/**"
+        "apps/twenty/src/__tests__/**",
+        "apps/twenty/scripts/**/*.ts"
       ],
       "usedExports": [
         { "pattern": "apps/twenty/src/**/*.{ts,tsx}", "exports": ["default"] },

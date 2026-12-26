@@ -15,5 +15,10 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["vite.config.ts", "apps/twenty/vite.integration.config.ts", "tooling/**/*.ts"]
+  "include": [
+    "vite.config.ts",
+    "apps/twenty/vite.integration.config.ts",
+    "packages/**/*.ts",
+    "tooling/**/*.ts"
+  ]
 }
