@@ -1,123 +1,129 @@
 /**
- * Checks, before `yarn check` starts, that this machine has the pinned tools and both Yarn
+ * Checks, before `bun run check` starts, that this machine has the pinned tools and both
  * projects installed, so a missing one is named with its fix instead of failing a later step.
  *
- * `node tooling/scripts/prerequisites.ts` reports and exits 1 on a problem. `--install` first
- * installs both lockfiles. It cannot be a Yarn script: on a clean clone Yarn runs none before
- * the first install. For the same reason it imports only Node modules.
+ * `--install` (`bun run check:setup`) first installs both lockfiles. It runs on a clean clone,
+ * so it imports no package. Reports every problem and exits 1 when there is one.
  */
-import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+const root = Bun.fileURLToPath(new URL('../../', import.meta.url));
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
+/** `apps/twenty` is a project of its own because the Twenty CLI and server need its yarn.lock. */
+const twentyApp = `${root}apps/twenty/`;
 
-/** The two Yarn projects; `apps/twenty` keeps its own lockfile because the Twenty CLI needs it. */
-const projects = { root, twentyApp: `${root}apps/twenty/` };
-
-const installCommand = 'node tooling/scripts/prerequisites.ts --install';
+/** The locked install of each project. Corepack runs the Yarn version its manifest pins. */
+const installs = [
+  { directory: root, command: ['bun', 'install', '--frozen-lockfile'] },
+  { directory: twentyApp, command: ['corepack', 'yarn', 'install', '--immutable'] }
+];
 
 export type Versions = {
   node: string | undefined;
+  bun: string | undefined;
   yarn: string | undefined;
   twenty: string | undefined;
   rootInstalled: boolean;
   twentyAppInstalled: boolean;
 };
 
-/** Compares the numeric parts of two versions, like the callback of `Array.sort`. */
-function compareVersions(left: string, right: string): number {
-  return left.localeCompare(right, 'en', { numeric: true });
-}
-
-function supportedNode(found: string | undefined, required: string | undefined): boolean {
-  if (!found || !required) return false;
-
-  return found.split('.')[0] === required.split('.')[0] && compareVersions(found, required) >= 0;
-}
-
 /** Lists what must be fixed before the checks can run; an empty list means nothing. */
 export function checkPrerequisites(found: Versions, required: Versions): string[] {
-  const problems: string[] = [];
-  const mismatch = (tool: 'node' | 'yarn' | 'twenty', fix: string) =>
-    `${tool}: found ${found[tool] ?? 'none'}, required ${required[tool]}. ${fix}`;
+  const tools = [
+    {
+      name: 'node',
+      fits: satisfies(found.node, `^${required.node}`),
+      fix: 'Install the version in .nvmrc, for example with `nvm install`.'
+    },
+    {
+      name: 'bun',
+      fits: satisfies(found.bun, `>=${required.bun}`),
+      fix: 'Run `bun upgrade`, or install it from https://bun.sh.'
+    },
+    {
+      name: 'yarn',
+      fits: found.yarn === required.yarn,
+      fix: 'Corepack runs it: `npm install -g corepack`.'
+    },
+    {
+      name: 'twenty',
+      fits: found.twenty === required.twenty,
+      fix: `Run \`npm install -g twenty@${required.twenty}\`.`
+    }
+  ] as const;
+  const projects = [
+    { name: 'root', installed: found.rootInstalled },
+    { name: 'apps/twenty', installed: found.twentyAppInstalled }
+  ];
 
-  if (!supportedNode(found.node, required.node))
-    problems.push(
-      mismatch('node', 'Install the version in .nvmrc, for example with `nvm install`.')
-    );
-
-  if (found.yarn !== required.yarn) problems.push(mismatch('yarn', 'Run `corepack enable`.'));
-
-  if (found.twenty !== required.twenty)
-    problems.push(mismatch('twenty', `Run \`npm install -g twenty@${required.twenty}\`.`));
-
-  if (!found.rootInstalled)
-    problems.push(`The root dependencies are not installed. Run \`${installCommand}\`.`);
-
-  if (!found.twentyAppInstalled)
-    problems.push(`The apps/twenty dependencies are not installed. Run \`${installCommand}\`.`);
-
-  return problems;
+  return [
+    ...tools
+      .filter(({ fits }) => !fits)
+      .map(
+        ({ name, fix }) =>
+          `${name}: found ${found[name] ?? 'none'}, required ${required[name]}. ${fix}`
+      ),
+    ...projects
+      .filter(({ installed }) => !installed)
+      .map(({ name }) => `${name}: dependencies are not installed. Run \`bun run check:setup\`.`)
+  ];
 }
 
-/** The first version number a command prints, or undefined when it cannot run. */
-function versionOf(command: string): string | undefined {
-  const { status, stdout } = spawnSync(command, ['--version'], { cwd: root, encoding: 'utf8' });
-
-  return status === 0 ? /\d+\.\d+\.\d+/.exec(stdout)?.[0] : undefined;
+function satisfies(version: string | undefined, range: string): boolean {
+  return version !== undefined && Bun.semver.satisfies(version, range);
 }
 
-function installed(project: string): boolean {
-  return existsSync(`${project}node_modules/.yarn-state.yml`);
+/** The version a tool prints, or undefined when it cannot run. */
+function versionOf(command: string[]): string | undefined {
+  if (!Bun.which(command[0] ?? '')) return undefined;
+
+  const { success, stdout } = Bun.spawnSync([...command, '--version'], { cwd: twentyApp });
+
+  return success ? firstVersion(stdout.toString()) : undefined;
 }
 
-function pinned(text: string | undefined): string {
-  const version = text && /\d+\.\d+\.\d+/.exec(text)?.[0];
-
-  if (!version) throw new Error(`No pinned version in ${text}`);
-
-  return version;
+function firstVersion(text: string): string | undefined {
+  return /\d+\.\d+\.\d+/.exec(text)?.[0];
 }
 
-function requiredVersions(): Versions {
-  const manifest = JSON.parse(readFileSync(`${projects.root}package.json`, 'utf8'));
-  const twenty = JSON.parse(readFileSync(`${projects.twentyApp}package.json`, 'utf8'));
+async function requiredVersions(): Promise<Versions> {
+  const manifest = await Bun.file(`${root}package.json`).json();
+  const app = await Bun.file(`${twentyApp}package.json`).json();
 
   return {
-    node: pinned(manifest.engines.node),
-    yarn: pinned(manifest.packageManager),
-    twenty: pinned(twenty.devDependencies['twenty-sdk']),
+    node: firstVersion(manifest.engines.node),
+    bun: firstVersion(manifest.engines.bun),
+    yarn: firstVersion(app.packageManager),
+    twenty: firstVersion(app.devDependencies['twenty-sdk']),
     rootInstalled: true,
     twentyAppInstalled: true
   };
 }
 
+async function foundVersions(): Promise<Versions> {
+  return {
+    node: versionOf(['node']),
+    bun: Bun.version,
+    yarn: versionOf(['corepack', 'yarn']),
+    twenty: versionOf(['twenty']),
+    rootInstalled: await Bun.file(`${root}node_modules/vite-plus/package.json`).exists(),
+    twentyAppInstalled: await Bun.file(`${twentyApp}node_modules/.yarn-state.yml`).exists()
+  };
+}
+
 function install(): void {
-  for (const project of Object.values(projects)) {
-    // `corepack yarn` uses the pinned Yarn even before `corepack enable`.
-    const { status, error } = spawnSync('corepack', ['yarn', 'install', '--immutable'], {
-      cwd: project,
-      stdio: 'inherit'
+  for (const { directory, command } of installs) {
+    const { success } = Bun.spawnSync(command, {
+      cwd: directory,
+      stdio: ['inherit', 'inherit', 'inherit']
     });
 
-    if (status !== 0) throw new Error(`yarn install failed in ${project}`, { cause: error });
+    if (!success) throw new Error(`\`${command.join(' ')}\` failed in ${directory}`);
   }
 }
 
 if (import.meta.main) {
   if (process.argv.includes('--install')) install();
 
-  const problems = checkPrerequisites(
-    {
-      node: process.versions.node,
-      yarn: versionOf('yarn'),
-      twenty: versionOf('twenty'),
-      rootInstalled: installed(projects.root),
-      twentyAppInstalled: installed(projects.twentyApp)
-    },
-    requiredVersions()
-  );
+  const problems = checkPrerequisites(await foundVersions(), await requiredVersions());
 
   for (const problem of problems) console.error(`missing: ${problem}`);
 

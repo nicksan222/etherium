@@ -1,36 +1,31 @@
 # Event platform
 
-A Yarn monorepo with two apps: `apps/twenty`, the event management app that runs on
+A Bun monorepo with two apps: `apps/twenty`, the event management app that runs on
 [Twenty](https://twenty.com), and `apps/landing`, the public site.
 
 ## Set up
 
-1. Install the Node version in `.nvmrc`, for example with `nvm install`.
-2. Turn on the pinned Yarn:
-
-   ```bash
-   corepack enable
-   ```
-
-3. Install the pinned Twenty CLI:
+1. Install [Bun](https://bun.sh) 1.4.4 or later, and the Node version in `.nvmrc`, which the
+   Twenty CLI runs on.
+2. Install the pinned Twenty CLI:
 
    ```bash
    npm install -g twenty@2.75.0
    ```
 
-4. Install both lockfiles:
+3. Install the dependencies of both projects:
 
    ```bash
-   node tooling/scripts/prerequisites.ts --install
+   bun run check:setup
    ```
 
-5. Run every check:
+4. Run every check:
 
    ```bash
-   yarn check
+   bun run check
    ```
 
-`yarn check` needs no server and uploads nothing.
+`bun run check` needs no server and uploads nothing.
 
 ## Test on a Twenty server
 
@@ -41,7 +36,7 @@ twenty local start 2.75.0 --test
 ```
 
 ```bash
-yarn test:integration
+bun run test:integration
 ```
 
 `AGENTS.md` explains the layout, the rules and how to work here.

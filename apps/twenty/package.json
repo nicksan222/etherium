@@ -5,7 +5,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "twenty": "twenty",
+    "build": "twenty app build",
     "typecheck": "tsgo --noEmit -p tsconfig.spec.json"
   },
   "devDependencies": {

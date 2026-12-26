@@ -5,6 +5,7 @@ import type { Versions } from './prerequisites.ts';
 
 const required: Versions = {
   node: '24.5.0',
+  bun: '1.4.4',
   yarn: '4.18.1',
   twenty: '2.75.0',
   rootInstalled: true,
@@ -42,22 +43,30 @@ test('rejects another version of the Twenty CLI, naming both versions', () => {
   expect(problems[0]).toContain('npm install -g twenty@2.75.0');
 });
 
-test('points a wrong or missing Yarn to corepack', () => {
-  for (const yarn of ['1.22.22', undefined]) {
-    const problems = checkPrerequisites({ ...required, yarn }, required);
+test('accepts a newer Bun and rejects an older one', () => {
+  expect(checkPrerequisites({ ...required, bun: '1.5.0' }, required)).toEqual([]);
 
-    expect(problems).toHaveLength(1);
-    expect(problems[0]).toContain('corepack enable');
-  }
+  const problems = checkPrerequisites({ ...required, bun: '1.4.3' }, required);
+
+  expect(problems).toHaveLength(1);
+  expect(problems[0]).toContain('1.4.3');
+  expect(problems[0]).toContain('1.4.4');
+});
+
+test('names the command that installs a missing Corepack, which runs the pinned Yarn', () => {
+  const problems = checkPrerequisites({ ...required, yarn: undefined }, required);
+
+  expect(problems).toHaveLength(1);
+  expect(problems[0]).toContain('npm install -g corepack');
 });
 
 test.for(['rootInstalled', 'twentyAppInstalled'] as const)(
-  'names the --install command when %s is false',
+  'names the setup command when %s is false',
   (project) => {
     const problems = checkPrerequisites({ ...required, [project]: false }, required);
 
     expect(problems).toHaveLength(1);
-    expect(problems[0]).toContain('node tooling/scripts/prerequisites.ts --install');
+    expect(problems[0]).toContain('bun run check:setup');
   }
 );
 
@@ -65,6 +74,7 @@ test('reports every problem at once', () => {
   const problems = checkPrerequisites(
     {
       node: '22.0.0',
+      bun: '1.3.0',
       yarn: undefined,
       twenty: undefined,
       rootInstalled: false,
@@ -73,5 +83,5 @@ test('reports every problem at once', () => {
     required
   );
 
-  expect(problems).toHaveLength(5);
+  expect(problems).toHaveLength(6);
 });

@@ -2,6 +2,8 @@
 
 > **Per gli agenti:** eseguire con `superpowers:subagent-driven-development` o `superpowers:executing-plans`, un compito alla volta. Le caselle `- [ ]` tracciano l'avanzamento.
 
+> **Aggiornamento del 26 dicembre 2026:** su richiesta di Nicholas la radice usa Bun 1.4.4 al posto di Yarn, come study, e il lavoro va direttamente su `main`. Dove il piano dice `yarn …` alla radice, vale `bun run …`. Yarn resta solo per installare `apps/twenty`, perché la CLI di Twenty pretende il suo `yarn.lock`.
+
 **Obiettivo:** una repo vuota di funzionalità in cui un errore di forma, un test debole o un'eliminazione di schema non possono arrivare in `main`.
 
 **Architettura:** monorepo Yarn con due app: `apps/twenty`, il gestionale, e `apps/landing`, il sito pubblico in Astro. Regole e script stanno in `tooling/` e valgono per tutta la repo. Tutto passa da `yarn check` alla radice, in locale e in CI.
