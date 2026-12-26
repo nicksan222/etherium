@@ -43,6 +43,7 @@ export const lint = {
     'events/stable-identifiers': 'error',
     'events/layer-dependencies': 'error',
     'events/domain-purity': 'error',
+    'events/authenticated-routes': 'error',
 
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
