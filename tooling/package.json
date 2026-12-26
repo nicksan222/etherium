@@ -2,5 +2,8 @@
   "name": "@events/tooling",
   "private": true,
   "license": "UNLICENSED",
-  "type": "module"
+  "type": "module",
+  "imports": {
+    "#tooling/*": "./*"
+  }
 }

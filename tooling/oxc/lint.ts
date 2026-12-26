@@ -29,13 +29,17 @@ export const lint = {
   ],
   jsPlugins: [
     { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
-    { name: '@stylistic', specifier: '@stylistic/eslint-plugin' }
+    { name: '@stylistic', specifier: '@stylistic/eslint-plugin' },
+    { name: 'events', specifier: './tooling/oxc/plugin/index.ts' }
   ],
   categories: { correctness: 'error' },
-  // `yarn typecheck` owns type analysis; lint checks syntax and architecture.
+  // `bun run typecheck` owns type analysis; lint checks syntax and architecture.
   options: { typeAware: false, typeCheck: false, reportUnusedDisableDirectives: 'error' },
   ignorePatterns,
   rules: {
+    // Shape of the repository.
+    'events/source-layout': 'error',
+
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
     'eslint/max-nested-callbacks': ['error', 3],
