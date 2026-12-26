@@ -15,6 +15,11 @@ const declarations = [
   { selector: 'Program > VariableDeclaration' }
 ];
 
+const noServerMocks = ['mock', 'doMock', 'fn', 'spyOn'].map((property) => ({
+  property,
+  message: 'Use the real Twenty server here; test logic that needs a mock in a unit test.'
+}));
+
 export const lint = {
   plugins: [
     'eslint',
@@ -52,6 +57,7 @@ export const lint = {
     'events/no-error-message-matching': 'error',
     'events/environment': 'error',
     'events/assertion-boundary': 'error',
+    'events/test-guard-assertions': 'error',
 
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
@@ -113,5 +119,11 @@ export const lint = {
     'vitest/valid-expect': ['error', { maxArgs: 2 }],
     'vitest/no-focused-tests': 'error',
     'vitest/no-disabled-tests': 'error'
-  }
+  },
+  overrides: [
+    {
+      files: ['apps/twenty/src/**/*.integration-test.ts', 'apps/twenty/src/__tests__/**'],
+      rules: { 'eslint/no-restricted-properties': ['error', ...noServerMocks] }
+    }
+  ]
 } satisfies LintConfig;

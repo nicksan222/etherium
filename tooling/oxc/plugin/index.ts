@@ -12,6 +12,7 @@ import noErrorMessageMatching from './rules/no-error-message-matching.ts';
 import preserveErrorCause from './rules/preserve-error-cause.ts';
 import sourceLayout from './rules/source-layout.ts';
 import stableIdentifiers from './rules/stable-identifiers.ts';
+import testGuardAssertions from './rules/test-guard-assertions.ts';
 
 export default definePlugin({
   meta: { name: 'events' },
@@ -27,6 +28,7 @@ export default definePlugin({
     'no-error-message-matching': noErrorMessageMatching,
     'preserve-error-cause': preserveErrorCause,
     'source-layout': sourceLayout,
-    'stable-identifiers': stableIdentifiers
+    'stable-identifiers': stableIdentifiers,
+    'test-guard-assertions': testGuardAssertions
   }
 });
