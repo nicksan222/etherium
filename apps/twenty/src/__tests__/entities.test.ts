@@ -17,3 +17,10 @@ test('no command can be started by an AI tool or by a workflow', async () => {
     await filesWith('logic-functions', /toolTriggerSettings|workflowActionTriggerSettings/)
   ).toEqual([]);
 });
+
+test('a table on a record page shows only what belongs to that record', async () => {
+  // Without the filter Twenty shows the records of every event, offer or venue.
+  expect(await filesWith('views', /isCurrentRecordSelected: true/)).toEqual(
+    await filesWith('views', /TABLE_WIDGET/)
+  );
+});
