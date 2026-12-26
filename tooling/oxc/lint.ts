@@ -45,6 +45,9 @@ export const lint = {
     'events/domain-purity': 'error',
     'events/authenticated-routes': 'error',
 
+    // Code and test quality.
+    'events/no-double-assertion': 'error',
+
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
     'eslint/max-nested-callbacks': ['error', 3],

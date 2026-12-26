@@ -4,6 +4,7 @@ import authenticatedRoutes from './rules/authenticated-routes.ts';
 import domainPurity from './rules/domain-purity.ts';
 import entityShape from './rules/entity-shape.ts';
 import layerDependencies from './rules/layer-dependencies.ts';
+import noDoubleAssertion from './rules/no-double-assertion.ts';
 import sourceLayout from './rules/source-layout.ts';
 import stableIdentifiers from './rules/stable-identifiers.ts';
 
@@ -14,6 +15,7 @@ export default definePlugin({
     'domain-purity': domainPurity,
     'entity-shape': entityShape,
     'layer-dependencies': layerDependencies,
+    'no-double-assertion': noDoubleAssertion,
     'source-layout': sourceLayout,
     'stable-identifiers': stableIdentifiers
   }
