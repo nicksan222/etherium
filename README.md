@@ -39,4 +39,20 @@ twenty local start 2.75.0 --test
 bun run test:integration
 ```
 
+## Protect `main`
+
+The rules for `main` and the merge settings are in `.github/settings`. An administrator applies them
+once, with the [GitHub CLI](https://cli.github.com):
+
+```bash
+gh api -X POST repos/nicksan222/etherium/rulesets --input .github/settings/main-ruleset.json
+```
+
+```bash
+gh api -X PATCH repos/nicksan222/etherium --input .github/settings/repository.json
+```
+
+From then on changes reach `main` only through a pull request with a green `Test and build`, merged
+as one commit named after the pull request. Nobody can bypass it, force-push or delete the branch.
+
 `AGENTS.md` explains the layout, the rules and how to work here.
