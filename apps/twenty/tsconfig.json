@@ -22,7 +22,8 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "paths": {
-      "src/*": ["./src/*"]
+      "src/*": ["./src/*"],
+      "scripts/*": ["./scripts/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],

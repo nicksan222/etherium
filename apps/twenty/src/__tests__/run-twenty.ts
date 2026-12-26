@@ -23,6 +23,8 @@ export function runTwenty(cliArguments: string[]): TwentyCliResult {
   const { stdout, status, error } = spawnSync('twenty', [...cliArguments, '--json'], {
     cwd: appDirectory,
     encoding: 'utf8',
+    // The first install answers with the whole plan, larger than the 1 MB Node allows by default.
+    maxBuffer: 64 * 1024 * 1024,
     env: {
       ...process.env,
       PATH: globalPath(),

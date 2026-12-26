@@ -7,13 +7,17 @@
  */
 const root = Bun.fileURLToPath(new URL('../../', import.meta.url));
 
-/** `apps/twenty` is a project of its own because the Twenty CLI and server need its yarn.lock. */
+/**
+ * `apps/twenty` is a project of its own because the Twenty CLI and server need its yarn.lock.
+ * Corepack runs the Yarn version its manifest pins.
+ */
 const twentyApp = `${root}apps/twenty/`;
 
-/** The locked install of each project. Corepack runs the Yarn version its manifest pins. */
+/** The locked install of each project, then the typed client, which an install resets. */
 const installs = [
   { directory: root, command: ['bun', 'install', '--frozen-lockfile'] },
-  { directory: twentyApp, command: ['corepack', 'yarn', 'install', '--immutable'] }
+  { directory: twentyApp, command: ['corepack', 'yarn', 'install', '--immutable'] },
+  { directory: twentyApp, command: ['bun', 'scripts/client-schema.ts'] }
 ];
 
 export type Versions = {

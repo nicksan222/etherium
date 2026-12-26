@@ -174,11 +174,13 @@ jobs:
             console.log("TWENTY_API_URL=" + testServer.apiUrl);
             console.log("TWENTY_API_KEY=" + testServer.apiKey);
           ' >> "$GITHUB_ENV"
-      # A comparison version without the app fails here: there is nothing to plan against.
+      # A comparison version without the app fails here: there is nothing to plan against. It
+      # needs its own typed client, or its queries for our objects do not compile.
       - name: Install the version to compare against
         working-directory: base/apps/twenty
         run: |
           corepack yarn install --immutable
+          bun scripts/client-schema.ts
           twenty app apply --create --yes
       # Read now, not from the event, so running the job again sees an edited description. After a
       # merge it comes from the pull request that brought the commit.

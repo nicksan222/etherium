@@ -20,5 +20,5 @@ export const fmt = {
   trailingComma: 'none',
   sortImports: { newlinesBetween: true, partitionByNewline: false },
   // The plan documents keep the layout they were approved with.
-  ignorePatterns: [...ignorePatterns, 'docs/**']
+  ignorePatterns: [...ignorePatterns, 'docs/**', 'apps/twenty/schema.graphql']
 } satisfies FmtConfig;
