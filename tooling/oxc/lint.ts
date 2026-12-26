@@ -49,6 +49,7 @@ export const lint = {
     'events/no-double-assertion': 'error',
     'events/no-deep-relative-imports': 'error',
     'events/preserve-error-cause': 'error',
+    'events/no-error-message-matching': 'error',
 
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
