@@ -42,6 +42,7 @@ export const lint = {
     'events/entity-shape': 'error',
     'events/stable-identifiers': 'error',
     'events/layer-dependencies': 'error',
+    'events/domain-purity': 'error',
 
     // Readability and rendering safety beyond the correctness category.
     'eslint/max-depth': ['error', 3],
