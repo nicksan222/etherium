@@ -470,6 +470,37 @@ enum MessageParticipantRoleEnum {
   TO
 }
 
+enum OfferLineVatRateEnum {
+  """0%"""
+  VAT_0
+
+  """10%"""
+  VAT_10
+
+  """22%"""
+  VAT_22
+
+  """4%"""
+  VAT_4
+
+  """5%"""
+  VAT_5
+}
+
+enum OfferStatusEnum {
+  """Accettata"""
+  ACCEPTED
+
+  """Bozza"""
+  DRAFT
+
+  """Inviata"""
+  SENT
+
+  """Superata"""
+  SUPERSEDED
+}
+
 enum OpportunityLeadSourceEnum {
   """Email"""
   EMAIL
@@ -3023,6 +3054,24 @@ input AttachmentCreateInput {
   """Attachment target"""
   targetNoteId: ID
 
+  """Attachments Offerta"""
+  targetOffer: OfferRelationInput
+
+  """Attachments Offerta"""
+  targetOfferId: ID
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """Attachment target"""
   targetOpportunity: OpportunityRelationInput
 
@@ -3204,6 +3253,24 @@ input AttachmentFilterInput {
   """Attachment target"""
   targetNoteId: UUIDFilter
 
+  """Filter on fields of the related offer"""
+  targetOffer: OfferFilterInput
+
+  """Attachments Offerta"""
+  targetOfferId: UUIDFilter
+
+  """Filter on fields of the related offerLine"""
+  targetOfferLine: OfferLineFilterInput
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLineId: UUIDFilter
+
+  """Filter on fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginFilterInput
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMarginId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -3299,6 +3366,15 @@ input AttachmentGroupByInput {
 
   """Group by fields of the related note"""
   targetNote: NoteGroupByInput
+
+  """Group by fields of the related offer"""
+  targetOffer: OfferGroupByInput
+
+  """Group by fields of the related offerLine"""
+  targetOfferLine: OfferLineGroupByInput
+
+  """Group by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginGroupByInput
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
@@ -3431,6 +3507,24 @@ input AttachmentOrderByInput {
 
   """Attachment target"""
   targetNoteId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """Attachments Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -3753,6 +3847,24 @@ input AttachmentOrderByWithGroupByAggregateInput {
   """Attachment target"""
   targetNoteId: OrderByDirection
 
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """Attachments Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -3905,6 +4017,24 @@ input AttachmentOrderByWithGroupByInput {
 
   """Attachment target"""
   targetNoteId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByWithGroupByInput
+
+  """Attachments Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByWithGroupByInput
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByWithGroupByInput
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -4069,6 +4199,24 @@ input AttachmentUpdateInput {
 
   """Attachment target"""
   targetNoteId: ID
+
+  """Attachments Offerta"""
+  targetOffer: OfferRelationInput
+
+  """Attachments Offerta"""
+  targetOfferId: ID
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMarginId: ID
 
   """Attachment target"""
   targetOpportunity: OpportunityRelationInput
@@ -17610,6 +17758,24 @@ input InboxThreadTargetCreateInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """InboxThreadTargets Offerta"""
+  targetOffer: OfferRelationInput
+
+  """InboxThreadTargets Offerta"""
+  targetOfferId: ID
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """Record the chat is attached to"""
   targetOpportunity: OpportunityRelationInput
 
@@ -17721,6 +17887,24 @@ input InboxThreadTargetFilterInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related offer"""
+  targetOffer: OfferFilterInput
+
+  """InboxThreadTargets Offerta"""
+  targetOfferId: UUIDFilter
+
+  """Filter on fields of the related offerLine"""
+  targetOfferLine: OfferLineFilterInput
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLineId: UUIDFilter
+
+  """Filter on fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginFilterInput
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMarginId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -17795,6 +17979,15 @@ input InboxThreadTargetGroupByInput {
 
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
+
+  """Group by fields of the related offer"""
+  targetOffer: OfferGroupByInput
+
+  """Group by fields of the related offerLine"""
+  targetOfferLine: OfferLineGroupByInput
+
+  """Group by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginGroupByInput
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
@@ -17879,6 +18072,24 @@ input InboxThreadTargetOrderByInput {
 
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """InboxThreadTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -18054,6 +18265,24 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """InboxThreadTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -18161,6 +18390,24 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByWithGroupByInput
+
+  """InboxThreadTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByWithGroupByInput
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByWithGroupByInput
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -18277,6 +18524,24 @@ input InboxThreadTargetUpdateInput {
 
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: ID
+
+  """InboxThreadTargets Offerta"""
+  targetOffer: OfferRelationInput
+
+  """InboxThreadTargets Offerta"""
+  targetOfferId: ID
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
 
   """Record the chat is attached to"""
   targetOpportunity: OpportunityRelationInput
@@ -24422,6 +24687,24 @@ input NoteTargetCreateInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """NoteTargets Offerta"""
+  targetOffer: OfferRelationInput
+
+  """NoteTargets Offerta"""
+  targetOfferId: ID
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """NoteTarget target"""
   targetOpportunity: OpportunityRelationInput
 
@@ -24545,6 +24828,24 @@ input NoteTargetFilterInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related offer"""
+  targetOffer: OfferFilterInput
+
+  """NoteTargets Offerta"""
+  targetOfferId: UUIDFilter
+
+  """Filter on fields of the related offerLine"""
+  targetOfferLine: OfferLineFilterInput
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLineId: UUIDFilter
+
+  """Filter on fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginFilterInput
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMarginId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -24622,6 +24923,15 @@ input NoteTargetGroupByInput {
 
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
+
+  """Group by fields of the related offer"""
+  targetOffer: OfferGroupByInput
+
+  """Group by fields of the related offerLine"""
+  targetOfferLine: OfferLineGroupByInput
+
+  """Group by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginGroupByInput
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
@@ -24721,6 +25031,24 @@ input NoteTargetOrderByInput {
 
   """NoteTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """NoteTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -24959,6 +25287,24 @@ input NoteTargetOrderByWithGroupByAggregateInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """NoteTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -25075,6 +25421,24 @@ input NoteTargetOrderByWithGroupByInput {
 
   """NoteTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByWithGroupByInput
+
+  """NoteTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByWithGroupByInput
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByWithGroupByInput
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -25204,6 +25568,24 @@ input NoteTargetUpdateInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """NoteTargets Offerta"""
+  targetOffer: OfferRelationInput
+
+  """NoteTargets Offerta"""
+  targetOfferId: ID
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """NoteTarget target"""
   targetOpportunity: OpportunityRelationInput
 
@@ -25298,6 +25680,1541 @@ input NoteUpdateInput {
 }
 
 input NoteWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+}
+
+input OfferConnectInput {
+  """Find a offer record based on its unique fields: id"""
+  where: OfferWhereUniqueInput
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+input OfferCreateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  opportunity: OpportunityRelationInput
+
+  opportunityId: ID
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  status: OfferStatusEnum
+
+  terms: String
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  validUntil: Date
+
+  version: Float
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+input OfferFilterInput {
+  and: [OfferFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: OfferFilterInput
+
+  """Filter on fields of the related opportunity"""
+  opportunity: OpportunityFilterInput
+
+  opportunityId: UUIDFilter
+
+  or: [OfferFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  status: OfferStatusEnumFilter
+
+  terms: StringFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  validUntil: DateFilter
+
+  version: FloatFilter
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+input OfferGroupByInput {
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  name: Boolean
+
+  """Group by fields of the related opportunity"""
+  opportunity: OpportunityGroupByInput
+
+  status: Boolean
+
+  terms: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+
+  validUntil: GroupByDateGranularityInput
+
+  version: Boolean
+}
+
+input OfferLineConnectInput {
+  """Find a offerLine record based on its unique fields: id"""
+  where: OfferLineWhereUniqueInput
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+input OfferLineCreateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  description: String
+
+  """ID"""
+  id: ID
+
+  """Name"""
+  name: String
+
+  offer: OfferRelationInput
+
+  offerId: ID
+
+  """Position"""
+  position: Position
+
+  quantity: Float
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sortOrder: Float
+
+  unitPrice: CurrencyCreateInput
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  vatRate: OfferLineVatRateEnum
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+input OfferLineFilterInput {
+  and: [OfferLineFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  description: StringFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  """Name"""
+  name: StringFilter
+
+  not: OfferLineFilterInput
+
+  """Filter on fields of the related offer"""
+  offer: OfferFilterInput
+
+  offerId: UUIDFilter
+
+  or: [OfferLineFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  quantity: FloatFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  sortOrder: FloatFilter
+
+  unitPrice: CurrencyFilterInput
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  vatRate: OfferLineVatRateEnumFilter
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+input OfferLineGroupByInput {
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  description: Boolean
+
+  """Name"""
+  name: Boolean
+
+  """Group by fields of the related offer"""
+  offer: OfferGroupByInput
+
+  quantity: Boolean
+
+  sortOrder: Boolean
+
+  unitPrice: CurrencyGroupByInput
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+
+  vatRate: Boolean
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+input OfferLineOrderByInput {
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  description: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  """Name"""
+  name: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByInput
+
+  offerId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  quantity: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  sortOrder: OrderByDirection
+
+  unitPrice: CurrencyOrderByInput
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  vatRate: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input OfferLineOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field quantity"""
+  avgQuantity: OrderByDirection
+
+  """Average amount contained in the field sortOrder"""
+  avgSortOrder: OrderByDirection
+
+  """Average amount contained in the field unitPrice"""
+  avgUnitPriceAmountMicros: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for description"""
+  countEmptyDescription: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for quantity"""
+  countEmptyQuantity: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for sortOrder"""
+  countEmptySortOrder: OrderByDirection
+
+  """Number of empty values for unitPrice"""
+  countEmptyUnitPrice: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of empty values for vatRate"""
+  countEmptyVatRate: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for quantity"""
+  countNotEmptyQuantity: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for sortOrder"""
+  countNotEmptySortOrder: OrderByDirection
+
+  """Number of non-empty values for unitPrice"""
+  countNotEmptyUnitPrice: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for vatRate"""
+  countNotEmptyVatRate: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for description"""
+  countUniqueValuesDescription: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for quantity"""
+  countUniqueValuesQuantity: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for sortOrder"""
+  countUniqueValuesSortOrder: OrderByDirection
+
+  """Number of unique values for unitPrice"""
+  countUniqueValuesUnitPrice: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Number of unique values for vatRate"""
+  countUniqueValuesVatRate: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Maximum amount contained in the field quantity"""
+  maxQuantity: OrderByDirection
+
+  """Maximum amount contained in the field sortOrder"""
+  maxSortOrder: OrderByDirection
+
+  """Maximal amount contained in the field unitPrice"""
+  maxUnitPriceAmountMicros: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Minimum amount contained in the field quantity"""
+  minQuantity: OrderByDirection
+
+  """Minimum amount contained in the field sortOrder"""
+  minSortOrder: OrderByDirection
+
+  """Minimum amount contained in the field unitPrice"""
+  minUnitPriceAmountMicros: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByInput
+
+  offerId: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for quantity"""
+  percentageEmptyQuantity: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for sortOrder"""
+  percentageEmptySortOrder: OrderByDirection
+
+  """Percentage of empty values for unitPrice"""
+  percentageEmptyUnitPrice: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of empty values for vatRate"""
+  percentageEmptyVatRate: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for quantity"""
+  percentageNotEmptyQuantity: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for sortOrder"""
+  percentageNotEmptySortOrder: OrderByDirection
+
+  """Percentage of non-empty values for unitPrice"""
+  percentageNotEmptyUnitPrice: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for vatRate"""
+  percentageNotEmptyVatRate: OrderByDirection
+
+  """Sum of amounts contained in the field quantity"""
+  sumQuantity: OrderByDirection
+
+  """Sum of amounts contained in the field sortOrder"""
+  sumSortOrder: OrderByDirection
+
+  """Sum of amounts contained in the field unitPrice"""
+  sumUnitPriceAmountMicros: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+input OfferLineOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: OfferLineOrderByWithGroupByAggregateInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  description: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  """Name"""
+  name: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByWithGroupByInput
+
+  offerId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  quantity: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  sortOrder: OrderByDirection
+
+  unitPrice: CurrencyOrderByInput
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  vatRate: OrderByDirection
+}
+
+input OfferLineRelationInput {
+  """Connect to a offerLine record"""
+  connect: OfferLineConnectInput
+
+  """Create and connect a offerLine record"""
+  create: OfferLineCreateInput
+
+  """Disconnect from a offerLine record"""
+  disconnect: Boolean
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+input OfferLineUpdateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  description: String
+
+  """ID"""
+  id: ID
+
+  """Name"""
+  name: String
+
+  offer: OfferRelationInput
+
+  offerId: ID
+
+  """Position"""
+  position: Position
+
+  quantity: Float
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sortOrder: Float
+
+  unitPrice: CurrencyUpdateInput
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  vatRate: OfferLineVatRateEnum
+}
+
+input OfferLineVatRateEnumFilter {
+  containsAny: [OfferLineVatRateEnum]
+
+  eq: OfferLineVatRateEnum
+
+  gt: OfferLineVatRateEnum
+
+  gte: OfferLineVatRateEnum
+
+  in: [OfferLineVatRateEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: OfferLineVatRateEnum
+
+  lte: OfferLineVatRateEnum
+
+  neq: OfferLineVatRateEnum
+}
+
+input OfferLineWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+}
+
+input OfferMarginConnectInput {
+  """Find a offerMargin record based on its unique fields: id or offer"""
+  where: OfferMarginWhereUniqueInput
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+input OfferMarginCreateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  estimatedCost: CurrencyCreateInput
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  offer: OfferRelationInput
+
+  offerId: ID
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+input OfferMarginFilterInput {
+  and: [OfferMarginFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  estimatedCost: CurrencyFilterInput
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: OfferMarginFilterInput
+
+  """Filter on fields of the related offer"""
+  offer: OfferFilterInput
+
+  offerId: UUIDFilter
+
+  or: [OfferMarginFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+input OfferMarginGroupByInput {
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  estimatedCost: CurrencyGroupByInput
+
+  name: Boolean
+
+  """Group by fields of the related offer"""
+  offer: OfferGroupByInput
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+input OfferMarginOrderByInput {
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  estimatedCost: CurrencyOrderByInput
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByInput
+
+  offerId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+"""Aggregate-based ordering"""
+input OfferMarginOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field estimatedCost"""
+  avgEstimatedCostAmountMicros: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for estimatedCost"""
+  countEmptyEstimatedCost: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for estimatedCost"""
+  countNotEmptyEstimatedCost: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for estimatedCost"""
+  countUniqueValuesEstimatedCost: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Maximal amount contained in the field estimatedCost"""
+  maxEstimatedCostAmountMicros: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Minimum amount contained in the field estimatedCost"""
+  minEstimatedCostAmountMicros: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByInput
+
+  offerId: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for estimatedCost"""
+  percentageEmptyEstimatedCost: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for estimatedCost"""
+  percentageNotEmptyEstimatedCost: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Sum of amounts contained in the field estimatedCost"""
+  sumEstimatedCostAmountMicros: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+input OfferMarginOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: OfferMarginOrderByWithGroupByAggregateInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  estimatedCost: CurrencyOrderByInput
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Order by fields of the related offer"""
+  offer: OfferOrderByWithGroupByInput
+
+  offerId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+input OfferMarginRelationInput {
+  """Connect to a offerMargin record"""
+  connect: OfferMarginConnectInput
+
+  """Create and connect a offerMargin record"""
+  create: OfferMarginCreateInput
+
+  """Disconnect from a offerMargin record"""
+  disconnect: Boolean
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+input OfferMarginUpdateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  estimatedCost: CurrencyUpdateInput
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  offer: OfferRelationInput
+
+  offerId: ID
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+}
+
+input OfferMarginWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+
+  """Connect by Offerta"""
+  offer: ID
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+input OfferOrderByInput {
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Order by fields of the related opportunity"""
+  opportunity: OpportunityOrderByInput
+
+  opportunityId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  status: OrderByDirection
+
+  terms: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  validUntil: OrderByDirection
+
+  version: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input OfferOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field version"""
+  avgVersion: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for status"""
+  countEmptyStatus: OrderByDirection
+
+  """Number of empty values for terms"""
+  countEmptyTerms: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of empty values for validUntil"""
+  countEmptyValidUntil: OrderByDirection
+
+  """Number of empty values for version"""
+  countEmptyVersion: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: OrderByDirection
+
+  """Number of non-empty values for terms"""
+  countNotEmptyTerms: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for validUntil"""
+  countNotEmptyValidUntil: OrderByDirection
+
+  """Number of non-empty values for version"""
+  countNotEmptyVersion: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: OrderByDirection
+
+  """Number of unique values for terms"""
+  countUniqueValuesTerms: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Number of unique values for validUntil"""
+  countUniqueValuesValidUntil: OrderByDirection
+
+  """Number of unique values for version"""
+  countUniqueValuesVersion: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Latest date contained in the field validUntil"""
+  maxValidUntil: OrderByDirection
+
+  """Maximum amount contained in the field version"""
+  maxVersion: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field validUntil"""
+  minValidUntil: OrderByDirection
+
+  """Minimum amount contained in the field version"""
+  minVersion: OrderByDirection
+
+  """Order by fields of the related opportunity"""
+  opportunity: OpportunityOrderByInput
+
+  opportunityId: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: OrderByDirection
+
+  """Percentage of empty values for terms"""
+  percentageEmptyTerms: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of empty values for validUntil"""
+  percentageEmptyValidUntil: OrderByDirection
+
+  """Percentage of empty values for version"""
+  percentageEmptyVersion: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: OrderByDirection
+
+  """Percentage of non-empty values for terms"""
+  percentageNotEmptyTerms: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for validUntil"""
+  percentageNotEmptyValidUntil: OrderByDirection
+
+  """Percentage of non-empty values for version"""
+  percentageNotEmptyVersion: OrderByDirection
+
+  """Sum of amounts contained in the field version"""
+  sumVersion: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+input OfferOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: OfferOrderByWithGroupByAggregateInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Order by fields of the related opportunity"""
+  opportunity: OpportunityOrderByWithGroupByInput
+
+  opportunityId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  status: OrderByDirection
+
+  terms: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  validUntil: OrderByDateGranularityInput
+
+  version: OrderByDirection
+}
+
+input OfferRelationInput {
+  """Connect to a offer record"""
+  connect: OfferConnectInput
+
+  """Create and connect a offer record"""
+  create: OfferCreateInput
+
+  """Disconnect from a offer record"""
+  disconnect: Boolean
+}
+
+input OfferStatusEnumFilter {
+  containsAny: [OfferStatusEnum]
+
+  eq: OfferStatusEnum
+
+  gt: OfferStatusEnum
+
+  gte: OfferStatusEnum
+
+  in: [OfferStatusEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: OfferStatusEnum
+
+  lte: OfferStatusEnum
+
+  neq: OfferStatusEnum
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+input OfferUpdateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  opportunity: OpportunityRelationInput
+
+  opportunityId: ID
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  status: OfferStatusEnum
+
+  terms: String
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  validUntil: Date
+
+  version: Float
+}
+
+input OfferWhereUniqueInput {
   """Connect by ID"""
   id: ID
 }
@@ -28634,6 +30551,24 @@ input TaskTargetCreateInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """TaskTargets Offerta"""
+  targetOffer: OfferRelationInput
+
+  """TaskTargets Offerta"""
+  targetOfferId: ID
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """TaskTarget target"""
   targetOpportunity: OpportunityRelationInput
 
@@ -28757,6 +30692,24 @@ input TaskTargetFilterInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related offer"""
+  targetOffer: OfferFilterInput
+
+  """TaskTargets Offerta"""
+  targetOfferId: UUIDFilter
+
+  """Filter on fields of the related offerLine"""
+  targetOfferLine: OfferLineFilterInput
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLineId: UUIDFilter
+
+  """Filter on fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginFilterInput
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMarginId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -28837,6 +30790,15 @@ input TaskTargetGroupByInput {
 
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
+
+  """Group by fields of the related offer"""
+  targetOffer: OfferGroupByInput
+
+  """Group by fields of the related offerLine"""
+  targetOfferLine: OfferLineGroupByInput
+
+  """Group by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginGroupByInput
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
@@ -28933,6 +30895,24 @@ input TaskTargetOrderByInput {
 
   """TaskTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """TaskTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -29171,6 +31151,24 @@ input TaskTargetOrderByWithGroupByAggregateInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """TaskTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -29287,6 +31285,24 @@ input TaskTargetOrderByWithGroupByInput {
 
   """TaskTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByWithGroupByInput
+
+  """TaskTargets Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByWithGroupByInput
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByWithGroupByInput
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -29415,6 +31431,24 @@ input TaskTargetUpdateInput {
 
   """TaskTargets Modello di evento"""
   targetEventTemplateId: ID
+
+  """TaskTargets Offerta"""
+  targetOffer: OfferRelationInput
+
+  """TaskTargets Offerta"""
+  targetOfferId: ID
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
 
   """TaskTarget target"""
   targetOpportunity: OpportunityRelationInput
@@ -30413,6 +32447,24 @@ input TimelineActivityCreateInput {
   """Event target"""
   targetNoteId: ID
 
+  """TimelineActivities Offerta"""
+  targetOffer: OfferRelationInput
+
+  """TimelineActivities Offerta"""
+  targetOfferId: ID
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """Event target"""
   targetOpportunity: OpportunityRelationInput
 
@@ -30593,6 +32645,24 @@ input TimelineActivityFilterInput {
   """Event target"""
   targetNoteId: UUIDFilter
 
+  """Filter on fields of the related offer"""
+  targetOffer: OfferFilterInput
+
+  """TimelineActivities Offerta"""
+  targetOfferId: UUIDFilter
+
+  """Filter on fields of the related offerLine"""
+  targetOfferLine: OfferLineFilterInput
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLineId: UUIDFilter
+
+  """Filter on fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginFilterInput
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMarginId: UUIDFilter
+
   """Filter on fields of the related opportunity"""
   targetOpportunity: OpportunityFilterInput
 
@@ -30706,6 +32776,15 @@ input TimelineActivityGroupByInput {
 
   """Group by fields of the related note"""
   targetNote: NoteGroupByInput
+
+  """Group by fields of the related offer"""
+  targetOffer: OfferGroupByInput
+
+  """Group by fields of the related offerLine"""
+  targetOfferLine: OfferLineGroupByInput
+
+  """Group by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginGroupByInput
 
   """Group by fields of the related opportunity"""
   targetOpportunity: OpportunityGroupByInput
@@ -30847,6 +32926,24 @@ input TimelineActivityOrderByInput {
 
   """Event target"""
   targetNoteId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """TimelineActivities Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
@@ -31238,6 +33335,24 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
   """Event target"""
   targetNoteId: OrderByDirection
 
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByInput
+
+  """TimelineActivities Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByInput
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByInput
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
+
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByInput
 
@@ -31405,6 +33520,24 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """Event target"""
   targetNoteId: OrderByDirection
+
+  """Order by fields of the related offer"""
+  targetOffer: OfferOrderByWithGroupByInput
+
+  """TimelineActivities Offerta"""
+  targetOfferId: OrderByDirection
+
+  """Order by fields of the related offerLine"""
+  targetOfferLine: OfferLineOrderByWithGroupByInput
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLineId: OrderByDirection
+
+  """Order by fields of the related offerMargin"""
+  targetOfferMargin: OfferMarginOrderByWithGroupByInput
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMarginId: OrderByDirection
 
   """Order by fields of the related opportunity"""
   targetOpportunity: OpportunityOrderByWithGroupByInput
@@ -31590,6 +33723,24 @@ input TimelineActivityUpdateInput {
 
   """Event target"""
   targetNoteId: ID
+
+  """TimelineActivities Offerta"""
+  targetOffer: OfferRelationInput
+
+  """TimelineActivities Offerta"""
+  targetOfferId: ID
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLine: OfferLineRelationInput
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMargin: OfferMarginRelationInput
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMarginId: ID
 
   """Event target"""
   targetOpportunity: OpportunityRelationInput
@@ -36434,6 +38585,24 @@ type Attachment {
   """Attachment target"""
   targetNoteId: ID
 
+  """Attachments Offerta"""
+  targetOffer: Offer
+
+  """Attachments Offerta"""
+  targetOfferId: ID
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLine: OfferLine
+
+  """Attachments Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMargin: OfferMargin
+
+  """Attachments Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """Attachment target"""
   targetOpportunity: Opportunity
 
@@ -36551,6 +38720,15 @@ type AttachmentConnection {
   """Number of empty values for targetNote"""
   countEmptyTargetNote: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -36644,6 +38822,15 @@ type AttachmentConnection {
   """Number of non-empty values for targetNote"""
   countNotEmptyTargetNote: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -36736,6 +38923,15 @@ type AttachmentConnection {
 
   """Number of unique values for targetNote"""
   countUniqueValuesTargetNote: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -36852,6 +39048,15 @@ type AttachmentConnection {
   """Percentage of empty values for targetNote"""
   percentageEmptyTargetNote: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -36944,6 +39149,15 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetNote"""
   percentageNotEmptyTargetNote: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -37051,6 +39265,15 @@ type AttachmentGroupByConnection {
   """Number of empty values for targetNote"""
   countEmptyTargetNote: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -37144,6 +39367,15 @@ type AttachmentGroupByConnection {
   """Number of non-empty values for targetNote"""
   countNotEmptyTargetNote: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -37236,6 +39468,15 @@ type AttachmentGroupByConnection {
 
   """Number of unique values for targetNote"""
   countUniqueValuesTargetNote: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -37354,6 +39595,15 @@ type AttachmentGroupByConnection {
   """Percentage of empty values for targetNote"""
   percentageEmptyTargetNote: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -37446,6 +39696,15 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetNote"""
   percentageNotEmptyTargetNote: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -50506,6 +52765,24 @@ type InboxThreadTarget {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """InboxThreadTargets Offerta"""
+  targetOffer: Offer
+
+  """InboxThreadTargets Offerta"""
+  targetOfferId: ID
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLine: OfferLine
+
+  """InboxThreadTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMargin
+
+  """InboxThreadTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """Record the chat is attached to"""
   targetOpportunity: Opportunity
 
@@ -50587,6 +52864,15 @@ type InboxThreadTargetConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -50641,6 +52927,15 @@ type InboxThreadTargetConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -50694,6 +52989,15 @@ type InboxThreadTargetConnection {
 
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -50771,6 +53075,15 @@ type InboxThreadTargetConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -50824,6 +53137,15 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -50892,6 +53214,15 @@ type InboxThreadTargetGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -50946,6 +53277,15 @@ type InboxThreadTargetGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -50999,6 +53339,15 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -51078,6 +53427,15 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -51131,6 +53489,15 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -56494,6 +58861,18 @@ type Mutation {
 
   createNotes(data: [NoteCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Note!]
 
+  createOffer(data: OfferCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): Offer
+
+  createOfferLine(data: OfferLineCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): OfferLine
+
+  createOfferLines(data: [OfferLineCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [OfferLine!]
+
+  createOfferMargin(data: OfferMarginCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): OfferMargin
+
+  createOfferMargins(data: [OfferMarginCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [OfferMargin!]
+
+  createOffers(data: [OfferCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Offer!]
+
   createOpportunities(data: [OpportunityCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Opportunity!]
 
   createOpportunity(data: OpportunityCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): Opportunity
@@ -56697,6 +59076,18 @@ type Mutation {
   deleteNoteTargets(filter: NoteTargetFilterInput!): [NoteTarget!]
 
   deleteNotes(filter: NoteFilterInput!): [Note!]
+
+  deleteOffer(id: UUID!): Offer
+
+  deleteOfferLine(id: UUID!): OfferLine
+
+  deleteOfferLines(filter: OfferLineFilterInput!): [OfferLine!]
+
+  deleteOfferMargin(id: UUID!): OfferMargin
+
+  deleteOfferMargins(filter: OfferMarginFilterInput!): [OfferMargin!]
+
+  deleteOffers(filter: OfferFilterInput!): [Offer!]
 
   deleteOpportunities(filter: OpportunityFilterInput!): [Opportunity!]
 
@@ -56902,6 +59293,18 @@ type Mutation {
 
   destroyNotes(filter: NoteFilterInput!): [Note!]
 
+  destroyOffer(id: UUID!): Offer
+
+  destroyOfferLine(id: UUID!): OfferLine
+
+  destroyOfferLines(filter: OfferLineFilterInput!): [OfferLine!]
+
+  destroyOfferMargin(id: UUID!): OfferMargin
+
+  destroyOfferMargins(filter: OfferMarginFilterInput!): [OfferMargin!]
+
+  destroyOffers(filter: OfferFilterInput!): [Offer!]
+
   destroyOpportunities(filter: OpportunityFilterInput!): [Opportunity!]
 
   destroyOpportunity(id: UUID!): Opportunity
@@ -57027,6 +59430,12 @@ type Mutation {
   mergeNoteTargets(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): NoteTarget
 
   mergeNotes(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Note
+
+  mergeOfferLines(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): OfferLine
+
+  mergeOfferMargins(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): OfferMargin
+
+  mergeOffers(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Offer
 
   mergeOpportunities(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Opportunity
 
@@ -57207,6 +59616,18 @@ type Mutation {
   restoreNoteTargets(filter: NoteTargetFilterInput!): [NoteTarget!]
 
   restoreNotes(filter: NoteFilterInput!): [Note!]
+
+  restoreOffer(id: UUID!): Offer
+
+  restoreOfferLine(id: UUID!): OfferLine
+
+  restoreOfferLines(filter: OfferLineFilterInput!): [OfferLine!]
+
+  restoreOfferMargin(id: UUID!): OfferMargin
+
+  restoreOfferMargins(filter: OfferMarginFilterInput!): [OfferMargin!]
+
+  restoreOffers(filter: OfferFilterInput!): [Offer!]
 
   restoreOpportunities(filter: OpportunityFilterInput!): [Opportunity!]
 
@@ -57411,6 +59832,18 @@ type Mutation {
   updateNoteTargets(data: NoteTargetUpdateInput!, filter: NoteTargetFilterInput!): [NoteTarget!]
 
   updateNotes(data: NoteUpdateInput!, filter: NoteFilterInput!): [Note!]
+
+  updateOffer(id: UUID!, data: OfferUpdateInput!): Offer
+
+  updateOfferLine(id: UUID!, data: OfferLineUpdateInput!): OfferLine
+
+  updateOfferLines(data: OfferLineUpdateInput!, filter: OfferLineFilterInput!): [OfferLine!]
+
+  updateOfferMargin(id: UUID!, data: OfferMarginUpdateInput!): OfferMargin
+
+  updateOfferMargins(data: OfferMarginUpdateInput!, filter: OfferMarginFilterInput!): [OfferMargin!]
+
+  updateOffers(data: OfferUpdateInput!, filter: OfferFilterInput!): [Offer!]
 
   updateOpportunities(data: OpportunityUpdateInput!, filter: OpportunityFilterInput!): [Opportunity!]
 
@@ -57942,6 +60375,24 @@ type NoteTarget {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """NoteTargets Offerta"""
+  targetOffer: Offer
+
+  """NoteTargets Offerta"""
+  targetOfferId: ID
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLine: OfferLine
+
+  """NoteTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMargin
+
+  """NoteTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """NoteTarget target"""
   targetOpportunity: Opportunity
 
@@ -58029,6 +60480,15 @@ type NoteTargetConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -58095,6 +60555,15 @@ type NoteTargetConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -58160,6 +60629,15 @@ type NoteTargetConnection {
 
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -58249,6 +60727,15 @@ type NoteTargetConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -58314,6 +60801,15 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -58394,6 +60890,15 @@ type NoteTargetGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -58460,6 +60965,15 @@ type NoteTargetGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -58525,6 +61039,15 @@ type NoteTargetGroupByConnection {
 
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -58616,6 +61139,15 @@ type NoteTargetGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -58682,6 +61214,15 @@ type NoteTargetGroupByConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
+
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
 
@@ -58705,6 +61246,1612 @@ type NoteTargetGroupByConnection {
 
   """Percentage of non-empty values for updatedBy"""
   percentageNotEmptyUpdatedBy: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+type Offer {
+  """Offers tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: UUID!
+
+  """Offers tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  lines(first: Int, last: Int, offset: Int, before: String, after: String, filter: OfferLineFilterInput, orderBy: [OfferLineOrderByInput], viewId: UUID): OfferLineConnection
+
+  margins(first: Int, last: Int, offset: Int, before: String, after: String, filter: OfferMarginFilterInput, orderBy: [OfferMarginOrderByInput], viewId: UUID): OfferMarginConnection
+
+  name: String
+
+  """Offers tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  opportunity: Opportunity
+
+  opportunityId: ID
+
+  """Position"""
+  position: Position!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  status: OfferStatusEnum
+
+  """Offers tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  terms: String
+
+  """Offers tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  validUntil: Date
+
+  version: Float
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+type OfferConnection {
+  """Average amount contained in the field version"""
+  avgVersion: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for terms"""
+  countEmptyTerms: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for validUntil"""
+  countEmptyValidUntil: Int
+
+  """Number of empty values for version"""
+  countEmptyVersion: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for terms"""
+  countNotEmptyTerms: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for validUntil"""
+  countNotEmptyValidUntil: Int
+
+  """Number of non-empty values for version"""
+  countNotEmptyVersion: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for terms"""
+  countUniqueValuesTerms: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for validUntil"""
+  countUniqueValuesValidUntil: Int
+
+  """Number of unique values for version"""
+  countUniqueValuesVersion: Int
+
+  edges: [OfferEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Latest date contained in the field validUntil"""
+  maxValidUntil: DateTime
+
+  """Maximum amount contained in the field version"""
+  maxVersion: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Earliest date contained in the field validUntil"""
+  minValidUntil: DateTime
+
+  """Minimum amount contained in the field version"""
+  minVersion: Float
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for terms"""
+  percentageEmptyTerms: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for validUntil"""
+  percentageEmptyValidUntil: Float
+
+  """Percentage of empty values for version"""
+  percentageEmptyVersion: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for terms"""
+  percentageNotEmptyTerms: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for validUntil"""
+  percentageNotEmptyValidUntil: Float
+
+  """Percentage of non-empty values for version"""
+  percentageNotEmptyVersion: Float
+
+  """Sum of amounts contained in the field version"""
+  sumVersion: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+type OfferEdge {
+  cursor: Cursor!
+
+  node: Offer!
+}
+
+"""Quello che proponiamo a un cliente, riga per riga."""
+type OfferGroupByConnection {
+  """Average amount contained in the field version"""
+  avgVersion: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for terms"""
+  countEmptyTerms: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for validUntil"""
+  countEmptyValidUntil: Int
+
+  """Number of empty values for version"""
+  countEmptyVersion: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for terms"""
+  countNotEmptyTerms: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for validUntil"""
+  countNotEmptyValidUntil: Int
+
+  """Number of non-empty values for version"""
+  countNotEmptyVersion: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for terms"""
+  countUniqueValuesTerms: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for validUntil"""
+  countUniqueValuesValidUntil: Int
+
+  """Number of unique values for version"""
+  countUniqueValuesVersion: Int
+
+  edges: [OfferEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Latest date contained in the field validUntil"""
+  maxValidUntil: DateTime
+
+  """Maximum amount contained in the field version"""
+  maxVersion: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  """Earliest date contained in the field validUntil"""
+  minValidUntil: DateTime
+
+  """Minimum amount contained in the field version"""
+  minVersion: Float
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for terms"""
+  percentageEmptyTerms: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for validUntil"""
+  percentageEmptyValidUntil: Float
+
+  """Percentage of empty values for version"""
+  percentageEmptyVersion: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for terms"""
+  percentageNotEmptyTerms: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for validUntil"""
+  percentageNotEmptyValidUntil: Float
+
+  """Percentage of non-empty values for version"""
+  percentageNotEmptyVersion: Float
+
+  """Sum of amounts contained in the field version"""
+  sumVersion: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+type OfferLine {
+  """OfferLines tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  description: String
+
+  """ID"""
+  id: UUID!
+
+  """OfferLines tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  """Name"""
+  name: String
+
+  """OfferLines tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  offer: Offer
+
+  offerId: ID
+
+  """Position"""
+  position: Position!
+
+  quantity: Float
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sortOrder: Float
+
+  """OfferLines tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """OfferLines tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  unitPrice: Currency
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  vatRate: OfferLineVatRateEnum
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+type OfferLineConnection {
+  """Average amount contained in the field quantity"""
+  avgQuantity: Float
+
+  """Average amount contained in the field sortOrder"""
+  avgSortOrder: Float
+
+  """Average amount contained in the field unitPrice"""
+  avgUnitPriceAmountMicros: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for description"""
+  countEmptyDescription: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for quantity"""
+  countEmptyQuantity: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sortOrder"""
+  countEmptySortOrder: Int
+
+  """Number of empty values for unitPrice"""
+  countEmptyUnitPrice: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for vatRate"""
+  countEmptyVatRate: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for quantity"""
+  countNotEmptyQuantity: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sortOrder"""
+  countNotEmptySortOrder: Int
+
+  """Number of non-empty values for unitPrice"""
+  countNotEmptyUnitPrice: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for vatRate"""
+  countNotEmptyVatRate: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for description"""
+  countUniqueValuesDescription: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for quantity"""
+  countUniqueValuesQuantity: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sortOrder"""
+  countUniqueValuesSortOrder: Int
+
+  """Number of unique values for unitPrice"""
+  countUniqueValuesUnitPrice: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for vatRate"""
+  countUniqueValuesVatRate: Int
+
+  edges: [OfferLineEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximum amount contained in the field quantity"""
+  maxQuantity: Float
+
+  """Maximum amount contained in the field sortOrder"""
+  maxSortOrder: Float
+
+  """Maximal amount contained in the field unitPrice"""
+  maxUnitPriceAmountMicros: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field quantity"""
+  minQuantity: Float
+
+  """Minimum amount contained in the field sortOrder"""
+  minSortOrder: Float
+
+  """Minimum amount contained in the field unitPrice"""
+  minUnitPriceAmountMicros: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for quantity"""
+  percentageEmptyQuantity: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sortOrder"""
+  percentageEmptySortOrder: Float
+
+  """Percentage of empty values for unitPrice"""
+  percentageEmptyUnitPrice: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for vatRate"""
+  percentageEmptyVatRate: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for quantity"""
+  percentageNotEmptyQuantity: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sortOrder"""
+  percentageNotEmptySortOrder: Float
+
+  """Percentage of non-empty values for unitPrice"""
+  percentageNotEmptyUnitPrice: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for vatRate"""
+  percentageNotEmptyVatRate: Float
+
+  """Sum of amounts contained in the field quantity"""
+  sumQuantity: Float
+
+  """Sum of amounts contained in the field sortOrder"""
+  sumSortOrder: Float
+
+  """Sum of amounts contained in the field unitPrice"""
+  sumUnitPriceAmountMicros: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+type OfferLineEdge {
+  cursor: Cursor!
+
+  node: OfferLine!
+}
+
+"""Un prezzo dell’offerta. Uno sconto è una riga con prezzo negativo."""
+type OfferLineGroupByConnection {
+  """Average amount contained in the field quantity"""
+  avgQuantity: Float
+
+  """Average amount contained in the field sortOrder"""
+  avgSortOrder: Float
+
+  """Average amount contained in the field unitPrice"""
+  avgUnitPriceAmountMicros: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for description"""
+  countEmptyDescription: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for quantity"""
+  countEmptyQuantity: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sortOrder"""
+  countEmptySortOrder: Int
+
+  """Number of empty values for unitPrice"""
+  countEmptyUnitPrice: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of empty values for vatRate"""
+  countEmptyVatRate: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for quantity"""
+  countNotEmptyQuantity: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sortOrder"""
+  countNotEmptySortOrder: Int
+
+  """Number of non-empty values for unitPrice"""
+  countNotEmptyUnitPrice: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of non-empty values for vatRate"""
+  countNotEmptyVatRate: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for description"""
+  countUniqueValuesDescription: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for quantity"""
+  countUniqueValuesQuantity: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sortOrder"""
+  countUniqueValuesSortOrder: Int
+
+  """Number of unique values for unitPrice"""
+  countUniqueValuesUnitPrice: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  """Number of unique values for vatRate"""
+  countUniqueValuesVatRate: Int
+
+  edges: [OfferLineEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximum amount contained in the field quantity"""
+  maxQuantity: Float
+
+  """Maximum amount contained in the field sortOrder"""
+  maxSortOrder: Float
+
+  """Maximal amount contained in the field unitPrice"""
+  maxUnitPriceAmountMicros: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field quantity"""
+  minQuantity: Float
+
+  """Minimum amount contained in the field sortOrder"""
+  minSortOrder: Float
+
+  """Minimum amount contained in the field unitPrice"""
+  minUnitPriceAmountMicros: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for quantity"""
+  percentageEmptyQuantity: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sortOrder"""
+  percentageEmptySortOrder: Float
+
+  """Percentage of empty values for unitPrice"""
+  percentageEmptyUnitPrice: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of empty values for vatRate"""
+  percentageEmptyVatRate: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for quantity"""
+  percentageNotEmptyQuantity: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sortOrder"""
+  percentageNotEmptySortOrder: Float
+
+  """Percentage of non-empty values for unitPrice"""
+  percentageNotEmptyUnitPrice: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for vatRate"""
+  percentageNotEmptyVatRate: Float
+
+  """Sum of amounts contained in the field quantity"""
+  sumQuantity: Float
+
+  """Sum of amounts contained in the field sortOrder"""
+  sumSortOrder: Float
+
+  """Sum of amounts contained in the field unitPrice"""
+  sumUnitPriceAmountMicros: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+type OfferMargin {
+  """OfferMargins tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  estimatedCost: Currency
+
+  """ID"""
+  id: UUID!
+
+  """OfferMargins tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """OfferMargins tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  offer: Offer
+
+  offerId: ID
+
+  """Position"""
+  position: Position!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """OfferMargins tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """OfferMargins tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+type OfferMarginConnection {
+  """Average amount contained in the field estimatedCost"""
+  avgEstimatedCostAmountMicros: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for estimatedCost"""
+  countEmptyEstimatedCost: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for estimatedCost"""
+  countNotEmptyEstimatedCost: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for estimatedCost"""
+  countUniqueValuesEstimatedCost: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [OfferMarginEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximal amount contained in the field estimatedCost"""
+  maxEstimatedCostAmountMicros: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field estimatedCost"""
+  minEstimatedCostAmountMicros: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for estimatedCost"""
+  percentageEmptyEstimatedCost: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for estimatedCost"""
+  percentageNotEmptyEstimatedCost: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field estimatedCost"""
+  sumEstimatedCostAmountMicros: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+type OfferMarginEdge {
+  cursor: Cursor!
+
+  node: OfferMargin!
+}
+
+"""Il costo stimato, visibile solo a chi può vedere i margini."""
+type OfferMarginGroupByConnection {
+  """Average amount contained in the field estimatedCost"""
+  avgEstimatedCostAmountMicros: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for estimatedCost"""
+  countEmptyEstimatedCost: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for estimatedCost"""
+  countNotEmptyEstimatedCost: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for estimatedCost"""
+  countUniqueValuesEstimatedCost: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [OfferMarginEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximal amount contained in the field estimatedCost"""
+  maxEstimatedCostAmountMicros: Float
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field estimatedCost"""
+  minEstimatedCostAmountMicros: Float
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for estimatedCost"""
+  percentageEmptyEstimatedCost: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for estimatedCost"""
+  percentageNotEmptyEstimatedCost: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field estimatedCost"""
+  sumEstimatedCostAmountMicros: Float
 
   """Total number of records in the connection"""
   totalCount: Int
@@ -58774,6 +62921,8 @@ type Opportunity {
 
   """Notes tied to the opportunity"""
   noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  offers(first: Int, last: Int, offset: Int, before: String, after: String, filter: OfferFilterInput, orderBy: [OfferOrderByInput], viewId: UUID): OfferConnection
 
   """Opportunity owner"""
   owner: WorkspaceMember
@@ -60445,6 +64594,24 @@ type Query {
   notes(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteFilterInput, orderBy: [NoteOrderByInput], viewId: UUID): NoteConnection
 
   notesGroupBy(groupBy: [NoteGroupByInput!]!, filter: NoteFilterInput, orderBy: [NoteOrderByWithGroupByInput], orderByForRecords: [NoteOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [NoteGroupByConnection!]
+
+  offer(filter: OfferFilterInput!): Offer
+
+  offerLine(filter: OfferLineFilterInput!): OfferLine
+
+  offerLines(first: Int, last: Int, offset: Int, before: String, after: String, filter: OfferLineFilterInput, orderBy: [OfferLineOrderByInput], viewId: UUID): OfferLineConnection
+
+  offerLinesGroupBy(groupBy: [OfferLineGroupByInput!]!, filter: OfferLineFilterInput, orderBy: [OfferLineOrderByWithGroupByInput], orderByForRecords: [OfferLineOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [OfferLineGroupByConnection!]
+
+  offerMargin(filter: OfferMarginFilterInput!): OfferMargin
+
+  offerMargins(first: Int, last: Int, offset: Int, before: String, after: String, filter: OfferMarginFilterInput, orderBy: [OfferMarginOrderByInput], viewId: UUID): OfferMarginConnection
+
+  offerMarginsGroupBy(groupBy: [OfferMarginGroupByInput!]!, filter: OfferMarginFilterInput, orderBy: [OfferMarginOrderByWithGroupByInput], orderByForRecords: [OfferMarginOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [OfferMarginGroupByConnection!]
+
+  offers(first: Int, last: Int, offset: Int, before: String, after: String, filter: OfferFilterInput, orderBy: [OfferOrderByInput], viewId: UUID): OfferConnection
+
+  offersGroupBy(groupBy: [OfferGroupByInput!]!, filter: OfferFilterInput, orderBy: [OfferOrderByWithGroupByInput], orderByForRecords: [OfferOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [OfferGroupByConnection!]
 
   opportunities(first: Int, last: Int, offset: Int, before: String, after: String, filter: OpportunityFilterInput, orderBy: [OpportunityOrderByInput], viewId: UUID): OpportunityConnection
 
@@ -62181,6 +66348,24 @@ type TaskTarget {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """TaskTargets Offerta"""
+  targetOffer: Offer
+
+  """TaskTargets Offerta"""
+  targetOfferId: ID
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLine: OfferLine
+
+  """TaskTargets Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMargin: OfferMargin
+
+  """TaskTargets Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """TaskTarget target"""
   targetOpportunity: Opportunity
 
@@ -62274,6 +66459,15 @@ type TaskTargetConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -62340,6 +66534,15 @@ type TaskTargetConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -62405,6 +66608,15 @@ type TaskTargetConnection {
 
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -62494,6 +66706,15 @@ type TaskTargetConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -62559,6 +66780,15 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -62639,6 +66869,15 @@ type TaskTargetGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -62705,6 +66944,15 @@ type TaskTargetGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -62770,6 +67018,15 @@ type TaskTargetGroupByConnection {
 
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -62861,6 +67118,15 @@ type TaskTargetGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -62926,6 +67192,15 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -63808,6 +68083,24 @@ type TimelineActivity {
   """Event target"""
   targetNoteId: ID
 
+  """TimelineActivities Offerta"""
+  targetOffer: Offer
+
+  """TimelineActivities Offerta"""
+  targetOfferId: ID
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLine: OfferLine
+
+  """TimelineActivities Riga dell’offerta"""
+  targetOfferLineId: ID
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMargin: OfferMargin
+
+  """TimelineActivities Margine dell’offerta"""
+  targetOfferMarginId: ID
+
   """Event target"""
   targetOpportunity: Opportunity
 
@@ -63946,6 +68239,15 @@ type TimelineActivityConnection {
   """Number of empty values for targetNote"""
   countEmptyTargetNote: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -64051,6 +68353,15 @@ type TimelineActivityConnection {
   """Number of non-empty values for targetNote"""
   countNotEmptyTargetNote: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -64155,6 +68466,15 @@ type TimelineActivityConnection {
 
   """Number of unique values for targetNote"""
   countUniqueValuesTargetNote: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -64289,6 +68609,15 @@ type TimelineActivityConnection {
   """Percentage of empty values for targetNote"""
   percentageEmptyTargetNote: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -64393,6 +68722,15 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetNote"""
   percentageNotEmptyTargetNote: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
@@ -64512,6 +68850,15 @@ type TimelineActivityGroupByConnection {
   """Number of empty values for targetNote"""
   countEmptyTargetNote: Int
 
+  """Number of empty values for targetOffer"""
+  countEmptyTargetOffer: Int
+
+  """Number of empty values for targetOfferLine"""
+  countEmptyTargetOfferLine: Int
+
+  """Number of empty values for targetOfferMargin"""
+  countEmptyTargetOfferMargin: Int
+
   """Number of empty values for targetOpportunity"""
   countEmptyTargetOpportunity: Int
 
@@ -64617,6 +68964,15 @@ type TimelineActivityGroupByConnection {
   """Number of non-empty values for targetNote"""
   countNotEmptyTargetNote: Int
 
+  """Number of non-empty values for targetOffer"""
+  countNotEmptyTargetOffer: Int
+
+  """Number of non-empty values for targetOfferLine"""
+  countNotEmptyTargetOfferLine: Int
+
+  """Number of non-empty values for targetOfferMargin"""
+  countNotEmptyTargetOfferMargin: Int
+
   """Number of non-empty values for targetOpportunity"""
   countNotEmptyTargetOpportunity: Int
 
@@ -64721,6 +69077,15 @@ type TimelineActivityGroupByConnection {
 
   """Number of unique values for targetNote"""
   countUniqueValuesTargetNote: Int
+
+  """Number of unique values for targetOffer"""
+  countUniqueValuesTargetOffer: Int
+
+  """Number of unique values for targetOfferLine"""
+  countUniqueValuesTargetOfferLine: Int
+
+  """Number of unique values for targetOfferMargin"""
+  countUniqueValuesTargetOfferMargin: Int
 
   """Number of unique values for targetOpportunity"""
   countUniqueValuesTargetOpportunity: Int
@@ -64857,6 +69222,15 @@ type TimelineActivityGroupByConnection {
   """Percentage of empty values for targetNote"""
   percentageEmptyTargetNote: Float
 
+  """Percentage of empty values for targetOffer"""
+  percentageEmptyTargetOffer: Float
+
+  """Percentage of empty values for targetOfferLine"""
+  percentageEmptyTargetOfferLine: Float
+
+  """Percentage of empty values for targetOfferMargin"""
+  percentageEmptyTargetOfferMargin: Float
+
   """Percentage of empty values for targetOpportunity"""
   percentageEmptyTargetOpportunity: Float
 
@@ -64961,6 +69335,15 @@ type TimelineActivityGroupByConnection {
 
   """Percentage of non-empty values for targetNote"""
   percentageNotEmptyTargetNote: Float
+
+  """Percentage of non-empty values for targetOffer"""
+  percentageNotEmptyTargetOffer: Float
+
+  """Percentage of non-empty values for targetOfferLine"""
+  percentageNotEmptyTargetOfferLine: Float
+
+  """Percentage of non-empty values for targetOfferMargin"""
+  percentageNotEmptyTargetOfferMargin: Float
 
   """Percentage of non-empty values for targetOpportunity"""
   percentageNotEmptyTargetOpportunity: Float
