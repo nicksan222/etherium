@@ -35,3 +35,14 @@ test('a new amount is in euros, the only currency we calculate with', async () =
     expect(await filesWith(folder, /currencyCode: "'EUR'"/)).toEqual(amounts);
   }
 });
+
+test('the menu keeps daily work in front and the rest in the management folder', async () => {
+  const folder = await filesWith('navigation-menu-items', /NavigationMenuItemType\.FOLDER/);
+  const inFolder = await filesWith(
+    'navigation-menu-items',
+    /parentUniversalIdentifier: MANAGEMENT_FOLDER_UNIVERSAL_IDENTIFIER/
+  );
+
+  expect(folder).toEqual(['management.ts']);
+  expect(inFolder.toSorted()).toEqual(['action-log.ts', 'approval.ts', 'event-template.ts']);
+});
