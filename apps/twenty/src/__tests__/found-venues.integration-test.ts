@@ -1,8 +1,10 @@
 import { CoreApiClient } from 'twenty-client-sdk/core';
 import { beforeAll, expect, test, vi } from 'vite-plus/test';
 
+import { saveVenue } from '../commands/save-venue';
 import { foundVenueRepository } from '../repositories/found-venue';
 import type { RatedVenue } from '../repositories/found-venue';
+import { venueRepository } from '../repositories/venue';
 import { venueSearchRepository } from '../repositories/venue-search';
 import { callRoute, signIn } from './people';
 import { testServer } from './server';
@@ -31,20 +33,25 @@ const createZone = async () => {
 };
 
 /** A venue as a search saves it, with a name no other test uses. */
-const villa = (name: string): RatedVenue => ({
+const villa = (name: string): Omit<RatedVenue, 'zoneId'> => ({
   name,
   municipality: 'Bergamo',
   address: 'Via Prova 1',
   description: 'Villa con giardino.',
   sourceUrl: `https://${crypto.randomUUID()}.example/`,
-  capacity: null,
+  capacity: { people: 180, sourceUrl: 'https://villa.example/sale' },
+  contacts: {
+    email: 'info@villa.example',
+    phone: '0351234567',
+    sourceUrl: 'https://villa.example/contatti'
+  },
   isSourceChecked: true,
   rating: 'TO_CHECK',
   recognition: { state: 'NEW', venue: null }
 });
 
 /** Saves a search with one venue in a new zone. */
-async function saveFound(venue: RatedVenue) {
+async function saveFound(venue: Omit<RatedVenue, 'zoneId'>) {
   const zoneId = await createZone();
   const searchId = await searches.create({
     name: 'Ricerca di prova',
@@ -54,7 +61,7 @@ async function saveFound(venue: RatedVenue) {
     startedAt: new Date().toISOString()
   });
 
-  await foundVenues.createAll(searchId, [venue]);
+  await foundVenues.createAll(searchId, [{ ...venue, zoneId }]);
   await searches.finish(searchId, { status: 'DONE', note: '' });
 
   const { foundVenues: saved } = await client.query({
@@ -97,6 +104,22 @@ test('a search runs on its own, and says so when no AI model can answer', async 
   });
 });
 
+test('saving a venue again completes it and duplicates nothing', async () => {
+  const { recordId } = await saveFound(villa(`Villa ${crypto.randomUUID()}`));
+  const found = (await foundVenues.find(recordId))!;
+  const venues = venueRepository();
+  const first = await saveVenue(found, { foundVenues, venues });
+
+  expect(await saveVenue(found, { foundVenues, venues })).toBe(first);
+
+  const { venueSpaces, zoneCoverages } = await client.query({
+    venueSpaces: { __args: { filter: { venueId: { eq: first } } }, totalCount: true },
+    zoneCoverages: { __args: { filter: { venueId: { eq: first } } }, totalCount: true }
+  });
+
+  expect([venueSpaces?.totalCount, zoneCoverages?.totalCount]).toEqual([1, 1]);
+});
+
 test('a found venue becomes ours once, in the zone of its search', async () => {
   const venue = villa(`Villa ${crypto.randomUUID()}`);
   const { zoneId, recordId } = await saveFound(venue);
@@ -112,6 +135,9 @@ test('a found venue becomes ours once, in the zone of its search', async () => {
           name: true,
           contactStatus: true,
           location: { addressCity: true },
+          description: true,
+          emails: { primaryEmail: true },
+          phones: { primaryPhoneNumber: true, primaryPhoneCallingCode: true },
           zones: { edges: { node: { zoneId: true } } }
         }
       }
@@ -122,8 +148,22 @@ test('a found venue becomes ours once, in the zone of its search', async () => {
     name: venue.name,
     contactStatus: 'TO_CONTACT',
     location: { addressCity: 'Bergamo' },
+    description: 'Villa con giardino.',
+    emails: { primaryEmail: 'info@villa.example' },
+    phones: { primaryPhoneNumber: '0351234567', primaryPhoneCallingCode: '+39' },
     zones: { edges: [{ node: { zoneId } }] }
   });
+
+  const { spaceCapacities } = await client.query({
+    spaceCapacities: {
+      __args: { filter: { space: { venueId: { eq: body!.venueId } } } },
+      edges: { node: { maxPeople: true, verifiedAt: true, space: { name: true } } }
+    }
+  });
+
+  expect(spaceCapacities?.edges).toEqual([
+    { node: { maxPeople: 180, verifiedAt: null, space: { name: 'Intera sede' } } }
+  ]);
   expect(await add(recordId)).toMatchObject({ status: 422, body: { code: 'FOUND_VENUE_CLOSED' } });
 
   // Another search finds the same venue.

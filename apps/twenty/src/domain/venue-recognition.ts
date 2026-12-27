@@ -6,8 +6,7 @@ export type KnownVenue = {
   website: string | null;
   sourceKey: string | null;
   contactStatus: string | null;
-  /** Whether it already covers the zone of the search. */
-  isInZone: boolean;
+  zoneIds: string[];
 };
 
 export type Recognition =
@@ -36,11 +35,11 @@ export function websiteOf(url: string | null): string | null {
 }
 
 /**
- * Compares a venue from the web with ours. Only the key is certain: portals and chains share a
- * website, so a person decides on the rest.
+ * Compares a venue from the web with ours. Only the key is certain: a chain shares a website, so a
+ * person decides on the rest. A website of several venues is a portal and says nothing.
  */
 export function recogniseVenue(
-  found: { name: string; municipality: string; sourceUrl: string },
+  found: { name: string; municipality: string; sourceUrl: string; zoneId: string },
   venues: KnownVenue[]
 ): Recognition {
   const key = venueSourceKey(found.name, found.municipality);
@@ -50,11 +49,13 @@ export function recogniseVenue(
 
   const website = websiteOf(found.sourceUrl);
   const name = plainText(found.name);
-  const similar = venues.find(
-    (venue) =>
-      (website !== null && websiteOf(venue.website) === website) ||
-      (venue.isInZone && plainText(venue.name) === name)
+  const onWebsite = venues.filter(
+    (venue) => website !== null && websiteOf(venue.website) === website
   );
+  const similar =
+    venues.find(
+      (venue) => venue.zoneIds.includes(found.zoneId) && plainText(venue.name) === name
+    ) ?? (onWebsite.length === 1 ? onWebsite[0] : undefined);
 
   return similar ? { state: 'MAYBE_KNOWN', venue: similar } : { state: 'NEW', venue: null };
 }

@@ -9,13 +9,14 @@ const known: KnownVenue = {
   website: null,
   sourceKey: null,
   contactStatus: 'TO_CONTACT',
-  isInZone: false
+  zoneIds: []
 };
 
 const found = {
   name: 'Villa Esempio',
   municipality: 'Bergamo',
-  sourceUrl: 'https://www.villa-esempio.test/sale'
+  sourceUrl: 'https://www.villa-esempio.test/sale',
+  zoneId: 'zone-1'
 };
 
 test('the same venue gets the same key, however it is written', () => {
@@ -46,15 +47,27 @@ test('the same website may be the same venue', () => {
   expect(recogniseVenue(found, [venue])).toEqual({ state: 'MAYBE_KNOWN', venue });
 });
 
+test('a website several of our venues share says nothing', () => {
+  const portal = 'https://villa-esempio.test/elenco';
+  const venues = ['Altra', 'Terza'].map((name) => ({ ...known, name, website: portal }));
+
+  expect(recogniseVenue(found, venues)).toEqual({ state: 'NEW', venue: null });
+});
+
 test('the same name may be the same venue only in the same zone', () => {
-  const venue = { ...known, name: 'villa esempio', isInZone: true };
+  const venue = { ...known, name: 'villa esempio', zoneIds: ['zone-2', 'zone-1'] };
 
   expect(recogniseVenue(found, [venue])).toEqual({ state: 'MAYBE_KNOWN', venue });
   expect(recogniseVenue(found, [known])).toEqual({ state: 'NEW', venue: null });
 });
 
 test('missing keys and websites never match each other', () => {
-  const unclear = { name: 'Cascina Prova', municipality: '', sourceUrl: 'nessuna' };
+  const unclear = {
+    name: 'Cascina Prova',
+    municipality: '',
+    sourceUrl: 'nessuna',
+    zoneId: 'zone-1'
+  };
 
   expect(recogniseVenue(unclear, [known])).toEqual({ state: 'NEW', venue: null });
 });

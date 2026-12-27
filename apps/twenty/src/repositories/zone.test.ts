@@ -36,3 +36,11 @@ test('reads the name of a zone, also when it is empty', async () => {
   expect(await zones.findName('zone-2')).toBe('');
   expect(await zones.findName('zone-3')).toBeUndefined();
 });
+
+test('finds zones by the key they were added with', async () => {
+  const { client } = graphqlServer(page('zones', [{ id: 'zone-1', sourceKey: 'IT-BG-E' }]));
+
+  expect(await zoneRepository(client).findByKeys(['IT-BG-E', 'IT-BG-N'])).toEqual(
+    new Map([['IT-BG-E', 'zone-1']])
+  );
+});

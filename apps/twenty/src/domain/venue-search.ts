@@ -1,4 +1,6 @@
 import { DomainError } from './domain-error';
+import { italianZones } from './italian-zones';
+import { readEmail, readPhone } from './venue-contacts';
 import { plainText } from './venue-recognition';
 
 /** More than a person reads at once, and every page of theirs is opened. */
@@ -25,6 +27,10 @@ export type FoundVenue = {
   description: string;
   sourceUrl: string;
   capacity: { people: number; sourceUrl: string } | null;
+  /** The preset zone the search places it in, which is an estimate. */
+  zoneKey: string | null;
+  /** How to reach the venue. One of the two may be empty. */
+  contacts: { email: string; phone: string; sourceUrl: string } | null;
 };
 
 export function checkRequest(text: string): string {
@@ -108,7 +114,9 @@ function toFoundVenue(item: unknown): FoundVenue | undefined {
     address: readLine(details.address),
     description: readLine(details.description),
     sourceUrl,
-    capacity: toCapacity(details.capacity, readLine(details.capacitySourceUrl))
+    capacity: toCapacity(details.capacity, readLine(details.capacitySourceUrl)),
+    zoneKey: toZoneKey(details),
+    contacts: toContacts(details)
   };
 }
 
@@ -122,6 +130,20 @@ function toCapacity(people: unknown, sourceUrl: string): FoundVenue['capacity'] 
     isPublicPage(sourceUrl)
     ? { people, sourceUrl }
     : null;
+}
+
+function toZoneKey({ province, area }: Record<string, unknown>): string | null {
+  const key = `IT-${readLine(province).toUpperCase()}-${readLine(area).toUpperCase()}`;
+
+  return italianZones.some(({ sourceKey }) => sourceKey === key) ? key : null;
+}
+
+function toContacts(details: Record<string, unknown>): FoundVenue['contacts'] {
+  const email = readEmail(details.email);
+  const phone = readPhone(details.phone);
+  const sourceUrl = readLine(details.contactSourceUrl);
+
+  return (email || phone) && isPublicPage(sourceUrl) ? { email, phone, sourceUrl } : null;
 }
 
 /** An address on the open web. Our server opens these, so nothing may point inside its network. */

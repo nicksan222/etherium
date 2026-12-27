@@ -10,7 +10,10 @@ import {
   FOUND_VENUE_SOURCE_URL_FIELD_UNIVERSAL_IDENTIFIER,
   FOUND_VENUE_STATE_FIELD_UNIVERSAL_IDENTIFIER,
   FOUND_VENUE_VENUE_FIELD_UNIVERSAL_IDENTIFIER,
-  FOUND_VENUE_VENUE_SEARCH_FIELD_UNIVERSAL_IDENTIFIER
+  FOUND_VENUE_VENUE_SEARCH_FIELD_UNIVERSAL_IDENTIFIER,
+  FOUND_VENUE_ZONE_FIELD_UNIVERSAL_IDENTIFIER,
+  FOUND_VENUE_EMAIL_FIELD_UNIVERSAL_IDENTIFIER,
+  FOUND_VENUE_PHONE_FIELD_UNIVERSAL_IDENTIFIER
 } from 'src/constants/found-venue';
 import { VENUE_SEARCH_FOUND_VENUES_VIEW_UNIVERSAL_IDENTIFIER } from 'src/constants/venue-search';
 import { defineView } from 'twenty-sdk/define';
@@ -90,6 +93,27 @@ export default defineView({
       universalIdentifier: '4b468f92-f1f6-45a8-81d2-88608baabf48',
       fieldMetadataUniversalIdentifier: FOUND_VENUE_VENUE_FIELD_UNIVERSAL_IDENTIFIER,
       position: 9,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: 'c14b8baa-f39f-4826-9cb0-48312d87274e',
+      fieldMetadataUniversalIdentifier: FOUND_VENUE_ZONE_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 11,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: '52d8684f-f832-42b4-aff0-80a505a0c3d0',
+      fieldMetadataUniversalIdentifier: FOUND_VENUE_EMAIL_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 12,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: 'b0af201f-7758-4b6c-82a3-9196de446722',
+      fieldMetadataUniversalIdentifier: FOUND_VENUE_PHONE_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 13,
       isVisible: true,
       size: 160
     }

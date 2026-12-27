@@ -6,7 +6,9 @@ import {
   VENUE_NAME_FIELD_UNIVERSAL_IDENTIFIER,
   VENUE_UNIVERSAL_IDENTIFIER,
   VENUE_VERIFIED_AT_FIELD_UNIVERSAL_IDENTIFIER,
-  VENUE_ZONES_FIELD_UNIVERSAL_IDENTIFIER
+  VENUE_ZONES_FIELD_UNIVERSAL_IDENTIFIER,
+  VENUE_EMAILS_FIELD_UNIVERSAL_IDENTIFIER,
+  VENUE_PHONES_FIELD_UNIVERSAL_IDENTIFIER
 } from 'src/constants/venue';
 import { defineView } from 'twenty-sdk/define';
 
@@ -64,6 +66,20 @@ export default defineView({
       universalIdentifier: '862ef575-0486-4ca6-9baa-a534caa9440c',
       fieldMetadataUniversalIdentifier: VENUE_MANAGER_PERSON_FIELD_UNIVERSAL_IDENTIFIER,
       position: 6,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: '28683696-cc58-4ee8-a4ce-8c37565c08fa',
+      fieldMetadataUniversalIdentifier: VENUE_EMAILS_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 7,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: '6c2a3fcc-c943-4374-af81-140f65509f70',
+      fieldMetadataUniversalIdentifier: VENUE_PHONES_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 8,
       isVisible: true,
       size: 160
     }

@@ -1,10 +1,11 @@
 import type { Member } from '../domain/actor';
 import { DomainError } from '../domain/domain-error';
-import { recogniseVenue, venueSourceKey } from '../domain/venue-recognition';
+import { recogniseVenue } from '../domain/venue-recognition';
 import type { ActionLogRepository } from '../repositories/action-log';
 import type { FoundVenueRepository, StoredVenue } from '../repositories/found-venue';
 import type { VenueRepository } from '../repositories/venue';
 import { requireDone, retryCommand } from './run-command';
+import { saveVenue } from './save-venue';
 
 type Repositories = {
   foundVenues: FoundVenueRepository;
@@ -19,17 +20,12 @@ type Addition = {
   actor: Member;
 };
 
-/** Makes a venue of ours out of one a search found, and links it to the zone of the search. */
+/** Adds a venue that a search left for a person to decide on. */
 export async function addFoundVenue(
   { foundVenueId, isConfirmed, actor }: Addition,
   { foundVenues, venues, actionLog }: Repositories
 ): Promise<{ venueId: string }> {
   const found = await requireOpen(foundVenueId, foundVenues);
-  const sourceKey = venueSourceKey(found.name, found.municipality);
-
-  if (!sourceKey)
-    throw new DomainError('MUNICIPALITY_MISSING', 'Scrivi il comune prima di aggiungere la sede.');
-
   const result = await retryCommand({
     command: 'found-venue.add',
     actor,
@@ -40,12 +36,15 @@ export async function addFoundVenue(
       // Somebody may have added it since the search, or written the municipality that was missing.
       await refuseKnown({ found, isConfirmed }, { foundVenues, venues });
 
-      const { id } = await venues.create({ ...found, sourceKey });
+      const venueId = await saveVenue(found, { foundVenues, venues });
 
-      await venues.coverZone(id, found.zoneId);
-      await foundVenues.setState(foundVenueId, 'ADDED', { id, contactStatus: 'TO_CONTACT' });
+      if (!venueId)
+        throw new DomainError(
+          'MUNICIPALITY_MISSING',
+          'Scrivi il comune prima di aggiungere la sede.'
+        );
 
-      return id;
+      return venueId;
     }
   });
 
@@ -75,7 +74,7 @@ async function refuseKnown(
   { found, isConfirmed }: { found: StoredVenue; isConfirmed: boolean },
   { foundVenues, venues }: Pick<Repositories, 'foundVenues' | 'venues'>
 ): Promise<void> {
-  const { state, venue } = recogniseVenue(found, await venues.findKnown(found.zoneId));
+  const { state, venue } = recogniseVenue(found, await venues.findKnown());
 
   if (state === 'NEW' || (state === 'MAYBE_KNOWN' && isConfirmed)) return;
 
