@@ -104,7 +104,8 @@ Deletes fieldMetadata rentalItem.price: replaced by the price list.
 ## Deploying to Twenty Cloud
 
 `.github/workflows/deploy.yml` runs `twenty app apply` on the workspace each time CI passes on
-`main`. The version in `package.json` does not have to change. It needs, in the GitHub settings of
+`main`, then adds the Italian zones that are missing: `apply` skips the install hooks of an app. The
+version in `package.json` does not have to change. It needs, in the GitHub settings of
 the repository under Secrets and variables, Actions:
 
 | Kind     | Name                    | Value                                               |

@@ -36,19 +36,19 @@ test('a new amount is in euros, the only currency we calculate with', async () =
   }
 });
 
-test('the menu keeps daily work in front and the rest in the management folder', async () => {
-  const folder = await filesWith('navigation-menu-items', /NavigationMenuItemType\.FOLDER/);
+test('every object is in the menu, inside a folder', async () => {
+  const folders = await filesWith('navigation-menu-items', /NavigationMenuItemType\.FOLDER/);
   const inFolder = await filesWith(
     'navigation-menu-items',
-    /parentUniversalIdentifier: MANAGEMENT_FOLDER_UNIVERSAL_IDENTIFIER/
+    /parentUniversalIdentifier: \w+_FOLDER_UNIVERSAL_IDENTIFIER/
   );
 
-  expect(folder).toEqual(['management.ts']);
-  expect(inFolder.toSorted()).toEqual([
-    'action-log.ts',
-    'approval.ts',
-    'event-template.ts',
-    'service-category.ts',
-    'zone.ts'
-  ]);
+  expect(folders).not.toEqual([]);
+  expect(inFolder.toSorted()).toEqual((await filesWith('objects', /defineObject/)).toSorted());
+});
+
+test('every object in the menu opens a table of its own', async () => {
+  const tables = await filesWith('views', /type: 'TABLE',/);
+
+  expect(tables).toHaveLength((await filesWith('objects', /defineObject/)).length);
 });

@@ -48,3 +48,9 @@ jobs:
           TWENTY_API_URL: ${{ vars.TWENTY_DEPLOY_URL }}
           TWENTY_API_KEY: ${{ secrets.TWENTY_DEPLOY_API_KEY }}
         run: twenty app apply --create --yes
+      - name: Add the Italian zones that are missing
+        working-directory: apps/twenty
+        env:
+          TWENTY_API_URL: ${{ vars.TWENTY_DEPLOY_URL }}
+          TWENTY_API_KEY: ${{ secrets.TWENTY_DEPLOY_API_KEY }}
+        run: bun scripts/add-italian-zones.ts

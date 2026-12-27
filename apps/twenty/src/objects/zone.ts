@@ -1,7 +1,11 @@
 import {
   ZONE_NAME_FIELD_UNIVERSAL_IDENTIFIER,
   ZONE_NOTES_FIELD_UNIVERSAL_IDENTIFIER,
-  ZONE_UNIVERSAL_IDENTIFIER
+  ZONE_UNIVERSAL_IDENTIFIER,
+  ZONE_PROVINCE_FIELD_UNIVERSAL_IDENTIFIER,
+  ZONE_PROVINCE_CODE_FIELD_UNIVERSAL_IDENTIFIER,
+  ZONE_REGION_FIELD_UNIVERSAL_IDENTIFIER,
+  ZONE_SOURCE_KEY_FIELD_UNIVERSAL_IDENTIFIER
 } from 'src/constants/zone';
 import { defineObject, FieldType } from 'twenty-sdk/define';
 
@@ -11,7 +15,7 @@ export default defineObject({
   namePlural: 'zones',
   labelSingular: 'Zona',
   labelPlural: 'Zone',
-  description: 'Una zona in cui cerchiamo sedi e fornitori.',
+  description: 'Una zona coperta da sedi, fornitori, aziende e persone.',
   icon: 'IconMapPin',
   labelIdentifierFieldMetadataUniversalIdentifier: ZONE_NAME_FIELD_UNIVERSAL_IDENTIFIER,
   fields: [
@@ -30,6 +34,36 @@ export default defineObject({
       description: 'Che cosa comprende e che cosa cerchiamo qui',
       icon: 'IconFileText',
       universalSettings: { displayedMaxRows: 5 }
+    },
+    {
+      universalIdentifier: ZONE_PROVINCE_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.TEXT,
+      name: 'province',
+      label: 'Provincia',
+      icon: 'IconMap'
+    },
+    {
+      universalIdentifier: ZONE_PROVINCE_CODE_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.TEXT,
+      name: 'provinceCode',
+      label: 'Sigla',
+      icon: 'IconHash'
+    },
+    {
+      universalIdentifier: ZONE_REGION_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.TEXT,
+      name: 'region',
+      label: 'Regione',
+      icon: 'IconMap2'
+    },
+    {
+      universalIdentifier: ZONE_SOURCE_KEY_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.TEXT,
+      name: 'sourceKey',
+      label: 'Chiave di origine',
+      description: 'Impedisce di aggiungere due volte la stessa zona',
+      icon: 'IconKey',
+      isUIEditable: false
     }
   ]
 });

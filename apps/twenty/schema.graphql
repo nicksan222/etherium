@@ -3266,6 +3266,12 @@ input AttachmentCreateInput {
   """Attachments Zona"""
   targetZone: ZoneRelationInput
 
+  """Attachments Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """Attachments Copertura"""
+  targetZoneCoverageId: ID
+
   """Attachments Zona"""
   targetZoneId: ID
 
@@ -3501,6 +3507,12 @@ input AttachmentFilterInput {
   """Filter on fields of the related zone"""
   targetZone: ZoneFilterInput
 
+  """Filter on fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageFilterInput
+
+  """Attachments Copertura"""
+  targetZoneCoverageId: UUIDFilter
+
   """Attachments Zona"""
   targetZoneId: UUIDFilter
 
@@ -3605,6 +3617,9 @@ input AttachmentGroupByInput {
 
   """Group by fields of the related zone"""
   targetZone: ZoneGroupByInput
+
+  """Group by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageGroupByInput
 
   """Last time the record was changed"""
   updatedAt: GroupByDateGranularityInput
@@ -3809,6 +3824,12 @@ input AttachmentOrderByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """Attachments Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """Attachments Zona"""
   targetZoneId: OrderByDirection
@@ -4185,6 +4206,12 @@ input AttachmentOrderByWithGroupByAggregateInput {
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
 
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """Attachments Copertura"""
+  targetZoneCoverageId: OrderByDirection
+
   """Attachments Zona"""
   targetZoneId: OrderByDirection
 
@@ -4391,6 +4418,12 @@ input AttachmentOrderByWithGroupByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByWithGroupByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByWithGroupByInput
+
+  """Attachments Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """Attachments Zona"""
   targetZoneId: OrderByDirection
@@ -4609,6 +4642,12 @@ input AttachmentUpdateInput {
 
   """Attachments Zona"""
   targetZone: ZoneRelationInput
+
+  """Attachments Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """Attachments Copertura"""
+  targetZoneCoverageId: ID
 
   """Attachments Zona"""
   targetZoneId: ID
@@ -19044,6 +19083,12 @@ input InboxThreadTargetCreateInput {
   """InboxThreadTargets Zona"""
   targetZone: ZoneRelationInput
 
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverageId: ID
+
   """InboxThreadTargets Zona"""
   targetZoneId: ID
 
@@ -19209,6 +19254,12 @@ input InboxThreadTargetFilterInput {
   """Filter on fields of the related zone"""
   targetZone: ZoneFilterInput
 
+  """Filter on fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageFilterInput
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverageId: UUIDFilter
+
   """InboxThreadTargets Zona"""
   targetZoneId: UUIDFilter
 
@@ -19295,6 +19346,9 @@ input InboxThreadTargetGroupByInput {
 
   """Group by fields of the related zone"""
   targetZone: ZoneGroupByInput
+
+  """Group by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageGroupByInput
 
   """Group by fields of the related inboxThread"""
   thread: InboxThreadGroupByInput
@@ -19448,6 +19502,12 @@ input InboxThreadTargetOrderByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """InboxThreadTargets Zona"""
   targetZoneId: OrderByDirection
@@ -19677,6 +19737,12 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
 
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
+
   """InboxThreadTargets Zona"""
   targetZoneId: OrderByDirection
 
@@ -19838,6 +19904,12 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByWithGroupByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByWithGroupByInput
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """InboxThreadTargets Zona"""
   targetZoneId: OrderByDirection
@@ -20008,6 +20080,12 @@ input InboxThreadTargetUpdateInput {
 
   """InboxThreadTargets Zona"""
   targetZone: ZoneRelationInput
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverageId: ID
 
   """InboxThreadTargets Zona"""
   targetZoneId: ID
@@ -26978,6 +27056,12 @@ input NoteTargetCreateInput {
   """NoteTargets Zona"""
   targetZone: ZoneRelationInput
 
+  """NoteTargets Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """NoteTargets Copertura"""
+  targetZoneCoverageId: ID
+
   """NoteTargets Zona"""
   targetZoneId: ID
 
@@ -27155,6 +27239,12 @@ input NoteTargetFilterInput {
   """Filter on fields of the related zone"""
   targetZone: ZoneFilterInput
 
+  """Filter on fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageFilterInput
+
+  """NoteTargets Copertura"""
+  targetZoneCoverageId: UUIDFilter
+
   """NoteTargets Zona"""
   targetZoneId: UUIDFilter
 
@@ -27244,6 +27334,9 @@ input NoteTargetGroupByInput {
 
   """Group by fields of the related zone"""
   targetZone: ZoneGroupByInput
+
+  """Group by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageGroupByInput
 
   """Last time the record was changed"""
   updatedAt: GroupByDateGranularityInput
@@ -27412,6 +27505,12 @@ input NoteTargetOrderByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """NoteTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """NoteTargets Zona"""
   targetZoneId: OrderByDirection
@@ -27704,6 +27803,12 @@ input NoteTargetOrderByWithGroupByAggregateInput {
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
 
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """NoteTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
+
   """NoteTargets Zona"""
   targetZoneId: OrderByDirection
 
@@ -27874,6 +27979,12 @@ input NoteTargetOrderByWithGroupByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByWithGroupByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByWithGroupByInput
+
+  """NoteTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """NoteTargets Zona"""
   targetZoneId: OrderByDirection
@@ -28056,6 +28167,12 @@ input NoteTargetUpdateInput {
 
   """NoteTargets Zona"""
   targetZone: ZoneRelationInput
+
+  """NoteTargets Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """NoteTargets Copertura"""
+  targetZoneCoverageId: ID
 
   """NoteTargets Zona"""
   targetZoneId: ID
@@ -33520,12 +33637,6 @@ input SupplierCreateInput {
 
   """The workspace member who last updated the record"""
   updatedBy: ActorCreateInput
-
-  """Vuota se lavora ovunque"""
-  zone: ZoneRelationInput
-
-  """Vuota se lavora ovunque"""
-  zoneId: ID
 }
 
 """
@@ -33589,12 +33700,6 @@ input SupplierFilterInput {
 
   """The workspace member who last updated the record"""
   updatedBy: ActorFilterInput
-
-  """Filter on fields of the related zone"""
-  zone: ZoneFilterInput
-
-  """Vuota se lavora ovunque"""
-  zoneId: UUIDFilter
 }
 
 """
@@ -33633,9 +33738,6 @@ input SupplierGroupByInput {
 
   """The workspace member who last updated the record"""
   updatedBy: ActorGroupByInput
-
-  """Group by fields of the related zone"""
-  zone: ZoneGroupByInput
 }
 
 """
@@ -33693,12 +33795,6 @@ input SupplierOrderByInput {
 
   """The workspace member who last updated the record"""
   updatedBy: ActorOrderByInput
-
-  """Order by fields of the related zone"""
-  zone: ZoneOrderByInput
-
-  """Vuota se lavora ovunque"""
-  zoneId: OrderByDirection
 }
 
 """Aggregate-based ordering"""
@@ -33934,12 +34030,6 @@ input SupplierOrderByWithGroupByAggregateInput {
 
   """Total number of records in the connection"""
   totalCount: OrderByDirection
-
-  """Order by fields of the related zone"""
-  zone: ZoneOrderByInput
-
-  """Vuota se lavora ovunque"""
-  zoneId: OrderByDirection
 }
 
 """
@@ -34000,12 +34090,6 @@ input SupplierOrderByWithGroupByInput {
 
   """The workspace member who last updated the record"""
   updatedBy: ActorOrderByInput
-
-  """Order by fields of the related zone"""
-  zone: ZoneOrderByWithGroupByInput
-
-  """Vuota se lavora ovunque"""
-  zoneId: OrderByDirection
 }
 
 input SupplierRelationInput {
@@ -34072,12 +34156,6 @@ input SupplierUpdateInput {
 
   """The workspace member who last updated the record"""
   updatedBy: ActorUpdateInput
-
-  """Vuota se lavora ovunque"""
-  zone: ZoneRelationInput
-
-  """Vuota se lavora ovunque"""
-  zoneId: ID
 }
 
 input SupplierWhereUniqueInput {
@@ -34848,6 +34926,12 @@ input TaskTargetCreateInput {
   """TaskTargets Zona"""
   targetZone: ZoneRelationInput
 
+  """TaskTargets Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """TaskTargets Copertura"""
+  targetZoneCoverageId: ID
+
   """TaskTargets Zona"""
   targetZoneId: ID
 
@@ -35025,6 +35109,12 @@ input TaskTargetFilterInput {
   """Filter on fields of the related zone"""
   targetZone: ZoneFilterInput
 
+  """Filter on fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageFilterInput
+
+  """TaskTargets Copertura"""
+  targetZoneCoverageId: UUIDFilter
+
   """TaskTargets Zona"""
   targetZoneId: UUIDFilter
 
@@ -35117,6 +35207,9 @@ input TaskTargetGroupByInput {
 
   """Group by fields of the related zone"""
   targetZone: ZoneGroupByInput
+
+  """Group by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageGroupByInput
 
   """Group by fields of the related task"""
   task: TaskGroupByInput
@@ -35282,6 +35375,12 @@ input TaskTargetOrderByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """TaskTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """TaskTargets Zona"""
   targetZoneId: OrderByDirection
@@ -35574,6 +35673,12 @@ input TaskTargetOrderByWithGroupByAggregateInput {
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
 
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """TaskTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
+
   """TaskTargets Zona"""
   targetZoneId: OrderByDirection
 
@@ -35744,6 +35849,12 @@ input TaskTargetOrderByWithGroupByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByWithGroupByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByWithGroupByInput
+
+  """TaskTargets Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """TaskTargets Zona"""
   targetZoneId: OrderByDirection
@@ -35926,6 +36037,12 @@ input TaskTargetUpdateInput {
 
   """TaskTargets Zona"""
   targetZone: ZoneRelationInput
+
+  """TaskTargets Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """TaskTargets Copertura"""
+  targetZoneCoverageId: ID
 
   """TaskTargets Zona"""
   targetZoneId: ID
@@ -36990,6 +37107,12 @@ input TimelineActivityCreateInput {
   """TimelineActivities Zona"""
   targetZone: ZoneRelationInput
 
+  """TimelineActivities Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """TimelineActivities Copertura"""
+  targetZoneCoverageId: ID
+
   """TimelineActivities Zona"""
   targetZoneId: ID
 
@@ -37224,6 +37347,12 @@ input TimelineActivityFilterInput {
   """Filter on fields of the related zone"""
   targetZone: ZoneFilterInput
 
+  """Filter on fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageFilterInput
+
+  """TimelineActivities Copertura"""
+  targetZoneCoverageId: UUIDFilter
+
   """TimelineActivities Zona"""
   targetZoneId: UUIDFilter
 
@@ -37343,6 +37472,9 @@ input TimelineActivityGroupByInput {
 
   """Group by fields of the related zone"""
   targetZone: ZoneGroupByInput
+
+  """Group by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageGroupByInput
 
   """Last time the record was changed"""
   updatedAt: GroupByDateGranularityInput
@@ -37559,6 +37691,12 @@ input TimelineActivityOrderByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """TimelineActivities Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """TimelineActivities Zona"""
   targetZoneId: OrderByDirection
@@ -38004,6 +38142,12 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByInput
 
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByInput
+
+  """TimelineActivities Copertura"""
+  targetZoneCoverageId: OrderByDirection
+
   """TimelineActivities Zona"""
   targetZoneId: OrderByDirection
 
@@ -38225,6 +38369,12 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """Order by fields of the related zone"""
   targetZone: ZoneOrderByWithGroupByInput
+
+  """Order by fields of the related zoneCoverage"""
+  targetZoneCoverage: ZoneCoverageOrderByWithGroupByInput
+
+  """TimelineActivities Copertura"""
+  targetZoneCoverageId: OrderByDirection
 
   """TimelineActivities Zona"""
   targetZoneId: OrderByDirection
@@ -38465,6 +38615,12 @@ input TimelineActivityUpdateInput {
   """TimelineActivities Zona"""
   targetZone: ZoneRelationInput
 
+  """TimelineActivities Copertura"""
+  targetZoneCoverage: ZoneCoverageRelationInput
+
+  """TimelineActivities Copertura"""
+  targetZoneCoverageId: ID
+
   """TimelineActivities Zona"""
   targetZoneId: ID
 
@@ -38588,10 +38744,6 @@ input VenueCreateInput {
   updatedBy: ActorCreateInput
 
   verifiedAt: Date
-
-  zone: ZoneRelationInput
-
-  zoneId: ID
 }
 
 """Un luogo che può ospitare eventi."""
@@ -38652,11 +38804,6 @@ input VenueFilterInput {
   updatedBy: ActorFilterInput
 
   verifiedAt: DateFilter
-
-  """Filter on fields of the related zone"""
-  zone: ZoneFilterInput
-
-  zoneId: UUIDFilter
 }
 
 """Un luogo che può ospitare eventi."""
@@ -38694,9 +38841,6 @@ input VenueGroupByInput {
   updatedBy: ActorGroupByInput
 
   verifiedAt: GroupByDateGranularityInput
-
-  """Group by fields of the related zone"""
-  zone: ZoneGroupByInput
 }
 
 """Un luogo che può ospitare eventi."""
@@ -38751,11 +38895,6 @@ input VenueOrderByInput {
   updatedBy: ActorOrderByInput
 
   verifiedAt: OrderByDirection
-
-  """Order by fields of the related zone"""
-  zone: ZoneOrderByInput
-
-  zoneId: OrderByDirection
 }
 
 """Aggregate-based ordering"""
@@ -39022,11 +39161,6 @@ input VenueOrderByWithGroupByAggregateInput {
 
   """Total number of records in the connection"""
   totalCount: OrderByDirection
-
-  """Order by fields of the related zone"""
-  zone: ZoneOrderByInput
-
-  zoneId: OrderByDirection
 }
 
 """Un luogo che può ospitare eventi."""
@@ -39084,11 +39218,6 @@ input VenueOrderByWithGroupByInput {
   updatedBy: ActorOrderByInput
 
   verifiedAt: OrderByDateGranularityInput
-
-  """Order by fields of the related zone"""
-  zone: ZoneOrderByWithGroupByInput
-
-  zoneId: OrderByDirection
 }
 
 input VenueRelationInput {
@@ -39535,10 +39664,6 @@ input VenueUpdateInput {
   updatedBy: ActorUpdateInput
 
   verifiedAt: Date
-
-  zone: ZoneRelationInput
-
-  zoneId: ID
 }
 
 input VenueWhereUniqueInput {
@@ -41032,12 +41157,21 @@ input WorkspaceMemberWhereUniqueInput {
 }
 
 input ZoneConnectInput {
-  """Find a zone record based on its unique fields: id"""
+  """Find a zone record based on its unique fields: id or sourceKey"""
   where: ZoneWhereUniqueInput
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
-input ZoneCreateInput {
+input ZoneCoverageConnectInput {
+  """Find a zoneCoverage record based on its unique fields: id"""
+  where: ZoneCoverageWhereUniqueInput
+}
+
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+input ZoneCoverageCreateInput {
+  company: CompanyRelationInput
+
+  companyId: ID
+
   """Creation date"""
   createdAt: DateTime
 
@@ -41052,8 +41186,9 @@ input ZoneCreateInput {
 
   name: String
 
-  """Che cosa comprende e che cosa cerchiamo qui"""
-  notes: String
+  person: PersonRelationInput
+
+  personId: ID
 
   """Position"""
   position: Position
@@ -41061,16 +41196,33 @@ input ZoneCreateInput {
   """Search vector"""
   searchVector: TSVector
 
+  supplier: SupplierRelationInput
+
+  supplierId: ID
+
   """Last time the record was changed"""
   updatedAt: DateTime
 
   """The workspace member who last updated the record"""
   updatedBy: ActorCreateInput
+
+  venue: VenueRelationInput
+
+  venueId: ID
+
+  zone: ZoneRelationInput
+
+  zoneId: ID
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
-input ZoneFilterInput {
-  and: [ZoneFilterInput]
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+input ZoneCoverageFilterInput {
+  and: [ZoneCoverageFilterInput]
+
+  """Filter on fields of the related company"""
+  company: CompanyFilterInput
+
+  companyId: UUIDFilter
 
   """Creation date"""
   createdAt: DateTimeFilter
@@ -41086,12 +41238,14 @@ input ZoneFilterInput {
 
   name: StringFilter
 
-  not: ZoneFilterInput
+  not: ZoneCoverageFilterInput
 
-  """Che cosa comprende e che cosa cerchiamo qui"""
-  notes: StringFilter
+  or: [ZoneCoverageFilterInput]
 
-  or: [ZoneFilterInput]
+  """Filter on fields of the related person"""
+  person: PersonFilterInput
+
+  personId: UUIDFilter
 
   """Position"""
   position: FloatFilter
@@ -41099,15 +41253,33 @@ input ZoneFilterInput {
   """Search vector"""
   searchVector: TSVectorFilter
 
+  """Filter on fields of the related supplier"""
+  supplier: SupplierFilterInput
+
+  supplierId: UUIDFilter
+
   """Last time the record was changed"""
   updatedAt: DateTimeFilter
 
   """The workspace member who last updated the record"""
   updatedBy: ActorFilterInput
+
+  """Filter on fields of the related venue"""
+  venue: VenueFilterInput
+
+  venueId: UUIDFilter
+
+  """Filter on fields of the related zone"""
+  zone: ZoneFilterInput
+
+  zoneId: UUIDFilter
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
-input ZoneGroupByInput {
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+input ZoneCoverageGroupByInput {
+  """Group by fields of the related company"""
+  company: CompanyGroupByInput
+
   """Creation date"""
   createdAt: GroupByDateGranularityInput
 
@@ -41116,18 +41288,32 @@ input ZoneGroupByInput {
 
   name: Boolean
 
-  """Che cosa comprende e che cosa cerchiamo qui"""
-  notes: Boolean
+  """Group by fields of the related person"""
+  person: PersonGroupByInput
+
+  """Group by fields of the related supplier"""
+  supplier: SupplierGroupByInput
 
   """Last time the record was changed"""
   updatedAt: GroupByDateGranularityInput
 
   """The workspace member who last updated the record"""
   updatedBy: ActorGroupByInput
+
+  """Group by fields of the related venue"""
+  venue: VenueGroupByInput
+
+  """Group by fields of the related zone"""
+  zone: ZoneGroupByInput
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
-input ZoneOrderByInput {
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+input ZoneCoverageOrderByInput {
+  """Order by fields of the related company"""
+  company: CompanyOrderByInput
+
+  companyId: OrderByDirection
+
   """Creation date"""
   createdAt: OrderByDirection
 
@@ -41142,8 +41328,10 @@ input ZoneOrderByInput {
 
   name: OrderByDirection
 
-  """Che cosa comprende e che cosa cerchiamo qui"""
-  notes: OrderByDirection
+  """Order by fields of the related person"""
+  person: PersonOrderByInput
+
+  personId: OrderByDirection
 
   """Position"""
   position: OrderByDirection
@@ -41151,15 +41339,35 @@ input ZoneOrderByInput {
   """Search vector"""
   searchVector: OrderByDirection
 
+  """Order by fields of the related supplier"""
+  supplier: SupplierOrderByInput
+
+  supplierId: OrderByDirection
+
   """Last time the record was changed"""
   updatedAt: OrderByDirection
 
   """The workspace member who last updated the record"""
   updatedBy: ActorOrderByInput
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByInput
+
+  venueId: OrderByDirection
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByInput
+
+  zoneId: OrderByDirection
 }
 
 """Aggregate-based ordering"""
-input ZoneOrderByWithGroupByAggregateInput {
+input ZoneCoverageOrderByWithGroupByAggregateInput {
+  """Order by fields of the related company"""
+  company: CompanyOrderByInput
+
+  companyId: OrderByDirection
+
   """Number of empty values for createdAt"""
   countEmptyCreatedAt: OrderByDirection
 
@@ -41174,9 +41382,6 @@ input ZoneOrderByWithGroupByAggregateInput {
 
   """Number of empty values for name"""
   countEmptyName: OrderByDirection
-
-  """Number of empty values for notes"""
-  countEmptyNotes: OrderByDirection
 
   """Number of empty values for position"""
   countEmptyPosition: OrderByDirection
@@ -41205,9 +41410,6 @@ input ZoneOrderByWithGroupByAggregateInput {
   """Number of non-empty values for name"""
   countNotEmptyName: OrderByDirection
 
-  """Number of non-empty values for notes"""
-  countNotEmptyNotes: OrderByDirection
-
   """Number of non-empty values for position"""
   countNotEmptyPosition: OrderByDirection
 
@@ -41234,9 +41436,6 @@ input ZoneOrderByWithGroupByAggregateInput {
 
   """Number of unique values for name"""
   countUniqueValuesName: OrderByDirection
-
-  """Number of unique values for notes"""
-  countUniqueValuesNotes: OrderByDirection
 
   """Number of unique values for position"""
   countUniqueValuesPosition: OrderByDirection
@@ -41283,14 +41482,530 @@ input ZoneOrderByWithGroupByAggregateInput {
   """Percentage of empty values for name"""
   percentageEmptyName: OrderByDirection
 
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Order by fields of the related person"""
+  person: PersonOrderByInput
+
+  personId: OrderByDirection
+
+  """Order by fields of the related supplier"""
+  supplier: SupplierOrderByInput
+
+  supplierId: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByInput
+
+  venueId: OrderByDirection
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByInput
+
+  zoneId: OrderByDirection
+}
+
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+input ZoneCoverageOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: ZoneCoverageOrderByWithGroupByAggregateInput
+
+  """Order by fields of the related company"""
+  company: CompanyOrderByWithGroupByInput
+
+  companyId: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Order by fields of the related person"""
+  person: PersonOrderByWithGroupByInput
+
+  personId: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Order by fields of the related supplier"""
+  supplier: SupplierOrderByWithGroupByInput
+
+  supplierId: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByWithGroupByInput
+
+  venueId: OrderByDirection
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByWithGroupByInput
+
+  zoneId: OrderByDirection
+}
+
+input ZoneCoverageRelationInput {
+  """Connect to a zoneCoverage record"""
+  connect: ZoneCoverageConnectInput
+
+  """Create and connect a zoneCoverage record"""
+  create: ZoneCoverageCreateInput
+
+  """Disconnect from a zoneCoverage record"""
+  disconnect: Boolean
+}
+
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+input ZoneCoverageUpdateInput {
+  company: CompanyRelationInput
+
+  companyId: ID
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  person: PersonRelationInput
+
+  personId: ID
+
+  """Position"""
+  position: Position
+
+  """Search vector"""
+  searchVector: TSVector
+
+  supplier: SupplierRelationInput
+
+  supplierId: ID
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  venue: VenueRelationInput
+
+  venueId: ID
+
+  zone: ZoneRelationInput
+
+  zoneId: ID
+}
+
+input ZoneCoverageWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+}
+
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
+input ZoneCreateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  """Che cosa comprende e che cosa cerchiamo qui"""
+  notes: String
+
+  """Position"""
+  position: Position
+
+  province: String
+
+  provinceCode: String
+
+  region: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  """Impedisce di aggiungere due volte la stessa zona"""
+  sourceKey: String
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+}
+
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
+input ZoneFilterInput {
+  and: [ZoneFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: ZoneFilterInput
+
+  """Che cosa comprende e che cosa cerchiamo qui"""
+  notes: StringFilter
+
+  or: [ZoneFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  province: StringFilter
+
+  provinceCode: StringFilter
+
+  region: StringFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  """Impedisce di aggiungere due volte la stessa zona"""
+  sourceKey: StringFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+}
+
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
+input ZoneGroupByInput {
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  name: Boolean
+
+  """Che cosa comprende e che cosa cerchiamo qui"""
+  notes: Boolean
+
+  province: Boolean
+
+  provinceCode: Boolean
+
+  region: Boolean
+
+  """Impedisce di aggiungere due volte la stessa zona"""
+  sourceKey: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+}
+
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
+input ZoneOrderByInput {
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Che cosa comprende e che cosa cerchiamo qui"""
+  notes: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  province: OrderByDirection
+
+  provinceCode: OrderByDirection
+
+  region: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  """Impedisce di aggiungere due volte la stessa zona"""
+  sourceKey: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+}
+
+"""Aggregate-based ordering"""
+input ZoneOrderByWithGroupByAggregateInput {
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for notes"""
+  countEmptyNotes: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for province"""
+  countEmptyProvince: OrderByDirection
+
+  """Number of empty values for provinceCode"""
+  countEmptyProvinceCode: OrderByDirection
+
+  """Number of empty values for region"""
+  countEmptyRegion: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for notes"""
+  countNotEmptyNotes: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for province"""
+  countNotEmptyProvince: OrderByDirection
+
+  """Number of non-empty values for provinceCode"""
+  countNotEmptyProvinceCode: OrderByDirection
+
+  """Number of non-empty values for region"""
+  countNotEmptyRegion: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for notes"""
+  countUniqueValuesNotes: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for province"""
+  countUniqueValuesProvince: OrderByDirection
+
+  """Number of unique values for provinceCode"""
+  countUniqueValuesProvinceCode: OrderByDirection
+
+  """Number of unique values for region"""
+  countUniqueValuesRegion: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
   """Percentage of empty values for notes"""
   percentageEmptyNotes: OrderByDirection
 
   """Percentage of empty values for position"""
   percentageEmptyPosition: OrderByDirection
 
+  """Percentage of empty values for province"""
+  percentageEmptyProvince: OrderByDirection
+
+  """Percentage of empty values for provinceCode"""
+  percentageEmptyProvinceCode: OrderByDirection
+
+  """Percentage of empty values for region"""
+  percentageEmptyRegion: OrderByDirection
+
   """Percentage of empty values for searchVector"""
   percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: OrderByDirection
 
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: OrderByDirection
@@ -41319,8 +42034,20 @@ input ZoneOrderByWithGroupByAggregateInput {
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: OrderByDirection
 
+  """Percentage of non-empty values for province"""
+  percentageNotEmptyProvince: OrderByDirection
+
+  """Percentage of non-empty values for provinceCode"""
+  percentageNotEmptyProvinceCode: OrderByDirection
+
+  """Percentage of non-empty values for region"""
+  percentageNotEmptyRegion: OrderByDirection
+
   """Percentage of non-empty values for searchVector"""
   percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: OrderByDirection
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: OrderByDirection
@@ -41332,7 +42059,7 @@ input ZoneOrderByWithGroupByAggregateInput {
   totalCount: OrderByDirection
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
 input ZoneOrderByWithGroupByInput {
   """Order by aggregate values"""
   aggregate: ZoneOrderByWithGroupByAggregateInput
@@ -41357,8 +42084,17 @@ input ZoneOrderByWithGroupByInput {
   """Position"""
   position: OrderByDirection
 
+  province: OrderByDirection
+
+  provinceCode: OrderByDirection
+
+  region: OrderByDirection
+
   """Search vector"""
   searchVector: OrderByDirection
+
+  """Impedisce di aggiungere due volte la stessa zona"""
+  sourceKey: OrderByDirection
 
   """Last time the record was changed"""
   updatedAt: OrderByDateGranularityInput
@@ -41378,7 +42114,7 @@ input ZoneRelationInput {
   disconnect: Boolean
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
 input ZoneUpdateInput {
   """Creation date"""
   createdAt: DateTime
@@ -41400,8 +42136,17 @@ input ZoneUpdateInput {
   """Position"""
   position: Position
 
+  province: String
+
+  provinceCode: String
+
+  region: String
+
   """Search vector"""
   searchVector: TSVector
+
+  """Impedisce di aggiungere due volte la stessa zona"""
+  sourceKey: String
 
   """Last time the record was changed"""
   updatedAt: DateTime
@@ -41413,6 +42158,9 @@ input ZoneUpdateInput {
 input ZoneWhereUniqueInput {
   """Connect by ID"""
   id: ID
+
+  """Connect by Chiave di origine"""
+  sourceKey: String
 }
 
 """A custom scalar type for representing big floating point numbers"""
@@ -43901,6 +44649,12 @@ type Attachment {
   """Attachments Zona"""
   targetZone: Zone
 
+  """Attachments Copertura"""
+  targetZoneCoverage: ZoneCoverage
+
+  """Attachments Copertura"""
+  targetZoneCoverageId: ID
+
   """Attachments Zona"""
   targetZoneId: ID
 
@@ -44027,6 +44781,9 @@ type AttachmentConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -44147,6 +44904,9 @@ type AttachmentConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -44266,6 +45026,9 @@ type AttachmentConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -44409,6 +45172,9 @@ type AttachmentConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -44528,6 +45294,9 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -44662,6 +45431,9 @@ type AttachmentGroupByConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -44782,6 +45554,9 @@ type AttachmentGroupByConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -44901,6 +45676,9 @@ type AttachmentGroupByConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -45046,6 +45824,9 @@ type AttachmentGroupByConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -45165,6 +45946,9 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -51820,6 +52604,9 @@ type Company {
 
   """The workspace member who last updated the record"""
   updatedBy: Actor!
+
+  """Le zone che copre"""
+  zones(first: Int, last: Int, offset: Int, before: String, after: String, filter: ZoneCoverageFilterInput, orderBy: [ZoneCoverageOrderByInput], viewId: UUID): ZoneCoverageConnection
 }
 
 """A company"""
@@ -59071,6 +59858,12 @@ type InboxThreadTarget {
   """InboxThreadTargets Zona"""
   targetZone: Zone
 
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverage: ZoneCoverage
+
+  """InboxThreadTargets Copertura"""
+  targetZoneCoverageId: ID
+
   """InboxThreadTargets Zona"""
   targetZoneId: ID
 
@@ -59164,6 +59957,9 @@ type InboxThreadTargetConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -59245,6 +60041,9 @@ type InboxThreadTargetConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -59325,6 +60124,9 @@ type InboxThreadTargetConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -59429,6 +60231,9 @@ type InboxThreadTargetConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -59509,6 +60314,9 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -59604,6 +60412,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -59685,6 +60496,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -59765,6 +60579,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -59871,6 +60688,9 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -59951,6 +60771,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -66032,6 +66855,10 @@ type Mutation {
 
   createZone(data: ZoneCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): Zone
 
+  createZoneCoverage(data: ZoneCoverageCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): ZoneCoverage
+
+  createZoneCoverages(data: [ZoneCoverageCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [ZoneCoverage!]
+
   createZones(data: [ZoneCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [Zone!]
 
   deleteActionLog(id: UUID!): ActionLog
@@ -66271,6 +67098,10 @@ type Mutation {
   deleteWorkspaceMembers(filter: WorkspaceMemberFilterInput!): [WorkspaceMember!]
 
   deleteZone(id: UUID!): Zone
+
+  deleteZoneCoverage(id: UUID!): ZoneCoverage
+
+  deleteZoneCoverages(filter: ZoneCoverageFilterInput!): [ZoneCoverage!]
 
   deleteZones(filter: ZoneFilterInput!): [Zone!]
 
@@ -66512,6 +67343,10 @@ type Mutation {
 
   destroyZone(id: UUID!): Zone
 
+  destroyZoneCoverage(id: UUID!): ZoneCoverage
+
+  destroyZoneCoverages(filter: ZoneCoverageFilterInput!): [ZoneCoverage!]
+
   destroyZones(filter: ZoneFilterInput!): [Zone!]
 
   mergeActionLogs(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): ActionLog
@@ -66631,6 +67466,8 @@ type Mutation {
   mergeWorkflowRuns(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): WorkflowRun
 
   mergeWorkspaceMembers(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): WorkspaceMember
+
+  mergeZoneCoverages(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): ZoneCoverage
 
   mergeZones(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): Zone
 
@@ -66872,6 +67709,10 @@ type Mutation {
 
   restoreZone(id: UUID!): Zone
 
+  restoreZoneCoverage(id: UUID!): ZoneCoverage
+
+  restoreZoneCoverages(filter: ZoneCoverageFilterInput!): [ZoneCoverage!]
+
   restoreZones(filter: ZoneFilterInput!): [Zone!]
 
   updateActionLog(id: UUID!, data: ActionLogUpdateInput!): ActionLog
@@ -67111,6 +67952,10 @@ type Mutation {
   updateWorkspaceMembers(data: WorkspaceMemberUpdateInput!, filter: WorkspaceMemberFilterInput!): [WorkspaceMember!]
 
   updateZone(id: UUID!, data: ZoneUpdateInput!): Zone
+
+  updateZoneCoverage(id: UUID!, data: ZoneCoverageUpdateInput!): ZoneCoverage
+
+  updateZoneCoverages(data: ZoneCoverageUpdateInput!, filter: ZoneCoverageFilterInput!): [ZoneCoverage!]
 
   updateZones(data: ZoneUpdateInput!, filter: ZoneFilterInput!): [Zone!]
 }
@@ -67683,6 +68528,12 @@ type NoteTarget {
   """NoteTargets Zona"""
   targetZone: Zone
 
+  """NoteTargets Copertura"""
+  targetZoneCoverage: ZoneCoverage
+
+  """NoteTargets Copertura"""
+  targetZoneCoverageId: ID
+
   """NoteTargets Zona"""
   targetZoneId: ID
 
@@ -67782,6 +68633,9 @@ type NoteTargetConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -67875,6 +68729,9 @@ type NoteTargetConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -67967,6 +68824,9 @@ type NoteTargetConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -68083,6 +68943,9 @@ type NoteTargetConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -68175,6 +69038,9 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -68282,6 +69148,9 @@ type NoteTargetGroupByConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -68375,6 +69244,9 @@ type NoteTargetGroupByConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -68467,6 +69339,9 @@ type NoteTargetGroupByConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -68585,6 +69460,9 @@ type NoteTargetGroupByConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -68677,6 +69555,9 @@ type NoteTargetGroupByConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -71270,6 +72151,9 @@ type Person {
 
   """The workspace member who last updated the record"""
   updatedBy: Actor!
+
+  """Le zone che copre"""
+  zones(first: Int, last: Int, offset: Int, before: String, after: String, filter: ZoneCoverageFilterInput, orderBy: [ZoneCoverageOrderByInput], viewId: UUID): ZoneCoverageConnection
 }
 
 """A person"""
@@ -72163,6 +73047,12 @@ type Query {
   workspaceMembersGroupBy(groupBy: [WorkspaceMemberGroupByInput!]!, filter: WorkspaceMemberFilterInput, orderBy: [WorkspaceMemberOrderByWithGroupByInput], orderByForRecords: [WorkspaceMemberOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [WorkspaceMemberGroupByConnection!]
 
   zone(filter: ZoneFilterInput!): Zone
+
+  zoneCoverage(filter: ZoneCoverageFilterInput!): ZoneCoverage
+
+  zoneCoverages(first: Int, last: Int, offset: Int, before: String, after: String, filter: ZoneCoverageFilterInput, orderBy: [ZoneCoverageOrderByInput], viewId: UUID): ZoneCoverageConnection
+
+  zoneCoveragesGroupBy(groupBy: [ZoneCoverageGroupByInput!]!, filter: ZoneCoverageFilterInput, orderBy: [ZoneCoverageOrderByWithGroupByInput], orderByForRecords: [ZoneCoverageOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [ZoneCoverageGroupByConnection!]
 
   zones(first: Int, last: Int, offset: Int, before: String, after: String, filter: ZoneFilterInput, orderBy: [ZoneOrderByInput], viewId: UUID): ZoneConnection
 
@@ -74485,11 +75375,8 @@ type Supplier {
   """The workspace member who last updated the record"""
   updatedBy: Actor!
 
-  """Vuota se lavora ovunque"""
-  zone: Zone
-
-  """Vuota se lavora ovunque"""
-  zoneId: ID
+  """Le zone che copre"""
+  zones(first: Int, last: Int, offset: Int, before: String, after: String, filter: ZoneCoverageFilterInput, orderBy: [ZoneCoverageOrderByInput], viewId: UUID): ZoneCoverageConnection
 }
 
 """
@@ -75698,6 +76585,12 @@ type TaskTarget {
   """TaskTargets Zona"""
   targetZone: Zone
 
+  """TaskTargets Copertura"""
+  targetZoneCoverage: ZoneCoverage
+
+  """TaskTargets Copertura"""
+  targetZoneCoverageId: ID
+
   """TaskTargets Zona"""
   targetZoneId: ID
 
@@ -75803,6 +76696,9 @@ type TaskTargetConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -75896,6 +76792,9 @@ type TaskTargetConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -75988,6 +76887,9 @@ type TaskTargetConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -76104,6 +77006,9 @@ type TaskTargetConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -76196,6 +77101,9 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -76303,6 +77211,9 @@ type TaskTargetGroupByConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
 
@@ -76396,6 +77307,9 @@ type TaskTargetGroupByConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
 
@@ -76488,6 +77402,9 @@ type TaskTargetGroupByConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -76606,6 +77523,9 @@ type TaskTargetGroupByConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
 
@@ -76698,6 +77618,9 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -77661,6 +78584,12 @@ type TimelineActivity {
   """TimelineActivities Zona"""
   targetZone: Zone
 
+  """TimelineActivities Copertura"""
+  targetZoneCoverage: ZoneCoverage
+
+  """TimelineActivities Copertura"""
+  targetZoneCoverageId: ID
+
   """TimelineActivities Zona"""
   targetZoneId: ID
 
@@ -77805,6 +78734,9 @@ type TimelineActivityConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for timelineActivityTypeId"""
   countEmptyTimelineActivityTypeId: Int
 
@@ -77937,6 +78869,9 @@ type TimelineActivityConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for timelineActivityTypeId"""
   countNotEmptyTimelineActivityTypeId: Int
 
@@ -78068,6 +79003,9 @@ type TimelineActivityConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for timelineActivityTypeId"""
   countUniqueValuesTimelineActivityTypeId: Int
@@ -78229,6 +79167,9 @@ type TimelineActivityConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for timelineActivityTypeId"""
   percentageEmptyTimelineActivityTypeId: Float
 
@@ -78360,6 +79301,9 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
+
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
 
   """Percentage of non-empty values for timelineActivityTypeId"""
   percentageNotEmptyTimelineActivityTypeId: Float
@@ -78506,6 +79450,9 @@ type TimelineActivityGroupByConnection {
   """Number of empty values for targetZone"""
   countEmptyTargetZone: Int
 
+  """Number of empty values for targetZoneCoverage"""
+  countEmptyTargetZoneCoverage: Int
+
   """Number of empty values for timelineActivityTypeId"""
   countEmptyTimelineActivityTypeId: Int
 
@@ -78638,6 +79585,9 @@ type TimelineActivityGroupByConnection {
   """Number of non-empty values for targetZone"""
   countNotEmptyTargetZone: Int
 
+  """Number of non-empty values for targetZoneCoverage"""
+  countNotEmptyTargetZoneCoverage: Int
+
   """Number of non-empty values for timelineActivityTypeId"""
   countNotEmptyTimelineActivityTypeId: Int
 
@@ -78769,6 +79719,9 @@ type TimelineActivityGroupByConnection {
 
   """Number of unique values for targetZone"""
   countUniqueValuesTargetZone: Int
+
+  """Number of unique values for targetZoneCoverage"""
+  countUniqueValuesTargetZoneCoverage: Int
 
   """Number of unique values for timelineActivityTypeId"""
   countUniqueValuesTimelineActivityTypeId: Int
@@ -78932,6 +79885,9 @@ type TimelineActivityGroupByConnection {
   """Percentage of empty values for targetZone"""
   percentageEmptyTargetZone: Float
 
+  """Percentage of empty values for targetZoneCoverage"""
+  percentageEmptyTargetZoneCoverage: Float
+
   """Percentage of empty values for timelineActivityTypeId"""
   percentageEmptyTimelineActivityTypeId: Float
 
@@ -79064,6 +80020,9 @@ type TimelineActivityGroupByConnection {
   """Percentage of non-empty values for targetZone"""
   percentageNotEmptyTargetZone: Float
 
+  """Percentage of non-empty values for targetZoneCoverage"""
+  percentageNotEmptyTargetZoneCoverage: Float
+
   """Percentage of non-empty values for timelineActivityTypeId"""
   percentageNotEmptyTimelineActivityTypeId: Float
 
@@ -79157,9 +80116,8 @@ type Venue {
 
   verifiedAt: Date
 
-  zone: Zone
-
-  zoneId: ID
+  """Le zone che copre"""
+  zones(first: Int, last: Int, offset: Int, before: String, after: String, filter: ZoneCoverageFilterInput, orderBy: [ZoneCoverageOrderByInput], viewId: UUID): ZoneCoverageConnection
 }
 
 """Un luogo che può ospitare eventi."""
@@ -81607,10 +82565,12 @@ type WorkspaceMemberGroupByConnection {
   totalCount: Int
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
 type Zone {
   """Zones tied to the Attachment"""
   attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  coverages(first: Int, last: Int, offset: Int, before: String, after: String, filter: ZoneCoverageFilterInput, orderBy: [ZoneCoverageOrderByInput], viewId: UUID): ZoneCoverageConnection
 
   """Creation date"""
   createdAt: DateTime!
@@ -81638,10 +82598,17 @@ type Zone {
   """Position"""
   position: Position!
 
+  province: String
+
+  provinceCode: String
+
+  region: String
+
   """Search vector"""
   searchVector: TSVector
 
-  suppliers(first: Int, last: Int, offset: Int, before: String, after: String, filter: SupplierFilterInput, orderBy: [SupplierOrderByInput], viewId: UUID): SupplierConnection
+  """Impedisce di aggiungere due volte la stessa zona"""
+  sourceKey: String
 
   """Zones tied to the Task Target"""
   taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
@@ -81654,11 +82621,9 @@ type Zone {
 
   """The workspace member who last updated the record"""
   updatedBy: Actor!
-
-  venues(first: Int, last: Int, offset: Int, before: String, after: String, filter: VenueFilterInput, orderBy: [VenueOrderByInput], viewId: UUID): VenueConnection
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
 type ZoneConnection {
   """Number of empty values for createdAt"""
   countEmptyCreatedAt: Int
@@ -81681,8 +82646,20 @@ type ZoneConnection {
   """Number of empty values for position"""
   countEmptyPosition: Int
 
+  """Number of empty values for province"""
+  countEmptyProvince: Int
+
+  """Number of empty values for provinceCode"""
+  countEmptyProvinceCode: Int
+
+  """Number of empty values for region"""
+  countEmptyRegion: Int
+
   """Number of empty values for searchVector"""
   countEmptySearchVector: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
 
   """Number of empty values for updatedAt"""
   countEmptyUpdatedAt: Int
@@ -81711,8 +82688,20 @@ type ZoneConnection {
   """Number of non-empty values for position"""
   countNotEmptyPosition: Int
 
+  """Number of non-empty values for province"""
+  countNotEmptyProvince: Int
+
+  """Number of non-empty values for provinceCode"""
+  countNotEmptyProvinceCode: Int
+
+  """Number of non-empty values for region"""
+  countNotEmptyRegion: Int
+
   """Number of non-empty values for searchVector"""
   countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
 
   """Number of non-empty values for updatedAt"""
   countNotEmptyUpdatedAt: Int
@@ -81741,8 +82730,20 @@ type ZoneConnection {
   """Number of unique values for position"""
   countUniqueValuesPosition: Int
 
+  """Number of unique values for province"""
+  countUniqueValuesProvince: Int
+
+  """Number of unique values for provinceCode"""
+  countUniqueValuesProvinceCode: Int
+
+  """Number of unique values for region"""
+  countUniqueValuesRegion: Int
+
   """Number of unique values for searchVector"""
   countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -81793,8 +82794,20 @@ type ZoneConnection {
   """Percentage of empty values for position"""
   percentageEmptyPosition: Float
 
+  """Percentage of empty values for province"""
+  percentageEmptyProvince: Float
+
+  """Percentage of empty values for provinceCode"""
+  percentageEmptyProvinceCode: Float
+
+  """Percentage of empty values for region"""
+  percentageEmptyRegion: Float
+
   """Percentage of empty values for searchVector"""
   percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
 
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
@@ -81823,8 +82836,20 @@ type ZoneConnection {
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: Float
 
+  """Percentage of non-empty values for province"""
+  percentageNotEmptyProvince: Float
+
+  """Percentage of non-empty values for provinceCode"""
+  percentageNotEmptyProvinceCode: Float
+
+  """Percentage of non-empty values for region"""
+  percentageNotEmptyRegion: Float
+
   """Percentage of non-empty values for searchVector"""
   percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
@@ -81836,15 +82861,72 @@ type ZoneConnection {
   totalCount: Int
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
-type ZoneEdge {
-  cursor: Cursor!
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+type ZoneCoverage {
+  """ZoneCoverages tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
 
-  node: Zone!
+  company: Company
+
+  companyId: ID
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: UUID!
+
+  """ZoneCoverages tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """ZoneCoverages tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  person: Person
+
+  personId: ID
+
+  """Position"""
+  position: Position!
+
+  """Search vector"""
+  searchVector: TSVector
+
+  supplier: Supplier
+
+  supplierId: ID
+
+  """ZoneCoverages tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """ZoneCoverages tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  venue: Venue
+
+  venueId: ID
+
+  zone: Zone
+
+  zoneId: ID
 }
 
-"""Una zona in cui cerchiamo sedi e fornitori."""
-type ZoneGroupByConnection {
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+type ZoneCoverageConnection {
   """Number of empty values for createdAt"""
   countEmptyCreatedAt: Int
 
@@ -81859,9 +82941,6 @@ type ZoneGroupByConnection {
 
   """Number of empty values for name"""
   countEmptyName: Int
-
-  """Number of empty values for notes"""
-  countEmptyNotes: Int
 
   """Number of empty values for position"""
   countEmptyPosition: Int
@@ -81890,8 +82969,175 @@ type ZoneGroupByConnection {
   """Number of non-empty values for name"""
   countNotEmptyName: Int
 
-  """Number of non-empty values for notes"""
-  countNotEmptyNotes: Int
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [ZoneCoverageEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+type ZoneCoverageEdge {
+  cursor: Cursor!
+
+  node: ZoneCoverage!
+}
+
+"""Una zona coperta da una sede, un fornitore, un’azienda o una persona."""
+type ZoneCoverageGroupByConnection {
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
 
   """Number of non-empty values for position"""
   countNotEmptyPosition: Int
@@ -81920,14 +83166,228 @@ type ZoneGroupByConnection {
   """Number of unique values for name"""
   countUniqueValuesName: Int
 
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [ZoneCoverageEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
+type ZoneEdge {
+  cursor: Cursor!
+
+  node: Zone!
+}
+
+"""Una zona coperta da sedi, fornitori, aziende e persone."""
+type ZoneGroupByConnection {
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for notes"""
+  countEmptyNotes: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for province"""
+  countEmptyProvince: Int
+
+  """Number of empty values for provinceCode"""
+  countEmptyProvinceCode: Int
+
+  """Number of empty values for region"""
+  countEmptyRegion: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sourceKey"""
+  countEmptySourceKey: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for notes"""
+  countNotEmptyNotes: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for province"""
+  countNotEmptyProvince: Int
+
+  """Number of non-empty values for provinceCode"""
+  countNotEmptyProvinceCode: Int
+
+  """Number of non-empty values for region"""
+  countNotEmptyRegion: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceKey"""
+  countNotEmptySourceKey: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
   """Number of unique values for notes"""
   countUniqueValuesNotes: Int
 
   """Number of unique values for position"""
   countUniqueValuesPosition: Int
 
+  """Number of unique values for province"""
+  countUniqueValuesProvince: Int
+
+  """Number of unique values for provinceCode"""
+  countUniqueValuesProvinceCode: Int
+
+  """Number of unique values for region"""
+  countUniqueValuesRegion: Int
+
   """Number of unique values for searchVector"""
   countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceKey"""
+  countUniqueValuesSourceKey: Int
 
   """Number of unique values for updatedAt"""
   countUniqueValuesUpdatedAt: Int
@@ -81980,8 +83440,20 @@ type ZoneGroupByConnection {
   """Percentage of empty values for position"""
   percentageEmptyPosition: Float
 
+  """Percentage of empty values for province"""
+  percentageEmptyProvince: Float
+
+  """Percentage of empty values for provinceCode"""
+  percentageEmptyProvinceCode: Float
+
+  """Percentage of empty values for region"""
+  percentageEmptyRegion: Float
+
   """Percentage of empty values for searchVector"""
   percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceKey"""
+  percentageEmptySourceKey: Float
 
   """Percentage of empty values for updatedAt"""
   percentageEmptyUpdatedAt: Float
@@ -82010,8 +83482,20 @@ type ZoneGroupByConnection {
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: Float
 
+  """Percentage of non-empty values for province"""
+  percentageNotEmptyProvince: Float
+
+  """Percentage of non-empty values for provinceCode"""
+  percentageNotEmptyProvinceCode: Float
+
+  """Percentage of non-empty values for region"""
+  percentageNotEmptyRegion: Float
+
   """Percentage of non-empty values for searchVector"""
   percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceKey"""
+  percentageNotEmptySourceKey: Float
 
   """Percentage of non-empty values for updatedAt"""
   percentageNotEmptyUpdatedAt: Float
