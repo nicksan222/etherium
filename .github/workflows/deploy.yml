@@ -1,0 +1,50 @@
+name: Deploy
+
+# Installs the app in the Twenty workspace once CI passes on main. Off until the repository
+# variable TWENTY_DEPLOY_URL exists. Dependabot's automatic merges start no run on main, so they
+# are deployed with the next merge, or by running this by hand.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Stopping halfway would leave the workspace with part of the schema.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy the Twenty app
+    # A run for an older commit is skipped: applying it would delete what the newer one added.
+    if: >-
+      vars.TWENTY_DEPLOY_URL != '' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_sha == github.sha
+      ))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up the toolchain
+        uses: ./.github/actions/setup
+        with:
+          projects: twenty
+      # CI already rejected the deletions nobody approved, so `--yes` skips no review.
+      - name: Install the app in the workspace
+        working-directory: apps/twenty
+        env:
+          TWENTY_API_URL: ${{ vars.TWENTY_DEPLOY_URL }}
+          TWENTY_API_KEY: ${{ secrets.TWENTY_DEPLOY_API_KEY }}
+        run: twenty app apply --create --yes
