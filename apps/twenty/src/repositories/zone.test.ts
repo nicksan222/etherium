@@ -23,3 +23,16 @@ test('creates as many zones at once as Twenty accepts', async () => {
     200, 200, 40
   ]);
 });
+
+test('reads the name of a zone, also when it is empty', async () => {
+  const { client } = graphqlServer(
+    page('zones', [{ name: 'Bergamo Est' }]),
+    page('zones', [{ name: null }]),
+    page('zones', [])
+  );
+  const zones = zoneRepository(client);
+
+  expect(await zones.findName('zone-1')).toBe('Bergamo Est');
+  expect(await zones.findName('zone-2')).toBe('');
+  expect(await zones.findName('zone-3')).toBeUndefined();
+});

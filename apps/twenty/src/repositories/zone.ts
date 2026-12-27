@@ -5,6 +5,7 @@ import { pageSize, readAll } from './all-pages';
 import { alsoDeleted } from './create-once';
 
 export type ZoneRepository = {
+  findName(id: string): Promise<string | undefined>;
   /** The keys in use, trash included, so a zone somebody deleted does not come back. */
   findSourceKeys(): Promise<string[]>;
   create(zones: PresetZone[]): Promise<void>;
@@ -12,6 +13,17 @@ export type ZoneRepository = {
 
 export function zoneRepository(client = new CoreApiClient()): ZoneRepository {
   return {
+    async findName(id) {
+      const { zones } = await client.query({
+        zones: {
+          __args: { filter: { id: { eq: id } }, first: 1 },
+          edges: { node: { name: true } }
+        }
+      });
+      const node = zones?.edges[0]?.node;
+
+      return node && (node.name ?? '');
+    },
     async findSourceKeys() {
       const zones = await readAll(async (after) => {
         const page = await client.query({

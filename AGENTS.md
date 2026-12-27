@@ -116,6 +116,19 @@ the repository under Secrets and variables, Actions:
 Add the variable last: until it exists, nothing is deployed. Run the workflow by hand for the first
 deploy, and after a Dependabot update that merged by itself. Deploys fail once the key expires.
 
+## Searching for venues on the web
+
+`Cerca sedi` on a zone starts the agent in `src/agents/venue-finder.ts`. App code opens every page the
+agent names and drops what the page does not confirm, then a TypeSafe model rates what is left. The
+workspace needs two things, set in Twenty by an administrator:
+
+- An AI model with web search. Without one, every search ends as `Non riuscita`.
+- The variable `TYPESAFE_API_KEY` of the app, a secret. Without it, every venue is `Da verificare`,
+  unless it is too small, and the search says so.
+
+The threshold in `src/domain/venue-rating.ts` is the vendor's example. Before trusting `Molto adatta`,
+compare it with at least 60 venues rated by hand, and do it again when the pinned model changes.
+
 ## Before the first repository for our own objects
 
 `twenty-client-sdk/core` is installed knowing only Twenty's standard objects. The CLI regenerates it

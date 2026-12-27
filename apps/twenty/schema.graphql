@@ -451,6 +451,52 @@ enum FirstDayOfTheWeek {
   SUNDAY
 }
 
+"""Il rapporto con la sede nostra al momento della ricerca"""
+enum FoundVenueContactStatusEnum {
+  """In contatto"""
+  CONTACTED
+
+  """Non ricontattare"""
+  DO_NOT_CONTACT
+
+  """Disponibile"""
+  INTERESTED
+
+  """Non interessati"""
+  NOT_INTERESTED
+
+  """Da contattare"""
+  TO_CONTACT
+}
+
+enum FoundVenueRatingEnum {
+  """Molto adatta"""
+  GOOD
+
+  """Poco adatta"""
+  POOR
+
+  """Da verificare"""
+  TO_CHECK
+}
+
+enum FoundVenueStateEnum {
+  """Aggiunta"""
+  ADDED
+
+  """Scartata"""
+  DISCARDED
+
+  """Già presente"""
+  KNOWN
+
+  """Forse già presente"""
+  MAYBE_KNOWN
+
+  """Nuova"""
+  NEW
+}
+
 """Whether this is a regular chat or a canonical direct message"""
 enum InboxThreadConversationTypeEnum {
   """Direct message"""
@@ -742,6 +788,17 @@ enum VenueContactStatusEnum {
 
   """Da contattare"""
   TO_CONTACT
+}
+
+enum VenueSearchStatusEnum {
+  """Conclusa"""
+  DONE
+
+  """Non riuscita"""
+  FAILED
+
+  """In corso"""
+  RUNNING
 }
 
 """Workflow run status"""
@@ -3161,6 +3218,12 @@ input AttachmentCreateInput {
   """Attachments Modello di evento"""
   targetEventTemplateId: ID
 
+  """Attachments Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """Attachments Sede trovata"""
+  targetFoundVenueId: ID
+
   """Attachment target"""
   targetInboxThread: InboxThreadRelationInput
 
@@ -3256,6 +3319,12 @@ input AttachmentCreateInput {
 
   """Attachments Sede"""
   targetVenueId: ID
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """Attachments Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -3402,6 +3471,12 @@ input AttachmentFilterInput {
   """Attachments Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueFilterInput
+
+  """Attachments Sede trovata"""
+  targetFoundVenueId: UUIDFilter
+
   """Filter on fields of the related inboxThread"""
   targetInboxThread: InboxThreadFilterInput
 
@@ -3498,6 +3573,12 @@ input AttachmentFilterInput {
   """Attachments Sede"""
   targetVenueId: UUIDFilter
 
+  """Filter on fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchFilterInput
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearchId: UUIDFilter
+
   """Filter on fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceFilterInput
 
@@ -3564,6 +3645,9 @@ input AttachmentGroupByInput {
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
 
+  """Group by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueGroupByInput
+
   """Group by fields of the related inboxThread"""
   targetInboxThread: InboxThreadGroupByInput
 
@@ -3611,6 +3695,9 @@ input AttachmentGroupByInput {
 
   """Group by fields of the related venue"""
   targetVenue: VenueGroupByInput
+
+  """Group by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchGroupByInput
 
   """Group by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceGroupByInput
@@ -3720,6 +3807,12 @@ input AttachmentOrderByInput {
   """Attachments Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """Attachments Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related inboxThread"""
   targetInboxThread: InboxThreadOrderByInput
 
@@ -3815,6 +3908,12 @@ input AttachmentOrderByInput {
 
   """Attachments Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -4101,6 +4200,12 @@ input AttachmentOrderByWithGroupByAggregateInput {
   """Attachments Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """Attachments Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related inboxThread"""
   targetInboxThread: InboxThreadOrderByInput
 
@@ -4196,6 +4301,12 @@ input AttachmentOrderByWithGroupByAggregateInput {
 
   """Attachments Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -4314,6 +4425,12 @@ input AttachmentOrderByWithGroupByInput {
   """Attachments Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByWithGroupByInput
+
+  """Attachments Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related inboxThread"""
   targetInboxThread: InboxThreadOrderByWithGroupByInput
 
@@ -4409,6 +4526,12 @@ input AttachmentOrderByWithGroupByInput {
 
   """Attachments Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByWithGroupByInput
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByWithGroupByInput
@@ -4538,6 +4661,12 @@ input AttachmentUpdateInput {
   """Attachments Modello di evento"""
   targetEventTemplateId: ID
 
+  """Attachments Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """Attachments Sede trovata"""
+  targetFoundVenueId: ID
+
   """Attachment target"""
   targetInboxThread: InboxThreadRelationInput
 
@@ -4633,6 +4762,12 @@ input AttachmentUpdateInput {
 
   """Attachments Sede"""
   targetVenueId: ID
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """Attachments Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -15631,6 +15766,809 @@ input FloatFilter {
   neq: Float
 }
 
+input FoundVenueConnectInput {
+  """Find a foundVenue record based on its unique fields: id"""
+  where: FoundVenueWhereUniqueInput
+}
+
+input FoundVenueContactStatusEnumFilter {
+  containsAny: [FoundVenueContactStatusEnum]
+
+  eq: FoundVenueContactStatusEnum
+
+  gt: FoundVenueContactStatusEnum
+
+  gte: FoundVenueContactStatusEnum
+
+  in: [FoundVenueContactStatusEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: FoundVenueContactStatusEnum
+
+  lte: FoundVenueContactStatusEnum
+
+  neq: FoundVenueContactStatusEnum
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+input FoundVenueCreateInput {
+  """Quanto dice la fonte: non è una capienza verificata"""
+  capacity: Float
+
+  capacitySourceUrl: LinksCreateInput
+
+  """Il rapporto con la sede nostra al momento della ricerca"""
+  contactStatus: FoundVenueContactStatusEnum
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  description: String
+
+  """ID"""
+  id: ID
+
+  """La pagina si apre e nomina la sede"""
+  isSourceChecked: Boolean
+
+  """Se manca, scrivilo prima di aggiungere la sede"""
+  municipality: String
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  rating: FoundVenueRatingEnum
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sourceUrl: LinksCreateInput
+
+  state: FoundVenueStateEnum
+
+  streetAddress: String
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  venue: VenueRelationInput
+
+  venueId: ID
+
+  venueSearch: VenueSearchRelationInput
+
+  venueSearchId: ID
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+input FoundVenueFilterInput {
+  and: [FoundVenueFilterInput]
+
+  """Quanto dice la fonte: non è una capienza verificata"""
+  capacity: FloatFilter
+
+  capacitySourceUrl: LinksFilterInput
+
+  """Il rapporto con la sede nostra al momento della ricerca"""
+  contactStatus: FoundVenueContactStatusEnumFilter
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  description: StringFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  """La pagina si apre e nomina la sede"""
+  isSourceChecked: BooleanFilter
+
+  """Se manca, scrivilo prima di aggiungere la sede"""
+  municipality: StringFilter
+
+  name: StringFilter
+
+  not: FoundVenueFilterInput
+
+  or: [FoundVenueFilterInput]
+
+  """Position"""
+  position: FloatFilter
+
+  rating: FoundVenueRatingEnumFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  sourceUrl: LinksFilterInput
+
+  state: FoundVenueStateEnumFilter
+
+  streetAddress: StringFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  """Filter on fields of the related venue"""
+  venue: VenueFilterInput
+
+  venueId: UUIDFilter
+
+  """Filter on fields of the related venueSearch"""
+  venueSearch: VenueSearchFilterInput
+
+  venueSearchId: UUIDFilter
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+input FoundVenueGroupByInput {
+  """Quanto dice la fonte: non è una capienza verificata"""
+  capacity: Boolean
+
+  capacitySourceUrl: LinksGroupByInput
+
+  """Il rapporto con la sede nostra al momento della ricerca"""
+  contactStatus: Boolean
+
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  description: Boolean
+
+  """La pagina si apre e nomina la sede"""
+  isSourceChecked: Boolean
+
+  """Se manca, scrivilo prima di aggiungere la sede"""
+  municipality: Boolean
+
+  name: Boolean
+
+  rating: Boolean
+
+  sourceUrl: LinksGroupByInput
+
+  state: Boolean
+
+  streetAddress: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+
+  """Group by fields of the related venue"""
+  venue: VenueGroupByInput
+
+  """Group by fields of the related venueSearch"""
+  venueSearch: VenueSearchGroupByInput
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+input FoundVenueOrderByInput {
+  """Quanto dice la fonte: non è una capienza verificata"""
+  capacity: OrderByDirection
+
+  capacitySourceUrl: LinksOrderByInput
+
+  """Il rapporto con la sede nostra al momento della ricerca"""
+  contactStatus: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  description: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  """La pagina si apre e nomina la sede"""
+  isSourceChecked: OrderByDirection
+
+  """Se manca, scrivilo prima di aggiungere la sede"""
+  municipality: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  rating: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  sourceUrl: LinksOrderByInput
+
+  state: OrderByDirection
+
+  streetAddress: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByInput
+
+  venueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  venueSearch: VenueSearchOrderByInput
+
+  venueSearchId: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input FoundVenueOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field capacity"""
+  avgCapacity: OrderByDirection
+
+  """Number of empty values for capacity"""
+  countEmptyCapacity: OrderByDirection
+
+  """Number of empty values for capacitySourceUrl"""
+  countEmptyCapacitySourceUrl: OrderByDirection
+
+  """Number of empty values for contactStatus"""
+  countEmptyContactStatus: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for description"""
+  countEmptyDescription: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for isSourceChecked"""
+  countEmptyIsSourceChecked: OrderByDirection
+
+  """Number of empty values for municipality"""
+  countEmptyMunicipality: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for rating"""
+  countEmptyRating: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for sourceUrl"""
+  countEmptySourceUrl: OrderByDirection
+
+  """Number of empty values for state"""
+  countEmptyState: OrderByDirection
+
+  """Number of empty values for streetAddress"""
+  countEmptyStreetAddress: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Count of false values in the field isSourceChecked"""
+  countFalseIsSourceChecked: OrderByDirection
+
+  """Number of non-empty values for capacity"""
+  countNotEmptyCapacity: OrderByDirection
+
+  """Number of non-empty values for capacitySourceUrl"""
+  countNotEmptyCapacitySourceUrl: OrderByDirection
+
+  """Number of non-empty values for contactStatus"""
+  countNotEmptyContactStatus: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for isSourceChecked"""
+  countNotEmptyIsSourceChecked: OrderByDirection
+
+  """Number of non-empty values for municipality"""
+  countNotEmptyMunicipality: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for rating"""
+  countNotEmptyRating: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for sourceUrl"""
+  countNotEmptySourceUrl: OrderByDirection
+
+  """Number of non-empty values for state"""
+  countNotEmptyState: OrderByDirection
+
+  """Number of non-empty values for streetAddress"""
+  countNotEmptyStreetAddress: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Count of true values in the field isSourceChecked"""
+  countTrueIsSourceChecked: OrderByDirection
+
+  """Number of unique values for capacity"""
+  countUniqueValuesCapacity: OrderByDirection
+
+  """Number of unique values for capacitySourceUrl"""
+  countUniqueValuesCapacitySourceUrl: OrderByDirection
+
+  """Number of unique values for contactStatus"""
+  countUniqueValuesContactStatus: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for description"""
+  countUniqueValuesDescription: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for isSourceChecked"""
+  countUniqueValuesIsSourceChecked: OrderByDirection
+
+  """Number of unique values for municipality"""
+  countUniqueValuesMunicipality: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for rating"""
+  countUniqueValuesRating: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for sourceUrl"""
+  countUniqueValuesSourceUrl: OrderByDirection
+
+  """Number of unique values for state"""
+  countUniqueValuesState: OrderByDirection
+
+  """Number of unique values for streetAddress"""
+  countUniqueValuesStreetAddress: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Maximum amount contained in the field capacity"""
+  maxCapacity: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Minimum amount contained in the field capacity"""
+  minCapacity: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for capacity"""
+  percentageEmptyCapacity: OrderByDirection
+
+  """Percentage of empty values for capacitySourceUrl"""
+  percentageEmptyCapacitySourceUrl: OrderByDirection
+
+  """Percentage of empty values for contactStatus"""
+  percentageEmptyContactStatus: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for isSourceChecked"""
+  percentageEmptyIsSourceChecked: OrderByDirection
+
+  """Percentage of empty values for municipality"""
+  percentageEmptyMunicipality: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for rating"""
+  percentageEmptyRating: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for sourceUrl"""
+  percentageEmptySourceUrl: OrderByDirection
+
+  """Percentage of empty values for state"""
+  percentageEmptyState: OrderByDirection
+
+  """Percentage of empty values for streetAddress"""
+  percentageEmptyStreetAddress: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for capacity"""
+  percentageNotEmptyCapacity: OrderByDirection
+
+  """Percentage of non-empty values for capacitySourceUrl"""
+  percentageNotEmptyCapacitySourceUrl: OrderByDirection
+
+  """Percentage of non-empty values for contactStatus"""
+  percentageNotEmptyContactStatus: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for isSourceChecked"""
+  percentageNotEmptyIsSourceChecked: OrderByDirection
+
+  """Percentage of non-empty values for municipality"""
+  percentageNotEmptyMunicipality: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for rating"""
+  percentageNotEmptyRating: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for sourceUrl"""
+  percentageNotEmptySourceUrl: OrderByDirection
+
+  """Percentage of non-empty values for state"""
+  percentageNotEmptyState: OrderByDirection
+
+  """Percentage of non-empty values for streetAddress"""
+  percentageNotEmptyStreetAddress: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Sum of amounts contained in the field capacity"""
+  sumCapacity: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByInput
+
+  venueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  venueSearch: VenueSearchOrderByInput
+
+  venueSearchId: OrderByDirection
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+input FoundVenueOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: FoundVenueOrderByWithGroupByAggregateInput
+
+  """Quanto dice la fonte: non è una capienza verificata"""
+  capacity: OrderByDirection
+
+  capacitySourceUrl: LinksOrderByInput
+
+  """Il rapporto con la sede nostra al momento della ricerca"""
+  contactStatus: OrderByDirection
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  description: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  """La pagina si apre e nomina la sede"""
+  isSourceChecked: OrderByDirection
+
+  """Se manca, scrivilo prima di aggiungere la sede"""
+  municipality: OrderByDirection
+
+  name: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  rating: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  sourceUrl: LinksOrderByInput
+
+  state: OrderByDirection
+
+  streetAddress: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Order by fields of the related venue"""
+  venue: VenueOrderByWithGroupByInput
+
+  venueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  venueSearch: VenueSearchOrderByWithGroupByInput
+
+  venueSearchId: OrderByDirection
+}
+
+input FoundVenueRatingEnumFilter {
+  containsAny: [FoundVenueRatingEnum]
+
+  eq: FoundVenueRatingEnum
+
+  gt: FoundVenueRatingEnum
+
+  gte: FoundVenueRatingEnum
+
+  in: [FoundVenueRatingEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: FoundVenueRatingEnum
+
+  lte: FoundVenueRatingEnum
+
+  neq: FoundVenueRatingEnum
+}
+
+input FoundVenueRelationInput {
+  """Connect to a foundVenue record"""
+  connect: FoundVenueConnectInput
+
+  """Create and connect a foundVenue record"""
+  create: FoundVenueCreateInput
+
+  """Disconnect from a foundVenue record"""
+  disconnect: Boolean
+}
+
+input FoundVenueStateEnumFilter {
+  containsAny: [FoundVenueStateEnum]
+
+  eq: FoundVenueStateEnum
+
+  gt: FoundVenueStateEnum
+
+  gte: FoundVenueStateEnum
+
+  in: [FoundVenueStateEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: FoundVenueStateEnum
+
+  lte: FoundVenueStateEnum
+
+  neq: FoundVenueStateEnum
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+input FoundVenueUpdateInput {
+  """Quanto dice la fonte: non è una capienza verificata"""
+  capacity: Float
+
+  capacitySourceUrl: LinksUpdateInput
+
+  """Il rapporto con la sede nostra al momento della ricerca"""
+  contactStatus: FoundVenueContactStatusEnum
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  description: String
+
+  """ID"""
+  id: ID
+
+  """La pagina si apre e nomina la sede"""
+  isSourceChecked: Boolean
+
+  """Se manca, scrivilo prima di aggiungere la sede"""
+  municipality: String
+
+  name: String
+
+  """Position"""
+  position: Position
+
+  rating: FoundVenueRatingEnum
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sourceUrl: LinksUpdateInput
+
+  state: FoundVenueStateEnum
+
+  streetAddress: String
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  venue: VenueRelationInput
+
+  venueId: ID
+
+  venueSearch: VenueSearchRelationInput
+
+  venueSearchId: ID
+}
+
+input FoundVenueWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
+}
+
 input FullNameCreateInput {
   firstName: String
 
@@ -19002,6 +19940,12 @@ input InboxThreadTargetCreateInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """InboxThreadTargets Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -19073,6 +20017,12 @@ input InboxThreadTargetCreateInput {
 
   """InboxThreadTargets Sede"""
   targetVenueId: ID
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """InboxThreadTargets Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -19173,6 +20123,12 @@ input InboxThreadTargetFilterInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueFilterInput
+
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenueId: UUIDFilter
+
   """Filter on fields of the related interaction"""
   targetInteraction: InteractionFilterInput
 
@@ -19245,6 +20201,12 @@ input InboxThreadTargetFilterInput {
   """InboxThreadTargets Sede"""
   targetVenueId: UUIDFilter
 
+  """Filter on fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchFilterInput
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearchId: UUIDFilter
+
   """Filter on fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceFilterInput
 
@@ -19305,6 +20267,9 @@ input InboxThreadTargetGroupByInput {
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
 
+  """Group by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueGroupByInput
+
   """Group by fields of the related interaction"""
   targetInteraction: InteractionGroupByInput
 
@@ -19340,6 +20305,9 @@ input InboxThreadTargetGroupByInput {
 
   """Group by fields of the related venue"""
   targetVenue: VenueGroupByInput
+
+  """Group by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchGroupByInput
 
   """Group by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceGroupByInput
@@ -19422,6 +20390,12 @@ input InboxThreadTargetOrderByInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -19493,6 +20467,12 @@ input InboxThreadTargetOrderByInput {
 
   """InboxThreadTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -19656,6 +20636,12 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -19727,6 +20713,12 @@ input InboxThreadTargetOrderByWithGroupByAggregateInput {
 
   """InboxThreadTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -19824,6 +20816,12 @@ input InboxThreadTargetOrderByWithGroupByInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByWithGroupByInput
+
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByWithGroupByInput
 
@@ -19895,6 +20893,12 @@ input InboxThreadTargetOrderByWithGroupByInput {
 
   """InboxThreadTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByWithGroupByInput
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByWithGroupByInput
@@ -20000,6 +21004,12 @@ input InboxThreadTargetUpdateInput {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """InboxThreadTargets Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -20071,6 +21081,12 @@ input InboxThreadTargetUpdateInput {
 
   """InboxThreadTargets Sede"""
   targetVenueId: ID
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """InboxThreadTargets Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -26975,6 +27991,12 @@ input NoteTargetCreateInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """NoteTargets Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """NoteTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """NoteTargets Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -27046,6 +28068,12 @@ input NoteTargetCreateInput {
 
   """NoteTargets Sede"""
   targetVenueId: ID
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """NoteTargets Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -27158,6 +28186,12 @@ input NoteTargetFilterInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueFilterInput
+
+  """NoteTargets Sede trovata"""
+  targetFoundVenueId: UUIDFilter
+
   """Filter on fields of the related interaction"""
   targetInteraction: InteractionFilterInput
 
@@ -27230,6 +28264,12 @@ input NoteTargetFilterInput {
   """NoteTargets Sede"""
   targetVenueId: UUIDFilter
 
+  """Filter on fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchFilterInput
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearchId: UUIDFilter
+
   """Filter on fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceFilterInput
 
@@ -27293,6 +28333,9 @@ input NoteTargetGroupByInput {
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
 
+  """Group by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueGroupByInput
+
   """Group by fields of the related interaction"""
   targetInteraction: InteractionGroupByInput
 
@@ -27328,6 +28371,9 @@ input NoteTargetGroupByInput {
 
   """Group by fields of the related venue"""
   targetVenue: VenueGroupByInput
+
+  """Group by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchGroupByInput
 
   """Group by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceGroupByInput
@@ -27425,6 +28471,12 @@ input NoteTargetOrderByInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """NoteTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -27496,6 +28548,12 @@ input NoteTargetOrderByInput {
 
   """NoteTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -27722,6 +28780,12 @@ input NoteTargetOrderByWithGroupByAggregateInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """NoteTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -27793,6 +28857,12 @@ input NoteTargetOrderByWithGroupByAggregateInput {
 
   """NoteTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -27899,6 +28969,12 @@ input NoteTargetOrderByWithGroupByInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByWithGroupByInput
+
+  """NoteTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByWithGroupByInput
 
@@ -27970,6 +29046,12 @@ input NoteTargetOrderByWithGroupByInput {
 
   """NoteTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByWithGroupByInput
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByWithGroupByInput
@@ -28087,6 +29169,12 @@ input NoteTargetUpdateInput {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """NoteTargets Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """NoteTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """NoteTargets Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -28158,6 +29246,12 @@ input NoteTargetUpdateInput {
 
   """NoteTargets Sede"""
   targetVenueId: ID
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """NoteTargets Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -34845,6 +35939,12 @@ input TaskTargetCreateInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """TaskTargets Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """TaskTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """TaskTargets Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -34916,6 +36016,12 @@ input TaskTargetCreateInput {
 
   """TaskTargets Sede"""
   targetVenueId: ID
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """TaskTargets Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -35028,6 +36134,12 @@ input TaskTargetFilterInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueFilterInput
+
+  """TaskTargets Sede trovata"""
+  targetFoundVenueId: UUIDFilter
+
   """Filter on fields of the related interaction"""
   targetInteraction: InteractionFilterInput
 
@@ -35100,6 +36212,12 @@ input TaskTargetFilterInput {
   """TaskTargets Sede"""
   targetVenueId: UUIDFilter
 
+  """Filter on fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchFilterInput
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearchId: UUIDFilter
+
   """Filter on fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceFilterInput
 
@@ -35166,6 +36284,9 @@ input TaskTargetGroupByInput {
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
 
+  """Group by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueGroupByInput
+
   """Group by fields of the related interaction"""
   targetInteraction: InteractionGroupByInput
 
@@ -35201,6 +36322,9 @@ input TaskTargetGroupByInput {
 
   """Group by fields of the related venue"""
   targetVenue: VenueGroupByInput
+
+  """Group by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchGroupByInput
 
   """Group by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceGroupByInput
@@ -35295,6 +36419,12 @@ input TaskTargetOrderByInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """TaskTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -35366,6 +36496,12 @@ input TaskTargetOrderByInput {
 
   """TaskTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -35592,6 +36728,12 @@ input TaskTargetOrderByWithGroupByAggregateInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """TaskTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -35663,6 +36805,12 @@ input TaskTargetOrderByWithGroupByAggregateInput {
 
   """TaskTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -35769,6 +36917,12 @@ input TaskTargetOrderByWithGroupByInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByWithGroupByInput
+
+  """TaskTargets Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByWithGroupByInput
 
@@ -35840,6 +36994,12 @@ input TaskTargetOrderByWithGroupByInput {
 
   """TaskTargets Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByWithGroupByInput
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByWithGroupByInput
@@ -35957,6 +37117,12 @@ input TaskTargetUpdateInput {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """TaskTargets Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """TaskTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """TaskTargets Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -36028,6 +37194,12 @@ input TaskTargetUpdateInput {
 
   """TaskTargets Sede"""
   targetVenueId: ID
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """TaskTargets Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -36996,6 +38168,12 @@ input TimelineActivityCreateInput {
   """TimelineActivities Modello di evento"""
   targetEventTemplateId: ID
 
+  """TimelineActivities Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """TimelineActivities Sede trovata"""
+  targetFoundVenueId: ID
+
   """TimelineActivities Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -37091,6 +38269,12 @@ input TimelineActivityCreateInput {
 
   """TimelineActivities Sede"""
   targetVenueId: ID
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """TimelineActivities Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -37236,6 +38420,12 @@ input TimelineActivityFilterInput {
   """TimelineActivities Modello di evento"""
   targetEventTemplateId: UUIDFilter
 
+  """Filter on fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueFilterInput
+
+  """TimelineActivities Sede trovata"""
+  targetFoundVenueId: UUIDFilter
+
   """Filter on fields of the related interaction"""
   targetInteraction: InteractionFilterInput
 
@@ -37332,6 +38522,12 @@ input TimelineActivityFilterInput {
   """TimelineActivities Sede"""
   targetVenueId: UUIDFilter
 
+  """Filter on fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchFilterInput
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearchId: UUIDFilter
+
   """Filter on fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceFilterInput
 
@@ -37416,6 +38612,9 @@ input TimelineActivityGroupByInput {
   """Group by fields of the related eventTemplate"""
   targetEventTemplate: EventTemplateGroupByInput
 
+  """Group by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueGroupByInput
+
   """Group by fields of the related interaction"""
   targetInteraction: InteractionGroupByInput
 
@@ -37463,6 +38662,9 @@ input TimelineActivityGroupByInput {
 
   """Group by fields of the related venue"""
   targetVenue: VenueGroupByInput
+
+  """Group by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchGroupByInput
 
   """Group by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceGroupByInput
@@ -37581,6 +38783,12 @@ input TimelineActivityOrderByInput {
   """TimelineActivities Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """TimelineActivities Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -37676,6 +38884,12 @@ input TimelineActivityOrderByInput {
 
   """TimelineActivities Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -38031,6 +39245,12 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
   """TimelineActivities Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByInput
+
+  """TimelineActivities Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByInput
 
@@ -38126,6 +39346,12 @@ input TimelineActivityOrderByWithGroupByAggregateInput {
 
   """TimelineActivities Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByInput
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByInput
@@ -38259,6 +39485,12 @@ input TimelineActivityOrderByWithGroupByInput {
   """TimelineActivities Modello di evento"""
   targetEventTemplateId: OrderByDirection
 
+  """Order by fields of the related foundVenue"""
+  targetFoundVenue: FoundVenueOrderByWithGroupByInput
+
+  """TimelineActivities Sede trovata"""
+  targetFoundVenueId: OrderByDirection
+
   """Order by fields of the related interaction"""
   targetInteraction: InteractionOrderByWithGroupByInput
 
@@ -38354,6 +39586,12 @@ input TimelineActivityOrderByWithGroupByInput {
 
   """TimelineActivities Sede"""
   targetVenueId: OrderByDirection
+
+  """Order by fields of the related venueSearch"""
+  targetVenueSearch: VenueSearchOrderByWithGroupByInput
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearchId: OrderByDirection
 
   """Order by fields of the related venueSpace"""
   targetVenueSpace: VenueSpaceOrderByWithGroupByInput
@@ -38504,6 +39742,12 @@ input TimelineActivityUpdateInput {
   """TimelineActivities Modello di evento"""
   targetEventTemplateId: ID
 
+  """TimelineActivities Sede trovata"""
+  targetFoundVenue: FoundVenueRelationInput
+
+  """TimelineActivities Sede trovata"""
+  targetFoundVenueId: ID
+
   """TimelineActivities Interazione"""
   targetInteraction: InteractionRelationInput
 
@@ -38599,6 +39843,12 @@ input TimelineActivityUpdateInput {
 
   """TimelineActivities Sede"""
   targetVenueId: ID
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearch: VenueSearchRelationInput
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """TimelineActivities Spazio"""
   targetVenueSpace: VenueSpaceRelationInput
@@ -39229,6 +40479,569 @@ input VenueRelationInput {
 
   """Disconnect from a venue record"""
   disconnect: Boolean
+}
+
+input VenueSearchConnectInput {
+  """Find a venueSearch record based on its unique fields: id"""
+  where: VenueSearchWhereUniqueInput
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+input VenueSearchCreateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorCreateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  """Perché non è riuscita, o che cosa manca al risultato"""
+  note: String
+
+  people: Float
+
+  """Position"""
+  position: Position
+
+  request: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  startedAt: DateTime
+
+  status: VenueSearchStatusEnum
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorCreateInput
+
+  zone: ZoneRelationInput
+
+  zoneId: ID
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+input VenueSearchFilterInput {
+  and: [VenueSearchFilterInput]
+
+  """Creation date"""
+  createdAt: DateTimeFilter
+
+  """The creator of the record"""
+  createdBy: ActorFilterInput
+
+  """Deletion date"""
+  deletedAt: DateTimeFilter
+
+  """ID"""
+  id: UUIDFilter
+
+  name: StringFilter
+
+  not: VenueSearchFilterInput
+
+  """Perché non è riuscita, o che cosa manca al risultato"""
+  note: StringFilter
+
+  or: [VenueSearchFilterInput]
+
+  people: FloatFilter
+
+  """Position"""
+  position: FloatFilter
+
+  request: StringFilter
+
+  """Search vector"""
+  searchVector: TSVectorFilter
+
+  startedAt: DateTimeFilter
+
+  status: VenueSearchStatusEnumFilter
+
+  """Last time the record was changed"""
+  updatedAt: DateTimeFilter
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorFilterInput
+
+  """Filter on fields of the related zone"""
+  zone: ZoneFilterInput
+
+  zoneId: UUIDFilter
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+input VenueSearchGroupByInput {
+  """Creation date"""
+  createdAt: GroupByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorGroupByInput
+
+  name: Boolean
+
+  """Perché non è riuscita, o che cosa manca al risultato"""
+  note: Boolean
+
+  people: Boolean
+
+  request: Boolean
+
+  startedAt: GroupByDateGranularityInput
+
+  status: Boolean
+
+  """Last time the record was changed"""
+  updatedAt: GroupByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorGroupByInput
+
+  """Group by fields of the related zone"""
+  zone: ZoneGroupByInput
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+input VenueSearchOrderByInput {
+  """Creation date"""
+  createdAt: OrderByDirection
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDirection
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Perché non è riuscita, o che cosa manca al risultato"""
+  note: OrderByDirection
+
+  people: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  request: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  startedAt: OrderByDirection
+
+  status: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDirection
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByInput
+
+  zoneId: OrderByDirection
+}
+
+"""Aggregate-based ordering"""
+input VenueSearchOrderByWithGroupByAggregateInput {
+  """Average amount contained in the field people"""
+  avgPeople: OrderByDirection
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: OrderByDirection
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: OrderByDirection
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: OrderByDirection
+
+  """Number of empty values for id"""
+  countEmptyId: OrderByDirection
+
+  """Number of empty values for name"""
+  countEmptyName: OrderByDirection
+
+  """Number of empty values for note"""
+  countEmptyNote: OrderByDirection
+
+  """Number of empty values for people"""
+  countEmptyPeople: OrderByDirection
+
+  """Number of empty values for position"""
+  countEmptyPosition: OrderByDirection
+
+  """Number of empty values for request"""
+  countEmptyRequest: OrderByDirection
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: OrderByDirection
+
+  """Number of empty values for startedAt"""
+  countEmptyStartedAt: OrderByDirection
+
+  """Number of empty values for status"""
+  countEmptyStatus: OrderByDirection
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: OrderByDirection
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: OrderByDirection
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: OrderByDirection
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: OrderByDirection
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: OrderByDirection
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for note"""
+  countNotEmptyNote: OrderByDirection
+
+  """Number of non-empty values for people"""
+  countNotEmptyPeople: OrderByDirection
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: OrderByDirection
+
+  """Number of non-empty values for request"""
+  countNotEmptyRequest: OrderByDirection
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: OrderByDirection
+
+  """Number of non-empty values for startedAt"""
+  countNotEmptyStartedAt: OrderByDirection
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: OrderByDirection
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: OrderByDirection
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: OrderByDirection
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: OrderByDirection
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: OrderByDirection
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: OrderByDirection
+
+  """Number of unique values for id"""
+  countUniqueValuesId: OrderByDirection
+
+  """Number of unique values for name"""
+  countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for note"""
+  countUniqueValuesNote: OrderByDirection
+
+  """Number of unique values for people"""
+  countUniqueValuesPeople: OrderByDirection
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: OrderByDirection
+
+  """Number of unique values for request"""
+  countUniqueValuesRequest: OrderByDirection
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: OrderByDirection
+
+  """Number of unique values for startedAt"""
+  countUniqueValuesStartedAt: OrderByDirection
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: OrderByDirection
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: OrderByDirection
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: OrderByDirection
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: OrderByDirection
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: OrderByDirection
+
+  """Maximum amount contained in the field people"""
+  maxPeople: OrderByDirection
+
+  """Latest date contained in the field startedAt"""
+  maxStartedAt: OrderByDirection
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: OrderByDirection
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: OrderByDirection
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: OrderByDirection
+
+  """Minimum amount contained in the field people"""
+  minPeople: OrderByDirection
+
+  """Earliest date contained in the field startedAt"""
+  minStartedAt: OrderByDirection
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: OrderByDirection
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: OrderByDirection
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: OrderByDirection
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for note"""
+  percentageEmptyNote: OrderByDirection
+
+  """Percentage of empty values for people"""
+  percentageEmptyPeople: OrderByDirection
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: OrderByDirection
+
+  """Percentage of empty values for request"""
+  percentageEmptyRequest: OrderByDirection
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: OrderByDirection
+
+  """Percentage of empty values for startedAt"""
+  percentageEmptyStartedAt: OrderByDirection
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: OrderByDirection
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: OrderByDirection
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: OrderByDirection
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: OrderByDirection
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: OrderByDirection
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for note"""
+  percentageNotEmptyNote: OrderByDirection
+
+  """Percentage of non-empty values for people"""
+  percentageNotEmptyPeople: OrderByDirection
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: OrderByDirection
+
+  """Percentage of non-empty values for request"""
+  percentageNotEmptyRequest: OrderByDirection
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: OrderByDirection
+
+  """Percentage of non-empty values for startedAt"""
+  percentageNotEmptyStartedAt: OrderByDirection
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: OrderByDirection
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: OrderByDirection
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: OrderByDirection
+
+  """Sum of amounts contained in the field people"""
+  sumPeople: OrderByDirection
+
+  """Total number of records in the connection"""
+  totalCount: OrderByDirection
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByInput
+
+  zoneId: OrderByDirection
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+input VenueSearchOrderByWithGroupByInput {
+  """Order by aggregate values"""
+  aggregate: VenueSearchOrderByWithGroupByAggregateInput
+
+  """Creation date"""
+  createdAt: OrderByDateGranularityInput
+
+  """The creator of the record"""
+  createdBy: ActorOrderByInput
+
+  """Deletion date"""
+  deletedAt: OrderByDateGranularityInput
+
+  """ID"""
+  id: OrderByDirection
+
+  name: OrderByDirection
+
+  """Perché non è riuscita, o che cosa manca al risultato"""
+  note: OrderByDirection
+
+  people: OrderByDirection
+
+  """Position"""
+  position: OrderByDirection
+
+  request: OrderByDirection
+
+  """Search vector"""
+  searchVector: OrderByDirection
+
+  startedAt: OrderByDateGranularityInput
+
+  status: OrderByDirection
+
+  """Last time the record was changed"""
+  updatedAt: OrderByDateGranularityInput
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorOrderByInput
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByWithGroupByInput
+
+  zoneId: OrderByDirection
+}
+
+input VenueSearchRelationInput {
+  """Connect to a venueSearch record"""
+  connect: VenueSearchConnectInput
+
+  """Create and connect a venueSearch record"""
+  create: VenueSearchCreateInput
+
+  """Disconnect from a venueSearch record"""
+  disconnect: Boolean
+}
+
+input VenueSearchStatusEnumFilter {
+  containsAny: [VenueSearchStatusEnum]
+
+  eq: VenueSearchStatusEnum
+
+  gt: VenueSearchStatusEnum
+
+  gte: VenueSearchStatusEnum
+
+  in: [VenueSearchStatusEnum]
+
+  is: FilterIs
+
+  isEmptyArray: Boolean
+
+  lt: VenueSearchStatusEnum
+
+  lte: VenueSearchStatusEnum
+
+  neq: VenueSearchStatusEnum
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+input VenueSearchUpdateInput {
+  """Creation date"""
+  createdAt: DateTime
+
+  """The creator of the record"""
+  createdBy: ActorUpdateInput
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  """ID"""
+  id: ID
+
+  name: String
+
+  """Perché non è riuscita, o che cosa manca al risultato"""
+  note: String
+
+  people: Float
+
+  """Position"""
+  position: Position
+
+  request: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  startedAt: DateTime
+
+  status: VenueSearchStatusEnum
+
+  """Last time the record was changed"""
+  updatedAt: DateTime
+
+  """The workspace member who last updated the record"""
+  updatedBy: ActorUpdateInput
+
+  zone: ZoneRelationInput
+
+  zoneId: ID
+}
+
+input VenueSearchWhereUniqueInput {
+  """Connect by ID"""
+  id: ID
 }
 
 input VenueSpaceConnectInput {
@@ -44544,6 +46357,12 @@ type Attachment {
   """Attachments Modello di evento"""
   targetEventTemplateId: ID
 
+  """Attachments Sede trovata"""
+  targetFoundVenue: FoundVenue
+
+  """Attachments Sede trovata"""
+  targetFoundVenueId: ID
+
   """Attachment target"""
   targetInboxThread: InboxThread
 
@@ -44640,6 +46459,12 @@ type Attachment {
   """Attachments Sede"""
   targetVenueId: ID
 
+  """Attachments Ricerca sedi"""
+  targetVenueSearch: VenueSearch
+
+  """Attachments Ricerca sedi"""
+  targetVenueSearchId: ID
+
   """Attachments Spazio"""
   targetVenueSpace: VenueSpace
 
@@ -44727,6 +46552,9 @@ type AttachmentConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInboxThread"""
   countEmptyTargetInboxThread: Int
 
@@ -44774,6 +46602,9 @@ type AttachmentConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -44850,6 +46681,9 @@ type AttachmentConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInboxThread"""
   countNotEmptyTargetInboxThread: Int
 
@@ -44897,6 +46731,9 @@ type AttachmentConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -44973,6 +46810,9 @@ type AttachmentConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInboxThread"""
   countUniqueValuesTargetInboxThread: Int
 
@@ -45020,6 +46860,9 @@ type AttachmentConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -45118,6 +46961,9 @@ type AttachmentConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInboxThread"""
   percentageEmptyTargetInboxThread: Float
 
@@ -45165,6 +47011,9 @@ type AttachmentConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -45241,6 +47090,9 @@ type AttachmentConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInboxThread"""
   percentageNotEmptyTargetInboxThread: Float
 
@@ -45288,6 +47140,9 @@ type AttachmentConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -45377,6 +47232,9 @@ type AttachmentGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInboxThread"""
   countEmptyTargetInboxThread: Int
 
@@ -45424,6 +47282,9 @@ type AttachmentGroupByConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -45500,6 +47361,9 @@ type AttachmentGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInboxThread"""
   countNotEmptyTargetInboxThread: Int
 
@@ -45547,6 +47411,9 @@ type AttachmentGroupByConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -45623,6 +47490,9 @@ type AttachmentGroupByConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInboxThread"""
   countUniqueValuesTargetInboxThread: Int
 
@@ -45670,6 +47540,9 @@ type AttachmentGroupByConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -45770,6 +47643,9 @@ type AttachmentGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInboxThread"""
   percentageEmptyTargetInboxThread: Float
 
@@ -45817,6 +47693,9 @@ type AttachmentGroupByConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -45893,6 +47772,9 @@ type AttachmentGroupByConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInboxThread"""
   percentageNotEmptyTargetInboxThread: Float
 
@@ -45940,6 +47822,9 @@ type AttachmentGroupByConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -56372,6 +58257,761 @@ type FileObject {
   url: String
 }
 
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+type FoundVenue {
+  """FoundVenues tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Quanto dice la fonte: non è una capienza verificata"""
+  capacity: Float
+
+  capacitySourceUrl: Links
+
+  """Il rapporto con la sede nostra al momento della ricerca"""
+  contactStatus: FoundVenueContactStatusEnum
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  description: String
+
+  """ID"""
+  id: UUID!
+
+  """FoundVenues tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  """La pagina si apre e nomina la sede"""
+  isSourceChecked: Boolean
+
+  """Se manca, scrivilo prima di aggiungere la sede"""
+  municipality: String
+
+  name: String
+
+  """FoundVenues tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  """Position"""
+  position: Position!
+
+  rating: FoundVenueRatingEnum
+
+  """Search vector"""
+  searchVector: TSVector
+
+  sourceUrl: Links
+
+  state: FoundVenueStateEnum
+
+  streetAddress: String
+
+  """FoundVenues tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """FoundVenues tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  venue: Venue
+
+  venueId: ID
+
+  venueSearch: VenueSearch
+
+  venueSearchId: ID
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+type FoundVenueConnection {
+  """Average amount contained in the field capacity"""
+  avgCapacity: Float
+
+  """Number of empty values for capacity"""
+  countEmptyCapacity: Int
+
+  """Number of empty values for capacitySourceUrl"""
+  countEmptyCapacitySourceUrl: Int
+
+  """Number of empty values for contactStatus"""
+  countEmptyContactStatus: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for description"""
+  countEmptyDescription: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for isSourceChecked"""
+  countEmptyIsSourceChecked: Int
+
+  """Number of empty values for municipality"""
+  countEmptyMunicipality: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for rating"""
+  countEmptyRating: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sourceUrl"""
+  countEmptySourceUrl: Int
+
+  """Number of empty values for state"""
+  countEmptyState: Int
+
+  """Number of empty values for streetAddress"""
+  countEmptyStreetAddress: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Count of false values in the field isSourceChecked"""
+  countFalseIsSourceChecked: Int
+
+  """Number of non-empty values for capacity"""
+  countNotEmptyCapacity: Int
+
+  """Number of non-empty values for capacitySourceUrl"""
+  countNotEmptyCapacitySourceUrl: Int
+
+  """Number of non-empty values for contactStatus"""
+  countNotEmptyContactStatus: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for isSourceChecked"""
+  countNotEmptyIsSourceChecked: Int
+
+  """Number of non-empty values for municipality"""
+  countNotEmptyMunicipality: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for rating"""
+  countNotEmptyRating: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceUrl"""
+  countNotEmptySourceUrl: Int
+
+  """Number of non-empty values for state"""
+  countNotEmptyState: Int
+
+  """Number of non-empty values for streetAddress"""
+  countNotEmptyStreetAddress: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Count of true values in the field isSourceChecked"""
+  countTrueIsSourceChecked: Int
+
+  """Number of unique values for capacity"""
+  countUniqueValuesCapacity: Int
+
+  """Number of unique values for capacitySourceUrl"""
+  countUniqueValuesCapacitySourceUrl: Int
+
+  """Number of unique values for contactStatus"""
+  countUniqueValuesContactStatus: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for description"""
+  countUniqueValuesDescription: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for isSourceChecked"""
+  countUniqueValuesIsSourceChecked: Int
+
+  """Number of unique values for municipality"""
+  countUniqueValuesMunicipality: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for rating"""
+  countUniqueValuesRating: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceUrl"""
+  countUniqueValuesSourceUrl: Int
+
+  """Number of unique values for state"""
+  countUniqueValuesState: Int
+
+  """Number of unique values for streetAddress"""
+  countUniqueValuesStreetAddress: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [FoundVenueEdge!]!
+
+  """Maximum amount contained in the field capacity"""
+  maxCapacity: Float
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Minimum amount contained in the field capacity"""
+  minCapacity: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for capacity"""
+  percentageEmptyCapacity: Float
+
+  """Percentage of empty values for capacitySourceUrl"""
+  percentageEmptyCapacitySourceUrl: Float
+
+  """Percentage of empty values for contactStatus"""
+  percentageEmptyContactStatus: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for isSourceChecked"""
+  percentageEmptyIsSourceChecked: Float
+
+  """Percentage of empty values for municipality"""
+  percentageEmptyMunicipality: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for rating"""
+  percentageEmptyRating: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceUrl"""
+  percentageEmptySourceUrl: Float
+
+  """Percentage of empty values for state"""
+  percentageEmptyState: Float
+
+  """Percentage of empty values for streetAddress"""
+  percentageEmptyStreetAddress: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for capacity"""
+  percentageNotEmptyCapacity: Float
+
+  """Percentage of non-empty values for capacitySourceUrl"""
+  percentageNotEmptyCapacitySourceUrl: Float
+
+  """Percentage of non-empty values for contactStatus"""
+  percentageNotEmptyContactStatus: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for isSourceChecked"""
+  percentageNotEmptyIsSourceChecked: Float
+
+  """Percentage of non-empty values for municipality"""
+  percentageNotEmptyMunicipality: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for rating"""
+  percentageNotEmptyRating: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceUrl"""
+  percentageNotEmptySourceUrl: Float
+
+  """Percentage of non-empty values for state"""
+  percentageNotEmptyState: Float
+
+  """Percentage of non-empty values for streetAddress"""
+  percentageNotEmptyStreetAddress: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field capacity"""
+  sumCapacity: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+type FoundVenueEdge {
+  cursor: Cursor!
+
+  node: FoundVenue!
+}
+
+"""
+Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+"""
+type FoundVenueGroupByConnection {
+  """Average amount contained in the field capacity"""
+  avgCapacity: Float
+
+  """Number of empty values for capacity"""
+  countEmptyCapacity: Int
+
+  """Number of empty values for capacitySourceUrl"""
+  countEmptyCapacitySourceUrl: Int
+
+  """Number of empty values for contactStatus"""
+  countEmptyContactStatus: Int
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for description"""
+  countEmptyDescription: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for isSourceChecked"""
+  countEmptyIsSourceChecked: Int
+
+  """Number of empty values for municipality"""
+  countEmptyMunicipality: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for rating"""
+  countEmptyRating: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for sourceUrl"""
+  countEmptySourceUrl: Int
+
+  """Number of empty values for state"""
+  countEmptyState: Int
+
+  """Number of empty values for streetAddress"""
+  countEmptyStreetAddress: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Count of false values in the field isSourceChecked"""
+  countFalseIsSourceChecked: Int
+
+  """Number of non-empty values for capacity"""
+  countNotEmptyCapacity: Int
+
+  """Number of non-empty values for capacitySourceUrl"""
+  countNotEmptyCapacitySourceUrl: Int
+
+  """Number of non-empty values for contactStatus"""
+  countNotEmptyContactStatus: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for isSourceChecked"""
+  countNotEmptyIsSourceChecked: Int
+
+  """Number of non-empty values for municipality"""
+  countNotEmptyMunicipality: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for rating"""
+  countNotEmptyRating: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for sourceUrl"""
+  countNotEmptySourceUrl: Int
+
+  """Number of non-empty values for state"""
+  countNotEmptyState: Int
+
+  """Number of non-empty values for streetAddress"""
+  countNotEmptyStreetAddress: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Count of true values in the field isSourceChecked"""
+  countTrueIsSourceChecked: Int
+
+  """Number of unique values for capacity"""
+  countUniqueValuesCapacity: Int
+
+  """Number of unique values for capacitySourceUrl"""
+  countUniqueValuesCapacitySourceUrl: Int
+
+  """Number of unique values for contactStatus"""
+  countUniqueValuesContactStatus: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for description"""
+  countUniqueValuesDescription: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for isSourceChecked"""
+  countUniqueValuesIsSourceChecked: Int
+
+  """Number of unique values for municipality"""
+  countUniqueValuesMunicipality: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for rating"""
+  countUniqueValuesRating: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for sourceUrl"""
+  countUniqueValuesSourceUrl: Int
+
+  """Number of unique values for state"""
+  countUniqueValuesState: Int
+
+  """Number of unique values for streetAddress"""
+  countUniqueValuesStreetAddress: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [FoundVenueEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Maximum amount contained in the field capacity"""
+  maxCapacity: Float
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Minimum amount contained in the field capacity"""
+  minCapacity: Float
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for capacity"""
+  percentageEmptyCapacity: Float
+
+  """Percentage of empty values for capacitySourceUrl"""
+  percentageEmptyCapacitySourceUrl: Float
+
+  """Percentage of empty values for contactStatus"""
+  percentageEmptyContactStatus: Float
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for isSourceChecked"""
+  percentageEmptyIsSourceChecked: Float
+
+  """Percentage of empty values for municipality"""
+  percentageEmptyMunicipality: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for rating"""
+  percentageEmptyRating: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for sourceUrl"""
+  percentageEmptySourceUrl: Float
+
+  """Percentage of empty values for state"""
+  percentageEmptyState: Float
+
+  """Percentage of empty values for streetAddress"""
+  percentageEmptyStreetAddress: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for capacity"""
+  percentageNotEmptyCapacity: Float
+
+  """Percentage of non-empty values for capacitySourceUrl"""
+  percentageNotEmptyCapacitySourceUrl: Float
+
+  """Percentage of non-empty values for contactStatus"""
+  percentageNotEmptyContactStatus: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for isSourceChecked"""
+  percentageNotEmptyIsSourceChecked: Float
+
+  """Percentage of non-empty values for municipality"""
+  percentageNotEmptyMunicipality: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for rating"""
+  percentageNotEmptyRating: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for sourceUrl"""
+  percentageNotEmptySourceUrl: Float
+
+  """Percentage of non-empty values for state"""
+  percentageNotEmptyState: Float
+
+  """Percentage of non-empty values for streetAddress"""
+  percentageNotEmptyStreetAddress: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field capacity"""
+  sumCapacity: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
 type FullName {
   firstName: String
 
@@ -59777,6 +62417,12 @@ type InboxThreadTarget {
   """InboxThreadTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenue: FoundVenue
+
+  """InboxThreadTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """InboxThreadTargets Interazione"""
   targetInteraction: Interaction
 
@@ -59849,6 +62495,12 @@ type InboxThreadTarget {
   """InboxThreadTargets Sede"""
   targetVenueId: ID
 
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearch
+
+  """InboxThreadTargets Ricerca sedi"""
+  targetVenueSearchId: ID
+
   """InboxThreadTargets Spazio"""
   targetVenueSpace: VenueSpace
 
@@ -59915,6 +62567,9 @@ type InboxThreadTargetConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -59950,6 +62605,9 @@ type InboxThreadTargetConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -59999,6 +62657,9 @@ type InboxThreadTargetConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -60034,6 +62695,9 @@ type InboxThreadTargetConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -60083,6 +62747,9 @@ type InboxThreadTargetConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -60118,6 +62785,9 @@ type InboxThreadTargetConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -60189,6 +62859,9 @@ type InboxThreadTargetConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -60224,6 +62897,9 @@ type InboxThreadTargetConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -60273,6 +62949,9 @@ type InboxThreadTargetConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -60308,6 +62987,9 @@ type InboxThreadTargetConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -60370,6 +63052,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -60405,6 +63090,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -60454,6 +63142,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -60489,6 +63180,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -60538,6 +63232,9 @@ type InboxThreadTargetGroupByConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -60573,6 +63270,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -60646,6 +63346,9 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -60681,6 +63384,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -60730,6 +63436,9 @@ type InboxThreadTargetGroupByConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -60765,6 +63474,9 @@ type InboxThreadTargetGroupByConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -66705,6 +69417,10 @@ type Mutation {
 
   createEventTemplates(data: [EventTemplateCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [EventTemplate!]
 
+  createFoundVenue(data: FoundVenueCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): FoundVenue
+
+  createFoundVenues(data: [FoundVenueCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [FoundVenue!]
+
   createInboxMessage(data: InboxMessageCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): InboxMessage
 
   createInboxMessagePart(data: InboxMessagePartCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): InboxMessagePart
@@ -66839,6 +69555,10 @@ type Mutation {
 
   createVenue(data: VenueCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): Venue
 
+  createVenueSearch(data: VenueSearchCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): VenueSearch
+
+  createVenueSearches(data: [VenueSearchCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [VenueSearch!]
+
   createVenueSpace(data: VenueSpaceCreateInput!, upsert: Boolean, shareWith: [ShareWithInput!]): VenueSpace
 
   createVenueSpaces(data: [VenueSpaceCreateInput!]!, upsert: Boolean, shareWith: [ShareWithInput!]): [VenueSpace!]
@@ -66948,6 +69668,10 @@ type Mutation {
   deleteEventTemplate(id: UUID!): EventTemplate
 
   deleteEventTemplates(filter: EventTemplateFilterInput!): [EventTemplate!]
+
+  deleteFoundVenue(id: UUID!): FoundVenue
+
+  deleteFoundVenues(filter: FoundVenueFilterInput!): [FoundVenue!]
 
   deleteInboxMessage(id: UUID!): InboxMessage
 
@@ -67083,6 +69807,10 @@ type Mutation {
 
   deleteVenue(id: UUID!): Venue
 
+  deleteVenueSearch(id: UUID!): VenueSearch
+
+  deleteVenueSearches(filter: VenueSearchFilterInput!): [VenueSearch!]
+
   deleteVenueSpace(id: UUID!): VenueSpace
 
   deleteVenueSpaces(filter: VenueSpaceFilterInput!): [VenueSpace!]
@@ -67192,6 +69920,10 @@ type Mutation {
   destroyEventTemplate(id: UUID!): EventTemplate
 
   destroyEventTemplates(filter: EventTemplateFilterInput!): [EventTemplate!]
+
+  destroyFoundVenue(id: UUID!): FoundVenue
+
+  destroyFoundVenues(filter: FoundVenueFilterInput!): [FoundVenue!]
 
   destroyInboxMessage(id: UUID!): InboxMessage
 
@@ -67327,6 +70059,10 @@ type Mutation {
 
   destroyVenue(id: UUID!): Venue
 
+  destroyVenueSearch(id: UUID!): VenueSearch
+
+  destroyVenueSearches(filter: VenueSearchFilterInput!): [VenueSearch!]
+
   destroyVenueSpace(id: UUID!): VenueSpace
 
   destroyVenueSpaces(filter: VenueSpaceFilterInput!): [VenueSpace!]
@@ -67393,6 +70129,8 @@ type Mutation {
 
   mergeEventTemplates(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): EventTemplate
 
+  mergeFoundVenues(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): FoundVenue
+
   mergeInboxMessageParts(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): InboxMessagePart
 
   mergeInboxMessageReactions(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): InboxMessageReaction
@@ -67458,6 +70196,8 @@ type Mutation {
   mergeTemplateItems(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): TemplateItem
 
   mergeTimelineActivities(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): TimelineActivity
+
+  mergeVenueSearches(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): VenueSearch
 
   mergeVenueSpaces(ids: [UUID!]!, conflictPriorityIndex: Int!, dryRun: Boolean): VenueSpace
 
@@ -67558,6 +70298,10 @@ type Mutation {
   restoreEventTemplate(id: UUID!): EventTemplate
 
   restoreEventTemplates(filter: EventTemplateFilterInput!): [EventTemplate!]
+
+  restoreFoundVenue(id: UUID!): FoundVenue
+
+  restoreFoundVenues(filter: FoundVenueFilterInput!): [FoundVenue!]
 
   restoreInboxMessage(id: UUID!): InboxMessage
 
@@ -67693,6 +70437,10 @@ type Mutation {
 
   restoreVenue(id: UUID!): Venue
 
+  restoreVenueSearch(id: UUID!): VenueSearch
+
+  restoreVenueSearches(filter: VenueSearchFilterInput!): [VenueSearch!]
+
   restoreVenueSpace(id: UUID!): VenueSpace
 
   restoreVenueSpaces(filter: VenueSpaceFilterInput!): [VenueSpace!]
@@ -67802,6 +70550,10 @@ type Mutation {
   updateEventTemplate(id: UUID!, data: EventTemplateUpdateInput!): EventTemplate
 
   updateEventTemplates(data: EventTemplateUpdateInput!, filter: EventTemplateFilterInput!): [EventTemplate!]
+
+  updateFoundVenue(id: UUID!, data: FoundVenueUpdateInput!): FoundVenue
+
+  updateFoundVenues(data: FoundVenueUpdateInput!, filter: FoundVenueFilterInput!): [FoundVenue!]
 
   updateInboxMessage(id: UUID!, data: InboxMessageUpdateInput!): InboxMessage
 
@@ -67936,6 +70688,10 @@ type Mutation {
   updateTimelineActivity(id: UUID!, data: TimelineActivityUpdateInput!): TimelineActivity
 
   updateVenue(id: UUID!, data: VenueUpdateInput!): Venue
+
+  updateVenueSearch(id: UUID!, data: VenueSearchUpdateInput!): VenueSearch
+
+  updateVenueSearches(data: VenueSearchUpdateInput!, filter: VenueSearchFilterInput!): [VenueSearch!]
 
   updateVenueSpace(id: UUID!, data: VenueSpaceUpdateInput!): VenueSpace
 
@@ -68447,6 +71203,12 @@ type NoteTarget {
   """NoteTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """NoteTargets Sede trovata"""
+  targetFoundVenue: FoundVenue
+
+  """NoteTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """NoteTargets Interazione"""
   targetInteraction: Interaction
 
@@ -68518,6 +71280,12 @@ type NoteTarget {
 
   """NoteTargets Sede"""
   targetVenueId: ID
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearch
+
+  """NoteTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """NoteTargets Spazio"""
   targetVenueSpace: VenueSpace
@@ -68591,6 +71359,9 @@ type NoteTargetConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -68626,6 +71397,9 @@ type NoteTargetConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -68687,6 +71461,9 @@ type NoteTargetConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -68722,6 +71499,9 @@ type NoteTargetConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -68783,6 +71563,9 @@ type NoteTargetConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -68818,6 +71601,9 @@ type NoteTargetConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -68901,6 +71687,9 @@ type NoteTargetConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -68936,6 +71725,9 @@ type NoteTargetConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -68997,6 +71789,9 @@ type NoteTargetConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -69032,6 +71827,9 @@ type NoteTargetConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -69106,6 +71904,9 @@ type NoteTargetGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -69141,6 +71942,9 @@ type NoteTargetGroupByConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -69202,6 +72006,9 @@ type NoteTargetGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -69237,6 +72044,9 @@ type NoteTargetGroupByConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -69298,6 +72108,9 @@ type NoteTargetGroupByConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -69333,6 +72146,9 @@ type NoteTargetGroupByConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -69418,6 +72234,9 @@ type NoteTargetGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -69453,6 +72272,9 @@ type NoteTargetGroupByConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -69514,6 +72336,9 @@ type NoteTargetGroupByConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -69549,6 +72374,9 @@ type NoteTargetGroupByConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -72822,6 +75650,12 @@ type Query {
 
   eventTemplatesGroupBy(groupBy: [EventTemplateGroupByInput!]!, filter: EventTemplateFilterInput, orderBy: [EventTemplateOrderByWithGroupByInput], orderByForRecords: [EventTemplateOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [EventTemplateGroupByConnection!]
 
+  foundVenue(filter: FoundVenueFilterInput!): FoundVenue
+
+  foundVenues(first: Int, last: Int, offset: Int, before: String, after: String, filter: FoundVenueFilterInput, orderBy: [FoundVenueOrderByInput], viewId: UUID): FoundVenueConnection
+
+  foundVenuesGroupBy(groupBy: [FoundVenueGroupByInput!]!, filter: FoundVenueFilterInput, orderBy: [FoundVenueOrderByWithGroupByInput], orderByForRecords: [FoundVenueOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [FoundVenueGroupByConnection!]
+
   inboxMessage(filter: InboxMessageFilterInput!): InboxMessage
 
   inboxMessagePart(filter: InboxMessagePartFilterInput!): InboxMessagePart
@@ -73023,6 +75857,12 @@ type Query {
   timelineActivity(filter: TimelineActivityFilterInput!): TimelineActivity
 
   venue(filter: VenueFilterInput!): Venue
+
+  venueSearch(filter: VenueSearchFilterInput!): VenueSearch
+
+  venueSearches(first: Int, last: Int, offset: Int, before: String, after: String, filter: VenueSearchFilterInput, orderBy: [VenueSearchOrderByInput], viewId: UUID): VenueSearchConnection
+
+  venueSearchesGroupBy(groupBy: [VenueSearchGroupByInput!]!, filter: VenueSearchFilterInput, orderBy: [VenueSearchOrderByWithGroupByInput], orderByForRecords: [VenueSearchOrderByInput], viewId: UUID, limit: Int, offsetForRecords: Int): [VenueSearchGroupByConnection!]
 
   venueSpace(filter: VenueSpaceFilterInput!): VenueSpace
 
@@ -76504,6 +79344,12 @@ type TaskTarget {
   """TaskTargets Modello di evento"""
   targetEventTemplateId: ID
 
+  """TaskTargets Sede trovata"""
+  targetFoundVenue: FoundVenue
+
+  """TaskTargets Sede trovata"""
+  targetFoundVenueId: ID
+
   """TaskTargets Interazione"""
   targetInteraction: Interaction
 
@@ -76575,6 +79421,12 @@ type TaskTarget {
 
   """TaskTargets Sede"""
   targetVenueId: ID
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearch: VenueSearch
+
+  """TaskTargets Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """TaskTargets Spazio"""
   targetVenueSpace: VenueSpace
@@ -76654,6 +79506,9 @@ type TaskTargetConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -76689,6 +79544,9 @@ type TaskTargetConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -76750,6 +79608,9 @@ type TaskTargetConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -76785,6 +79646,9 @@ type TaskTargetConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -76846,6 +79710,9 @@ type TaskTargetConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -76881,6 +79748,9 @@ type TaskTargetConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -76964,6 +79834,9 @@ type TaskTargetConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -76999,6 +79872,9 @@ type TaskTargetConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -77060,6 +79936,9 @@ type TaskTargetConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -77095,6 +79974,9 @@ type TaskTargetConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -77169,6 +80051,9 @@ type TaskTargetGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -77204,6 +80089,9 @@ type TaskTargetGroupByConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -77265,6 +80153,9 @@ type TaskTargetGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -77300,6 +80191,9 @@ type TaskTargetGroupByConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -77361,6 +80255,9 @@ type TaskTargetGroupByConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -77396,6 +80293,9 @@ type TaskTargetGroupByConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -77481,6 +80381,9 @@ type TaskTargetGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -77516,6 +80419,9 @@ type TaskTargetGroupByConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -77577,6 +80483,9 @@ type TaskTargetGroupByConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -77612,6 +80521,9 @@ type TaskTargetGroupByConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -78473,6 +81385,12 @@ type TimelineActivity {
   """TimelineActivities Modello di evento"""
   targetEventTemplateId: ID
 
+  """TimelineActivities Sede trovata"""
+  targetFoundVenue: FoundVenue
+
+  """TimelineActivities Sede trovata"""
+  targetFoundVenueId: ID
+
   """TimelineActivities Interazione"""
   targetInteraction: Interaction
 
@@ -78568,6 +81486,12 @@ type TimelineActivity {
 
   """TimelineActivities Sede"""
   targetVenueId: ID
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearch: VenueSearch
+
+  """TimelineActivities Ricerca sedi"""
+  targetVenueSearchId: ID
 
   """TimelineActivities Spazio"""
   targetVenueSpace: VenueSpace
@@ -78677,6 +81601,9 @@ type TimelineActivityConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -78724,6 +81651,9 @@ type TimelineActivityConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -78812,6 +81742,9 @@ type TimelineActivityConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -78859,6 +81792,9 @@ type TimelineActivityConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -78947,6 +81883,9 @@ type TimelineActivityConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -78994,6 +81933,9 @@ type TimelineActivityConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -79110,6 +82052,9 @@ type TimelineActivityConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -79157,6 +82102,9 @@ type TimelineActivityConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -79245,6 +82193,9 @@ type TimelineActivityConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -79292,6 +82243,9 @@ type TimelineActivityConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -79393,6 +82347,9 @@ type TimelineActivityGroupByConnection {
   """Number of empty values for targetEventTemplate"""
   countEmptyTargetEventTemplate: Int
 
+  """Number of empty values for targetFoundVenue"""
+  countEmptyTargetFoundVenue: Int
+
   """Number of empty values for targetInteraction"""
   countEmptyTargetInteraction: Int
 
@@ -79440,6 +82397,9 @@ type TimelineActivityGroupByConnection {
 
   """Number of empty values for targetVenue"""
   countEmptyTargetVenue: Int
+
+  """Number of empty values for targetVenueSearch"""
+  countEmptyTargetVenueSearch: Int
 
   """Number of empty values for targetVenueSpace"""
   countEmptyTargetVenueSpace: Int
@@ -79528,6 +82488,9 @@ type TimelineActivityGroupByConnection {
   """Number of non-empty values for targetEventTemplate"""
   countNotEmptyTargetEventTemplate: Int
 
+  """Number of non-empty values for targetFoundVenue"""
+  countNotEmptyTargetFoundVenue: Int
+
   """Number of non-empty values for targetInteraction"""
   countNotEmptyTargetInteraction: Int
 
@@ -79575,6 +82538,9 @@ type TimelineActivityGroupByConnection {
 
   """Number of non-empty values for targetVenue"""
   countNotEmptyTargetVenue: Int
+
+  """Number of non-empty values for targetVenueSearch"""
+  countNotEmptyTargetVenueSearch: Int
 
   """Number of non-empty values for targetVenueSpace"""
   countNotEmptyTargetVenueSpace: Int
@@ -79663,6 +82629,9 @@ type TimelineActivityGroupByConnection {
   """Number of unique values for targetEventTemplate"""
   countUniqueValuesTargetEventTemplate: Int
 
+  """Number of unique values for targetFoundVenue"""
+  countUniqueValuesTargetFoundVenue: Int
+
   """Number of unique values for targetInteraction"""
   countUniqueValuesTargetInteraction: Int
 
@@ -79710,6 +82679,9 @@ type TimelineActivityGroupByConnection {
 
   """Number of unique values for targetVenue"""
   countUniqueValuesTargetVenue: Int
+
+  """Number of unique values for targetVenueSearch"""
+  countUniqueValuesTargetVenueSearch: Int
 
   """Number of unique values for targetVenueSpace"""
   countUniqueValuesTargetVenueSpace: Int
@@ -79828,6 +82800,9 @@ type TimelineActivityGroupByConnection {
   """Percentage of empty values for targetEventTemplate"""
   percentageEmptyTargetEventTemplate: Float
 
+  """Percentage of empty values for targetFoundVenue"""
+  percentageEmptyTargetFoundVenue: Float
+
   """Percentage of empty values for targetInteraction"""
   percentageEmptyTargetInteraction: Float
 
@@ -79875,6 +82850,9 @@ type TimelineActivityGroupByConnection {
 
   """Percentage of empty values for targetVenue"""
   percentageEmptyTargetVenue: Float
+
+  """Percentage of empty values for targetVenueSearch"""
+  percentageEmptyTargetVenueSearch: Float
 
   """Percentage of empty values for targetVenueSpace"""
   percentageEmptyTargetVenueSpace: Float
@@ -79963,6 +82941,9 @@ type TimelineActivityGroupByConnection {
   """Percentage of non-empty values for targetEventTemplate"""
   percentageNotEmptyTargetEventTemplate: Float
 
+  """Percentage of non-empty values for targetFoundVenue"""
+  percentageNotEmptyTargetFoundVenue: Float
+
   """Percentage of non-empty values for targetInteraction"""
   percentageNotEmptyTargetInteraction: Float
 
@@ -80010,6 +82991,9 @@ type TimelineActivityGroupByConnection {
 
   """Percentage of non-empty values for targetVenue"""
   percentageNotEmptyTargetVenue: Float
+
+  """Percentage of non-empty values for targetVenueSearch"""
+  percentageNotEmptyTargetVenueSearch: Float
 
   """Percentage of non-empty values for targetVenueSpace"""
   percentageNotEmptyTargetVenueSpace: Float
@@ -80059,6 +83043,8 @@ type Venue {
   deletedAt: DateTime
 
   eventRequests(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventRequestFilterInput, orderBy: [EventRequestOrderByInput], viewId: UUID): EventRequestConnection
+
+  foundVenues(first: Int, last: Int, offset: Int, before: String, after: String, filter: FoundVenueFilterInput, orderBy: [FoundVenueOrderByInput], viewId: UUID): FoundVenueConnection
 
   hostedRequests(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventRequestFilterInput, orderBy: [EventRequestOrderByInput], viewId: UUID): EventRequestConnection
 
@@ -80642,6 +83628,588 @@ type VenueGroupByConnection {
 
   """Percentage of non-empty values for verifiedAt"""
   percentageNotEmptyVerifiedAt: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+type VenueSearch {
+  """VenueSearches tied to the Attachment"""
+  attachments(first: Int, last: Int, offset: Int, before: String, after: String, filter: AttachmentFilterInput, orderBy: [AttachmentOrderByInput], viewId: UUID): AttachmentConnection
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """The creator of the record"""
+  createdBy: Actor!
+
+  """Deletion date"""
+  deletedAt: DateTime
+
+  foundVenues(first: Int, last: Int, offset: Int, before: String, after: String, filter: FoundVenueFilterInput, orderBy: [FoundVenueOrderByInput], viewId: UUID): FoundVenueConnection
+
+  """ID"""
+  id: UUID!
+
+  """VenueSearches tied to the Agent chat thread target"""
+  inboxThreadTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: InboxThreadTargetFilterInput, orderBy: [InboxThreadTargetOrderByInput], viewId: UUID): InboxThreadTargetConnection
+
+  name: String
+
+  """Perché non è riuscita, o che cosa manca al risultato"""
+  note: String
+
+  """VenueSearches tied to the Note Target"""
+  noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  people: Float
+
+  """Position"""
+  position: Position!
+
+  request: String
+
+  """Search vector"""
+  searchVector: TSVector
+
+  startedAt: DateTime
+
+  status: VenueSearchStatusEnum
+
+  """VenueSearches tied to the Task Target"""
+  taskTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: TaskTargetFilterInput, orderBy: [TaskTargetOrderByInput], viewId: UUID): TaskTargetConnection
+
+  """VenueSearches tied to the Timeline Activity"""
+  timelineActivities(first: Int, last: Int, offset: Int, before: String, after: String, filter: TimelineActivityFilterInput, orderBy: [TimelineActivityOrderByInput], viewId: UUID): TimelineActivityConnection
+
+  """Last time the record was changed"""
+  updatedAt: DateTime!
+
+  """The workspace member who last updated the record"""
+  updatedBy: Actor!
+
+  zone: Zone
+
+  zoneId: ID
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+type VenueSearchConnection {
+  """Average amount contained in the field people"""
+  avgPeople: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for note"""
+  countEmptyNote: Int
+
+  """Number of empty values for people"""
+  countEmptyPeople: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for request"""
+  countEmptyRequest: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for startedAt"""
+  countEmptyStartedAt: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for note"""
+  countNotEmptyNote: Int
+
+  """Number of non-empty values for people"""
+  countNotEmptyPeople: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for request"""
+  countNotEmptyRequest: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for startedAt"""
+  countNotEmptyStartedAt: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for note"""
+  countUniqueValuesNote: Int
+
+  """Number of unique values for people"""
+  countUniqueValuesPeople: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for request"""
+  countUniqueValuesRequest: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for startedAt"""
+  countUniqueValuesStartedAt: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [VenueSearchEdge!]!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximum amount contained in the field people"""
+  maxPeople: Float
+
+  """Latest date contained in the field startedAt"""
+  maxStartedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field people"""
+  minPeople: Float
+
+  """Earliest date contained in the field startedAt"""
+  minStartedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for note"""
+  percentageEmptyNote: Float
+
+  """Percentage of empty values for people"""
+  percentageEmptyPeople: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for request"""
+  percentageEmptyRequest: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for startedAt"""
+  percentageEmptyStartedAt: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for note"""
+  percentageNotEmptyNote: Float
+
+  """Percentage of non-empty values for people"""
+  percentageNotEmptyPeople: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for request"""
+  percentageNotEmptyRequest: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for startedAt"""
+  percentageNotEmptyStartedAt: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field people"""
+  sumPeople: Float
+
+  """Total number of records in the connection"""
+  totalCount: Int
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+type VenueSearchEdge {
+  cursor: Cursor!
+
+  node: VenueSearch!
+}
+
+"""Una ricerca di sedi sul web per una zona, con ciò che ha trovato."""
+type VenueSearchGroupByConnection {
+  """Average amount contained in the field people"""
+  avgPeople: Float
+
+  """Number of empty values for createdAt"""
+  countEmptyCreatedAt: Int
+
+  """Number of empty values for createdBy"""
+  countEmptyCreatedBy: Int
+
+  """Number of empty values for deletedAt"""
+  countEmptyDeletedAt: Int
+
+  """Number of empty values for id"""
+  countEmptyId: Int
+
+  """Number of empty values for name"""
+  countEmptyName: Int
+
+  """Number of empty values for note"""
+  countEmptyNote: Int
+
+  """Number of empty values for people"""
+  countEmptyPeople: Int
+
+  """Number of empty values for position"""
+  countEmptyPosition: Int
+
+  """Number of empty values for request"""
+  countEmptyRequest: Int
+
+  """Number of empty values for searchVector"""
+  countEmptySearchVector: Int
+
+  """Number of empty values for startedAt"""
+  countEmptyStartedAt: Int
+
+  """Number of empty values for status"""
+  countEmptyStatus: Int
+
+  """Number of empty values for updatedAt"""
+  countEmptyUpdatedAt: Int
+
+  """Number of empty values for updatedBy"""
+  countEmptyUpdatedBy: Int
+
+  """Number of non-empty values for createdAt"""
+  countNotEmptyCreatedAt: Int
+
+  """Number of non-empty values for createdBy"""
+  countNotEmptyCreatedBy: Int
+
+  """Number of non-empty values for deletedAt"""
+  countNotEmptyDeletedAt: Int
+
+  """Number of non-empty values for id"""
+  countNotEmptyId: Int
+
+  """Number of non-empty values for name"""
+  countNotEmptyName: Int
+
+  """Number of non-empty values for note"""
+  countNotEmptyNote: Int
+
+  """Number of non-empty values for people"""
+  countNotEmptyPeople: Int
+
+  """Number of non-empty values for position"""
+  countNotEmptyPosition: Int
+
+  """Number of non-empty values for request"""
+  countNotEmptyRequest: Int
+
+  """Number of non-empty values for searchVector"""
+  countNotEmptySearchVector: Int
+
+  """Number of non-empty values for startedAt"""
+  countNotEmptyStartedAt: Int
+
+  """Number of non-empty values for status"""
+  countNotEmptyStatus: Int
+
+  """Number of non-empty values for updatedAt"""
+  countNotEmptyUpdatedAt: Int
+
+  """Number of non-empty values for updatedBy"""
+  countNotEmptyUpdatedBy: Int
+
+  """Number of unique values for createdAt"""
+  countUniqueValuesCreatedAt: Int
+
+  """Number of unique values for createdBy"""
+  countUniqueValuesCreatedBy: Int
+
+  """Number of unique values for deletedAt"""
+  countUniqueValuesDeletedAt: Int
+
+  """Number of unique values for id"""
+  countUniqueValuesId: Int
+
+  """Number of unique values for name"""
+  countUniqueValuesName: Int
+
+  """Number of unique values for note"""
+  countUniqueValuesNote: Int
+
+  """Number of unique values for people"""
+  countUniqueValuesPeople: Int
+
+  """Number of unique values for position"""
+  countUniqueValuesPosition: Int
+
+  """Number of unique values for request"""
+  countUniqueValuesRequest: Int
+
+  """Number of unique values for searchVector"""
+  countUniqueValuesSearchVector: Int
+
+  """Number of unique values for startedAt"""
+  countUniqueValuesStartedAt: Int
+
+  """Number of unique values for status"""
+  countUniqueValuesStatus: Int
+
+  """Number of unique values for updatedAt"""
+  countUniqueValuesUpdatedAt: Int
+
+  """Number of unique values for updatedBy"""
+  countUniqueValuesUpdatedBy: Int
+
+  edges: [VenueSearchEdge!]!
+
+  groupByDimensionValues: JSON!
+
+  """Latest date contained in the field createdAt"""
+  maxCreatedAt: DateTime
+
+  """Latest date contained in the field deletedAt"""
+  maxDeletedAt: DateTime
+
+  """Maximum amount contained in the field people"""
+  maxPeople: Float
+
+  """Latest date contained in the field startedAt"""
+  maxStartedAt: DateTime
+
+  """Latest date contained in the field updatedAt"""
+  maxUpdatedAt: DateTime
+
+  """Earliest date contained in the field createdAt"""
+  minCreatedAt: DateTime
+
+  """Earliest date contained in the field deletedAt"""
+  minDeletedAt: DateTime
+
+  """Minimum amount contained in the field people"""
+  minPeople: Float
+
+  """Earliest date contained in the field startedAt"""
+  minStartedAt: DateTime
+
+  """Earliest date contained in the field updatedAt"""
+  minUpdatedAt: DateTime
+
+  pageInfo: PageInfo!
+
+  """Percentage of empty values for createdAt"""
+  percentageEmptyCreatedAt: Float
+
+  """Percentage of empty values for createdBy"""
+  percentageEmptyCreatedBy: Float
+
+  """Percentage of empty values for deletedAt"""
+  percentageEmptyDeletedAt: Float
+
+  """Percentage of empty values for id"""
+  percentageEmptyId: Float
+
+  """Percentage of empty values for name"""
+  percentageEmptyName: Float
+
+  """Percentage of empty values for note"""
+  percentageEmptyNote: Float
+
+  """Percentage of empty values for people"""
+  percentageEmptyPeople: Float
+
+  """Percentage of empty values for position"""
+  percentageEmptyPosition: Float
+
+  """Percentage of empty values for request"""
+  percentageEmptyRequest: Float
+
+  """Percentage of empty values for searchVector"""
+  percentageEmptySearchVector: Float
+
+  """Percentage of empty values for startedAt"""
+  percentageEmptyStartedAt: Float
+
+  """Percentage of empty values for status"""
+  percentageEmptyStatus: Float
+
+  """Percentage of empty values for updatedAt"""
+  percentageEmptyUpdatedAt: Float
+
+  """Percentage of empty values for updatedBy"""
+  percentageEmptyUpdatedBy: Float
+
+  """Percentage of non-empty values for createdAt"""
+  percentageNotEmptyCreatedAt: Float
+
+  """Percentage of non-empty values for createdBy"""
+  percentageNotEmptyCreatedBy: Float
+
+  """Percentage of non-empty values for deletedAt"""
+  percentageNotEmptyDeletedAt: Float
+
+  """Percentage of non-empty values for id"""
+  percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for name"""
+  percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for note"""
+  percentageNotEmptyNote: Float
+
+  """Percentage of non-empty values for people"""
+  percentageNotEmptyPeople: Float
+
+  """Percentage of non-empty values for position"""
+  percentageNotEmptyPosition: Float
+
+  """Percentage of non-empty values for request"""
+  percentageNotEmptyRequest: Float
+
+  """Percentage of non-empty values for searchVector"""
+  percentageNotEmptySearchVector: Float
+
+  """Percentage of non-empty values for startedAt"""
+  percentageNotEmptyStartedAt: Float
+
+  """Percentage of non-empty values for status"""
+  percentageNotEmptyStatus: Float
+
+  """Percentage of non-empty values for updatedAt"""
+  percentageNotEmptyUpdatedAt: Float
+
+  """Percentage of non-empty values for updatedBy"""
+  percentageNotEmptyUpdatedBy: Float
+
+  """Sum of amounts contained in the field people"""
+  sumPeople: Float
 
   """Total number of records in the connection"""
   totalCount: Int
@@ -82621,6 +86189,8 @@ type Zone {
 
   """The workspace member who last updated the record"""
   updatedBy: Actor!
+
+  venueSearches(first: Int, last: Int, offset: Int, before: String, after: String, filter: VenueSearchFilterInput, orderBy: [VenueSearchOrderByInput], viewId: UUID): VenueSearchConnection
 }
 
 """Una zona coperta da sedi, fornitori, aziende e persone."""

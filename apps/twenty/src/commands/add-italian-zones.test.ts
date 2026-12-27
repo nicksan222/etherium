@@ -3,7 +3,7 @@ import { expect, test } from 'vite-plus/test';
 import type { ZoneRepository } from '../repositories/zone';
 import { addItalianZones } from './add-italian-zones';
 
-function inMemoryZones(keys: string[] = []): ZoneRepository {
+function inMemoryZones(keys: string[] = []): Pick<ZoneRepository, 'findSourceKeys' | 'create'> {
   return {
     findSourceKeys: async () => keys,
     async create(zones) {
