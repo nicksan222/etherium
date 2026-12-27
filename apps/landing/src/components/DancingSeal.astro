@@ -1,0 +1,53 @@
+---
+/** The symbol of the logo, dancing. It decorates: the name next to it is what gets read. */
+import couple from '@events/design/illustrations/dancing-couple.webp?url';
+import seal from '@events/design/logo/seal.svg?url';
+---
+
+<div class="symbol" aria-hidden="true">
+  <img src={seal} alt="" />
+  <div class="couple" style={`background-image: url(${couple})`}></div>
+</div>
+
+<style>
+  .symbol {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  img,
+  .couple {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    animation: turn 9s linear infinite var(--dance, running);
+  }
+
+  .couple {
+    background-size: 1300% 100%;
+    animation: waltz 1.2s steps(13, jump-none) infinite var(--dance, running);
+  }
+
+  @keyframes turn {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes waltz {
+    to {
+      background-position: 100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img,
+    .couple {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+@font-face {
+  font-family: 'IM Fell Double Pica';
+  src: url('@events/design/fonts/im-fell-double-pica.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('@events/design/fonts/familjen-grotesk.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+:root {
+  --fuchsia: #d5125c;
+  --dark-fuchsia: #b80f4e;
+  --marigold: #f8a917;
+  --celadon: #cfe6c9;
+  --ink: #0c2a33;
+  --display: 'IM Fell Double Pica', Georgia, serif;
+  --text: 'Familjen Grotesk', 'Trebuchet MS', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--fuchsia);
+  color: var(--ink);
+  font-family: var(--text);
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--marigold);
+  color: var(--ink);
+}

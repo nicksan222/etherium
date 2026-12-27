@@ -1,0 +1,225 @@
+---
+import couples from '@events/design/illustrations/waltzing-couples.webp?url';
+import wordmark from '@events/design/logo/wordmark-arched.svg?url';
+
+import DancingSeal from './DancingSeal.astro';
+
+/** Where the form sends the email. Until it is set, the page says that sign-ups are not open. */
+const invitationsUrl: string | undefined = undefined;
+---
+
+<main data-coming-soon data-couples={couples}>
+  <canvas
+    role="img"
+    aria-label="Cerchi di coppie che ballano il valzer, disegnate nel 1893, girano intorno al centro della pagina."
+  ></canvas>
+  <section>
+    <img class="name" src={wordmark} alt="Etherium" />
+    <svg class="tagline" viewBox="0 0 440 440">
+      <path id="rim" d="M 28 220 A 192 192 0 0 0 412 220"></path>
+      <text><textPath href="#rim" startOffset="50%">Feste in stile ottocentesco</textPath></text>
+    </svg>
+    <div class="seal"><DancingSeal /></div>
+    <form method="post" action={invitationsUrl} novalidate>
+      <h1>Presto si balla</h1>
+      <p role="status">Vi scriviamo appena c’è una data.</p>
+      <input
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        aria-label="La vostra email"
+        placeholder="La vostra email"
+      />
+      <button>Invitatemi</button>
+    </form>
+    <div class="welcome" tabindex="-1" hidden>
+      <h1>Ci siete</h1>
+      <p>Scriveremo a <span></span>. Intanto ripassate il valzer.</p>
+    </div>
+  </section>
+  <button class="pause" type="button" hidden>Ferma il giro</button>
+</main>
+
+<script>
+  import './coming-soon';
+</script>
+
+<style>
+  main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+  }
+
+  section {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: max(350px, min(456px, 94vw, 60svh));
+    aspect-ratio: 1;
+    padding-bottom: 48px;
+    container-type: size;
+    border: 5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--celadon);
+    text-align: center;
+  }
+
+  .name,
+  .tagline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .tagline path {
+    fill: none;
+  }
+
+  .tagline text {
+    fill: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-anchor: middle;
+  }
+
+  .seal {
+    flex: none;
+    width: calc(37cqw - 68px);
+    margin-top: 7cqw;
+  }
+
+  form,
+  .welcome {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--dark-fuchsia);
+    font-family: var(--display);
+    font-size: 13.6cqw;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    white-space: nowrap;
+    -webkit-text-stroke: 0.018em;
+  }
+
+  p {
+    min-height: 24px;
+    margin: 1cqw 0 1.4cqw;
+    font-size: 17px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .welcome {
+    outline: none;
+  }
+
+  .welcome h1 {
+    font-size: 18cqw;
+  }
+
+  .welcome p {
+    max-width: 300px;
+    margin: 12px 0 0;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  input,
+  button {
+    box-sizing: border-box;
+    height: 46px;
+    border: 0;
+    border-radius: 23px;
+    font: 700 18px var(--text);
+  }
+
+  input {
+    width: 270px;
+    padding: 0 18px;
+    border: 3px solid var(--ink);
+    background: white;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  input::placeholder {
+    color: #4c6169;
+    opacity: 1;
+  }
+
+  button {
+    width: 170px;
+    background: var(--ink);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.15s ease-out;
+  }
+
+  button:hover {
+    background: var(--dark-fuchsia);
+  }
+
+  button:disabled {
+    cursor: progress;
+  }
+
+  form button {
+    margin-top: 7px;
+  }
+
+  input:focus-visible,
+  button:focus-visible {
+    outline: 4px solid var(--marigold);
+    outline-offset: 2px;
+  }
+
+  .pause {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: auto;
+    height: 44px;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pause {
+      display: none;
+    }
+  }
+</style>
