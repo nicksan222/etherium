@@ -56,6 +56,11 @@ export function readTexts(body: unknown, field: string): string[] | undefined {
   return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : undefined;
 }
 
+/** Only a real `true` is a yes. */
+export function readFlag(body: unknown, field: string): boolean {
+  return readField(body, field) === true;
+}
+
 function readField(body: unknown, field: string): unknown {
   return typeof body === 'object' && body !== null && Object.hasOwn(body, field)
     ? (body as Record<string, unknown>)[field]

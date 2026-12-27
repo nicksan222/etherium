@@ -1,7 +1,7 @@
 import { expect, test } from 'vite-plus/test';
 
 import { DomainError } from '../domain/domain-error';
-import { memberRoute, readText, readTexts, requireId } from './route';
+import { memberRoute, readFlag, readText, readTexts, requireId } from './route';
 
 const id = '11111111-1111-4111-8111-111111111111';
 
@@ -60,4 +60,10 @@ test('reads what the person wrote, and nothing of another type', () => {
   expect(readText({}, 'toString')).toBe('');
   expect(readTexts({ taskIds: ['a', 1, 'b'] }, 'taskIds')).toEqual(['a', 'b']);
   expect(readTexts({}, 'taskIds')).toBeUndefined();
+});
+
+test('only a real true is a yes', () => {
+  expect(readFlag({ isConfirmed: true }, 'isConfirmed')).toBe(true);
+  expect(readFlag({ isConfirmed: 'true' }, 'isConfirmed')).toBe(false);
+  expect(readFlag({}, 'isConfirmed')).toBe(false);
 });

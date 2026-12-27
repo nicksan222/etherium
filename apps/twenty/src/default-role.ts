@@ -21,8 +21,12 @@ export default defineApplicationRole({
       }
     ]
   },
-  // `freeze-offer` stores the document the client receives.
-  permissionFlagUniversalIdentifiers: [SystemPermissionFlag.UPLOAD_FILE],
+  permissionFlagUniversalIdentifiers: [
+    // `freeze-offer` stores the document the client receives.
+    SystemPermissionFlag.UPLOAD_FILE,
+    // `run-venue-search` starts the agent that searches the web.
+    SystemPermissionFlag.AI
+  ],
   canBeAssignedToUsers: false,
   canBeAssignedToApiKeys: false
 });
