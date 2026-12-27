@@ -13,12 +13,17 @@ type Refusal = {
  * Runs a route for the person who called it. A refusal reaches the button as a message to show;
  * anything unexpected stays an error of the function, with its details in the server log only.
  */
-export async function memberRoute<T>(
+export function memberRoute<T>(
   context: { workspaceMemberId: string | null },
   run: (actor: Member) => Promise<T>
 ): Promise<T | Refusal> {
+  return publicRoute(async () => run(requireMember(context)));
+}
+
+/** Runs a route that anyone may call, with the same answers as `memberRoute`. */
+export async function publicRoute<T>(run: () => Promise<T>): Promise<T | Refusal> {
   try {
-    return await run(requireMember(context));
+    return await run();
   } catch (error) {
     if (!(error instanceof DomainError)) throw error;
 

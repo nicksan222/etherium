@@ -3,12 +3,13 @@ type Send = (
   init: { method: 'POST'; body: URLSearchParams }
 ) => Promise<Pick<Response, 'ok'>>;
 
-type Invitation = { email: string; url?: string; send: Send };
+/** `trap` is what the hidden field holds: people leave it empty, robots do not. */
+type Invitation = { email: string; trap: string; url?: string; send: Send };
 
 type Outcome = 'invalid' | 'closed' | 'failed' | 'accepted';
 
 /** Without a `url` nothing can save the email, so the answer is never `accepted`. */
-export async function requestInvitation({ email, url, send }: Invitation): Promise<Outcome> {
+export async function requestInvitation({ email, trap, url, send }: Invitation): Promise<Outcome> {
   const address = email.trim();
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return 'invalid';
@@ -18,7 +19,7 @@ export async function requestInvitation({ email, url, send }: Invitation): Promi
   try {
     const { ok } = await send(url, {
       method: 'POST',
-      body: new URLSearchParams({ email: address })
+      body: new URLSearchParams({ email: address, website: trap })
     });
 
     return ok ? 'accepted' : 'failed';

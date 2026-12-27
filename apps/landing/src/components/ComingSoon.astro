@@ -4,7 +4,10 @@ import wordmark from '@events/design/logo/wordmark-arched.svg?url';
 
 import DancingSeal from './DancingSeal.astro';
 
-/** Where the form sends the email. Until it is set, the page says that sign-ups are not open. */
+/**
+ * Where the form sends the email: `/s/request-invitation` of the Twenty workspace. Until it is set,
+ * the page says that sign-ups are not open.
+ */
 const invitationsUrl: string | undefined = undefined;
 ---
 
@@ -32,6 +35,7 @@ const invitationsUrl: string | undefined = undefined;
         placeholder="La vostra email"
       />
       <button>Invitatemi</button>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     </form>
     <div class="welcome" tabindex="-1" hidden>
       <h1>Ci siete</h1>
@@ -205,6 +209,12 @@ const invitationsUrl: string | undefined = undefined;
   button:focus-visible {
     outline: 4px solid var(--marigold);
     outline-offset: 2px;
+  }
+
+  /* Only robots fill it in: Twenty then saves nothing. */
+  .trap {
+    position: absolute;
+    left: -9999px;
   }
 
   .pause {

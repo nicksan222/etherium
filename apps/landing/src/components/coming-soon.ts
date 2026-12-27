@@ -19,6 +19,8 @@ const form = find('form', HTMLFormElement);
 
 const email = find('input', HTMLInputElement);
 
+const trap = find('.trap', HTMLInputElement);
+
 const submit = find('form button', HTMLButtonElement);
 
 const status = find('[role=status]', HTMLElement);
@@ -67,6 +69,7 @@ form.addEventListener('submit', async (event) => {
   const url = form.getAttribute('action') ?? undefined;
   const outcome = await requestInvitation({
     email: email.value,
+    trap: trap.value,
     url,
     send: (target, init) => fetch(target, init)
   });

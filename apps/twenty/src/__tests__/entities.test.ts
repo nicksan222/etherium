@@ -40,7 +40,7 @@ test('every object is in the menu, inside a folder', async () => {
   const folders = await filesWith('navigation-menu-items', /NavigationMenuItemType\.FOLDER/);
   const inFolder = await filesWith(
     'navigation-menu-items',
-    /parentUniversalIdentifier: \w+_FOLDER_UNIVERSAL_IDENTIFIER/
+    /parentUniversalIdentifier: \w+_FOLDER_UNIVERSAL_IDENTIFIER,\s+type: NavigationMenuItemType\.OBJECT/
   );
 
   expect(folders).not.toEqual([]);
@@ -49,6 +49,17 @@ test('every object is in the menu, inside a folder', async () => {
 
 test('every object in the menu opens a table of its own', async () => {
   const tables = await filesWith('views', /type: 'TABLE',/);
+  const objects = await filesWith('objects', /defineObject/);
 
-  expect(tables).toHaveLength((await filesWith('objects', /defineObject/)).length);
+  // The menu also opens lists of Twenty's own objects, such as the people who signed up.
+  const lists = await filesWith('navigation-menu-items', /NavigationMenuItemType\.VIEW/);
+
+  expect(tables).toHaveLength(objects.length + lists.length);
+  expect(tables).toEqual(expect.arrayContaining(lists));
+});
+
+test('only the sign-up of the public site needs no login', async () => {
+  expect(await filesWith('logic-functions', /isAuthRequired: false/)).toEqual([
+    'request-invitation.ts'
+  ]);
 });

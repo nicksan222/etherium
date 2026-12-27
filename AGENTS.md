@@ -68,7 +68,7 @@ starts with what the rule prevents, allows and rejects.
 | `stable-identifiers`        | UUID v4 literals or constants from `src/constants`, never generated          |
 | `layer-dependencies`        | A domain without outside imports; Twenty clients only in `repositories`      |
 | `domain-purity`             | Time, random values and network results passed into the domain as arguments  |
-| `authenticated-routes`      | `isAuthRequired: true` on every HTTP route                                   |
+| `authenticated-routes`      | `isAuthRequired: true` on every HTTP route but the public sign-up            |
 | `no-double-assertion`       | No `x as unknown as Y`                                                       |
 | `no-deep-relative-imports`  | `src/…`, `#landing/…` or `#tooling/…` instead of `../../`                    |
 | `preserve-error-cause`      | The caught error as `cause` of the new one                                   |
@@ -130,6 +130,13 @@ workspace needs two things, set in Twenty by an administrator:
 
 The threshold in `src/domain/venue-rating.ts` is the vendor's example. Before trusting `Molto adatta`,
 compare it with at least 60 venues rated by hand, and do it again when the pinned model changes.
+
+## Sign-ups from the public site
+
+The form of the landing posts to `/s/request-invitation`, the only route without a login. It saves a
+person with the date of the request, once per address, and they appear in Twenty under Contatti,
+Iscritti dal sito. To open the sign-ups, set `invitationsUrl` in `ComingSoon.astro` to the address of
+that route in the workspace, after the page has a privacy notice.
 
 ## Before the first repository for our own objects
 

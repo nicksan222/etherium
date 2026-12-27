@@ -31829,6 +31829,11 @@ input PersonCreateInput {
   """ID"""
   id: ID
 
+  """
+  Quando ha lasciato la sua email sul sito. Svuotalo se non vuole più inviti
+  """
+  invitationRequestedAt: DateTime
+
   """Contact's job title"""
   jobTitle: String
 
@@ -31890,6 +31895,11 @@ input PersonFilterInput {
   """ID"""
   id: UUIDFilter
 
+  """
+  Quando ha lasciato la sua email sul sito. Svuotalo se non vuole più inviti
+  """
+  invitationRequestedAt: DateTimeFilter
+
   """Contact's job title"""
   jobTitle: StringFilter
 
@@ -31932,6 +31942,11 @@ input PersonGroupByInput {
 
   """Contact's Emails"""
   emails: EmailsGroupByInput
+
+  """
+  Quando ha lasciato la sua email sul sito. Svuotalo se non vuole più inviti
+  """
+  invitationRequestedAt: GroupByDateGranularityInput
 
   """Contact's job title"""
   jobTitle: Boolean
@@ -31980,6 +31995,11 @@ input PersonOrderByInput {
 
   """ID"""
   id: OrderByDirection
+
+  """
+  Quando ha lasciato la sua email sul sito. Svuotalo se non vuole più inviti
+  """
+  invitationRequestedAt: OrderByDirection
 
   """Contact's job title"""
   jobTitle: OrderByDirection
@@ -32035,6 +32055,9 @@ input PersonOrderByWithGroupByAggregateInput {
   """Number of empty values for id"""
   countEmptyId: OrderByDirection
 
+  """Number of empty values for invitationRequestedAt"""
+  countEmptyInvitationRequestedAt: OrderByDirection
+
   """Number of empty values for jobTitle"""
   countEmptyJobTitle: OrderByDirection
 
@@ -32079,6 +32102,9 @@ input PersonOrderByWithGroupByAggregateInput {
 
   """Number of non-empty values for id"""
   countNotEmptyId: OrderByDirection
+
+  """Number of non-empty values for invitationRequestedAt"""
+  countNotEmptyInvitationRequestedAt: OrderByDirection
 
   """Number of non-empty values for jobTitle"""
   countNotEmptyJobTitle: OrderByDirection
@@ -32125,6 +32151,9 @@ input PersonOrderByWithGroupByAggregateInput {
   """Number of unique values for id"""
   countUniqueValuesId: OrderByDirection
 
+  """Number of unique values for invitationRequestedAt"""
+  countUniqueValuesInvitationRequestedAt: OrderByDirection
+
   """Number of unique values for jobTitle"""
   countUniqueValuesJobTitle: OrderByDirection
 
@@ -32155,6 +32184,9 @@ input PersonOrderByWithGroupByAggregateInput {
   """Latest date contained in the field deletedAt"""
   maxDeletedAt: OrderByDirection
 
+  """Latest date contained in the field invitationRequestedAt"""
+  maxInvitationRequestedAt: OrderByDirection
+
   """Latest date contained in the field updatedAt"""
   maxUpdatedAt: OrderByDirection
 
@@ -32163,6 +32195,9 @@ input PersonOrderByWithGroupByAggregateInput {
 
   """Earliest date contained in the field deletedAt"""
   minDeletedAt: OrderByDirection
+
+  """Earliest date contained in the field invitationRequestedAt"""
+  minInvitationRequestedAt: OrderByDirection
 
   """Earliest date contained in the field updatedAt"""
   minUpdatedAt: OrderByDirection
@@ -32187,6 +32222,9 @@ input PersonOrderByWithGroupByAggregateInput {
 
   """Percentage of empty values for id"""
   percentageEmptyId: OrderByDirection
+
+  """Percentage of empty values for invitationRequestedAt"""
+  percentageEmptyInvitationRequestedAt: OrderByDirection
 
   """Percentage of empty values for jobTitle"""
   percentageEmptyJobTitle: OrderByDirection
@@ -32232,6 +32270,9 @@ input PersonOrderByWithGroupByAggregateInput {
 
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: OrderByDirection
+
+  """Percentage of non-empty values for invitationRequestedAt"""
+  percentageNotEmptyInvitationRequestedAt: OrderByDirection
 
   """Percentage of non-empty values for jobTitle"""
   percentageNotEmptyJobTitle: OrderByDirection
@@ -32292,6 +32333,11 @@ input PersonOrderByWithGroupByInput {
 
   """ID"""
   id: OrderByDirection
+
+  """
+  Quando ha lasciato la sua email sul sito. Svuotalo se non vuole più inviti
+  """
+  invitationRequestedAt: OrderByDateGranularityInput
 
   """Contact's job title"""
   jobTitle: OrderByDirection
@@ -32357,6 +32403,11 @@ input PersonUpdateInput {
 
   """ID"""
   id: ID
+
+  """
+  Quando ha lasciato la sua email sul sito. Svuotalo se non vuole più inviti
+  """
+  invitationRequestedAt: DateTime
 
   """Contact's job title"""
   jobTitle: String
@@ -74931,6 +74982,11 @@ type Person {
 
   interactions(first: Int, last: Int, offset: Int, before: String, after: String, filter: InteractionFilterInput, orderBy: [InteractionOrderByInput], viewId: UUID): InteractionConnection
 
+  """
+  Quando ha lasciato la sua email sul sito. Svuotalo se non vuole più inviti
+  """
+  invitationRequestedAt: DateTime
+
   """Contact's job title"""
   jobTitle: String
 
@@ -75007,6 +75063,9 @@ type PersonConnection {
   """Number of empty values for id"""
   countEmptyId: Int
 
+  """Number of empty values for invitationRequestedAt"""
+  countEmptyInvitationRequestedAt: Int
+
   """Number of empty values for jobTitle"""
   countEmptyJobTitle: Int
 
@@ -75051,6 +75110,9 @@ type PersonConnection {
 
   """Number of non-empty values for id"""
   countNotEmptyId: Int
+
+  """Number of non-empty values for invitationRequestedAt"""
+  countNotEmptyInvitationRequestedAt: Int
 
   """Number of non-empty values for jobTitle"""
   countNotEmptyJobTitle: Int
@@ -75097,6 +75159,9 @@ type PersonConnection {
   """Number of unique values for id"""
   countUniqueValuesId: Int
 
+  """Number of unique values for invitationRequestedAt"""
+  countUniqueValuesInvitationRequestedAt: Int
+
   """Number of unique values for jobTitle"""
   countUniqueValuesJobTitle: Int
 
@@ -75129,6 +75194,9 @@ type PersonConnection {
   """Latest date contained in the field deletedAt"""
   maxDeletedAt: DateTime
 
+  """Latest date contained in the field invitationRequestedAt"""
+  maxInvitationRequestedAt: DateTime
+
   """Latest date contained in the field updatedAt"""
   maxUpdatedAt: DateTime
 
@@ -75137,6 +75205,9 @@ type PersonConnection {
 
   """Earliest date contained in the field deletedAt"""
   minDeletedAt: DateTime
+
+  """Earliest date contained in the field invitationRequestedAt"""
+  minInvitationRequestedAt: DateTime
 
   """Earliest date contained in the field updatedAt"""
   minUpdatedAt: DateTime
@@ -75163,6 +75234,9 @@ type PersonConnection {
 
   """Percentage of empty values for id"""
   percentageEmptyId: Float
+
+  """Percentage of empty values for invitationRequestedAt"""
+  percentageEmptyInvitationRequestedAt: Float
 
   """Percentage of empty values for jobTitle"""
   percentageEmptyJobTitle: Float
@@ -75208,6 +75282,9 @@ type PersonConnection {
 
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for invitationRequestedAt"""
+  percentageNotEmptyInvitationRequestedAt: Float
 
   """Percentage of non-empty values for jobTitle"""
   percentageNotEmptyJobTitle: Float
@@ -75267,6 +75344,9 @@ type PersonGroupByConnection {
   """Number of empty values for id"""
   countEmptyId: Int
 
+  """Number of empty values for invitationRequestedAt"""
+  countEmptyInvitationRequestedAt: Int
+
   """Number of empty values for jobTitle"""
   countEmptyJobTitle: Int
 
@@ -75311,6 +75391,9 @@ type PersonGroupByConnection {
 
   """Number of non-empty values for id"""
   countNotEmptyId: Int
+
+  """Number of non-empty values for invitationRequestedAt"""
+  countNotEmptyInvitationRequestedAt: Int
 
   """Number of non-empty values for jobTitle"""
   countNotEmptyJobTitle: Int
@@ -75357,6 +75440,9 @@ type PersonGroupByConnection {
   """Number of unique values for id"""
   countUniqueValuesId: Int
 
+  """Number of unique values for invitationRequestedAt"""
+  countUniqueValuesInvitationRequestedAt: Int
+
   """Number of unique values for jobTitle"""
   countUniqueValuesJobTitle: Int
 
@@ -75391,6 +75477,9 @@ type PersonGroupByConnection {
   """Latest date contained in the field deletedAt"""
   maxDeletedAt: DateTime
 
+  """Latest date contained in the field invitationRequestedAt"""
+  maxInvitationRequestedAt: DateTime
+
   """Latest date contained in the field updatedAt"""
   maxUpdatedAt: DateTime
 
@@ -75399,6 +75488,9 @@ type PersonGroupByConnection {
 
   """Earliest date contained in the field deletedAt"""
   minDeletedAt: DateTime
+
+  """Earliest date contained in the field invitationRequestedAt"""
+  minInvitationRequestedAt: DateTime
 
   """Earliest date contained in the field updatedAt"""
   minUpdatedAt: DateTime
@@ -75425,6 +75517,9 @@ type PersonGroupByConnection {
 
   """Percentage of empty values for id"""
   percentageEmptyId: Float
+
+  """Percentage of empty values for invitationRequestedAt"""
+  percentageEmptyInvitationRequestedAt: Float
 
   """Percentage of empty values for jobTitle"""
   percentageEmptyJobTitle: Float
@@ -75470,6 +75565,9 @@ type PersonGroupByConnection {
 
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
+
+  """Percentage of non-empty values for invitationRequestedAt"""
+  percentageNotEmptyInvitationRequestedAt: Float
 
   """Percentage of non-empty values for jobTitle"""
   percentageNotEmptyJobTitle: Float
