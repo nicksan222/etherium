@@ -54,7 +54,7 @@ test('an erased person is gone, and gone again after a backup brings them back',
 
   expect(
     await callRoute('erase-person', { recordId: personId }, await signIn('tim'))
-  ).toMatchObject({ status: 200, body: { remaining: { length: 4 } } });
+  ).toMatchObject({ status: 200, body: { remaining: { length: 5 } } });
   expect(await isKnown(personId)).toBe(false);
 
   const { opportunities } = await client.query({

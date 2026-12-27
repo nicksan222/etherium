@@ -1,6 +1,6 @@
 /**
- * Fills a development server with invented data: two templates, a venue and a wedding offer ready
- * for approval. Run `bun apps/twenty/scripts/seed-demo.ts` with `TWENTY_API_URL` and
+ * Fills a development server with invented data: two templates, a venue with the caterer of a
+ * past event, and a wedding offer ready for approval. Run `bun apps/twenty/scripts/seed-demo.ts` with `TWENTY_API_URL` and
  * `TWENTY_API_KEY` of the server; it refuses any server that is not on this machine.
  */
 import { CoreApiClient } from 'twenty-client-sdk/core';
@@ -90,8 +90,17 @@ async function createTemplate(
 }
 
 async function createVenue(client: CoreApiClient) {
+  const { createZone: zone } = await client.mutation({
+    createZone: { __args: { data: { name: 'Lago di Como (esempio)' } }, id: true }
+  });
+  const zoneId = zone!.id;
   const { createVenue: venue } = await client.mutation({
-    createVenue: { __args: { data: { name: 'Villa dei Tigli (esempio)' } }, id: true }
+    createVenue: {
+      __args: {
+        data: { name: 'Villa dei Tigli (esempio)', zoneId, contactStatus: 'INTERESTED' }
+      },
+      id: true
+    }
   });
   const venueId = venue!.id;
   const { createVenueSpaces: spaces } = await client.mutation({
@@ -119,7 +128,80 @@ async function createVenue(client: CoreApiClient) {
     }
   });
 
+  await createPastDinner(client, { venueId, zoneId });
+
   return { venueId, spaceIds };
+}
+
+/** A dinner that already took place, with who cooked it and how it went. */
+async function createPastDinner(
+  client: CoreApiClient,
+  { venueId, zoneId }: { venueId: string; zoneId: string }
+) {
+  const { createServiceCategory: category } = await client.mutation({
+    createServiceCategory: { __args: { data: { name: 'Catering cena (esempio)' } }, id: true }
+  });
+  const { createSupplier: supplier, createEventProject: event } = await client.mutation({
+    createSupplier: {
+      __args: {
+        data: {
+          name: 'Cucina Bini (esempio)',
+          categoryId: category!.id,
+          zoneId,
+          contactStatus: 'INTERESTED'
+        }
+      },
+      id: true
+    },
+    createEventProject: {
+      __args: {
+        data: { name: 'Cena sociale (esempio)', eventDate: '2026-09-12', status: 'COMPLETED' }
+      },
+      id: true
+    }
+  });
+  const dinner = {
+    eventProjectId: event!.id,
+    status: 'CONFIRMED' as const,
+    startsOn: '2026-09-12',
+    endsOn: '2026-09-12'
+  };
+
+  const { createEventRequests: requests } = await client.mutation({
+    createEventRequests: {
+      __args: {
+        data: [
+          { ...dinner, name: 'Villa per la cena', venueId },
+          {
+            ...dinner,
+            name: 'Catering della cena',
+            supplierId: supplier!.id,
+            hostVenueId: venueId,
+            rating: 'RATING_4',
+            wentWell: 'Puntuali e cortesi.',
+            toImprove: 'Servire il primo più caldo.'
+          }
+        ]
+      },
+      id: true
+    }
+  });
+
+  await client.mutation({
+    createInteraction: {
+      __args: {
+        data: {
+          name: 'Conferma della villa',
+          eventRequestId: requests![0]!.id,
+          happenedAt: '2026-06-01T09:00:00Z',
+          channel: 'PHONE',
+          direction: 'INBOUND',
+          outcome: 'POSITIVE'
+        }
+      },
+      id: true
+    }
+  });
 }
 
 /** 95 guests at 82.50 euros and a fixed setup: net 9,037.50, VAT 1,047.75, gross 10,085.25. */

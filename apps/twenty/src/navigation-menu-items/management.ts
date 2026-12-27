@@ -5,6 +5,6 @@ export default defineNavigationMenuItem({
   universalIdentifier: MANAGEMENT_FOLDER_UNIVERSAL_IDENTIFIER,
   name: 'Gestione',
   icon: 'IconFolder',
-  position: 4,
+  position: 7,
   type: NavigationMenuItemType.FOLDER
 });
