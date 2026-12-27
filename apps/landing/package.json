@@ -12,6 +12,7 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro dev"
   },
   "dependencies": {
+    "@events/design": "workspace:*",
     "astro": "7.5.3"
   },
   "devDependencies": {

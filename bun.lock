@@ -17,12 +17,16 @@
     "apps/landing": {
       "name": "@events/landing",
       "dependencies": {
+        "@events/design": "workspace:*",
         "astro": "7.5.3",
       },
       "devDependencies": {
         "@astrojs/check": "0.9.12",
         "typescript": "5.9.3",
       },
+    },
+    "design": {
+      "name": "@events/design",
     },
     "tooling": {
       "name": "@events/tooling",
@@ -155,6 +159,8 @@
     "@eslint/object-schema": ["@eslint/object-schema@3.0.5", "", {}, "sha512-vqTaUEgxzm+YDSdElad6PiRoX4t8VGDjCtt05zn4nU810UIx/uNEV7/lZJ6KwFThKZOzOxzXy48da+No7HZaMw=="],
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
+
+    "@events/design": ["@events/design@workspace:design"],
 
     "@events/landing": ["@events/landing@workspace:apps/landing"],
 

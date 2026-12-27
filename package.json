@@ -4,6 +4,7 @@
   "license": "UNLICENSED",
   "workspaces": [
     "apps/landing",
+    "design",
     "packages/*",
     "tooling"
   ],

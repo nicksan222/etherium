@@ -8,6 +8,7 @@ through `bun run check` at the root, on your machine and in CI.
 | -------------- | ---------------------------------------------------------------- | ------------------------------ |
 | `apps/twenty`  | Twenty app: entities, commands and domain                        | Yarn, from its own `yarn.lock` |
 | `apps/landing` | Public site in Astro: static, no secrets and no access to Twenty | Bun, as a root workspace       |
+| `design`       | Logos, fonts and illustrations; the landing imports them         | Bun, as a root workspace       |
 | `packages/*`   | Code both apps use                                               | Bun, as a root workspace       |
 | `tooling`      | Lint rules, architecture checks, scripts                         | Bun, as a root workspace       |
 
@@ -26,6 +27,7 @@ fails with `yarn.lock not found`. So `apps/twenty` is a separate project, and
 - Code both apps need goes in `packages/<name>`, created with its first real use. The landing
   imports it as a workspace, the Twenty app through `paths` in its `tsconfig.json`.
 - The apps never import each other.
+- Logos, fonts and images live only in `design`. The landing imports them as `@events/design/…`.
 
 ## Golden rules
 
