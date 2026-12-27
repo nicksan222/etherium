@@ -101,6 +101,20 @@ prints the line, so only the reason is left to write:
 Deletes fieldMetadata rentalItem.price: replaced by the price list.
 ```
 
+## Deploying to Twenty Cloud
+
+`.github/workflows/deploy.yml` runs `twenty app apply` on the workspace each time CI passes on
+`main`. The version in `package.json` does not have to change. It needs, in the GitHub settings of
+the repository under Secrets and variables, Actions:
+
+| Kind     | Name                    | Value                                               |
+| -------- | ----------------------- | --------------------------------------------------- |
+| Secret   | `TWENTY_DEPLOY_API_KEY` | An API key of the workspace with the Admin role     |
+| Variable | `TWENTY_DEPLOY_URL`     | Its address, such as `https://your-name.twenty.com` |
+
+Add the variable last: until it exists, nothing is deployed. Run the workflow by hand for the first
+deploy, and after a Dependabot update that merged by itself. Deploys fail once the key expires.
+
 ## Before the first repository for our own objects
 
 `twenty-client-sdk/core` is installed knowing only Twenty's standard objects. The CLI regenerates it
