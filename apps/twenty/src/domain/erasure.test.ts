@@ -90,6 +90,7 @@ test('names the copies that only people can deal with', () => {
     expect.stringContaining('casella email'),
     expect.stringContaining('backup'),
     expect.stringContaining('documenti'),
-    expect.stringContaining('titoli')
+    expect.stringContaining('titoli'),
+    expect.stringContaining('interazioni')
   ]);
 });

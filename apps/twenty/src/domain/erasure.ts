@@ -8,7 +8,8 @@ export const remainingCopies: readonly string[] = [
   'Le email nella casella email collegata e quelle già importate in Twenty: vanno eliminate a mano.',
   'I backup, fino alla loro scadenza.',
   'Le richieste di approvazione e i documenti già inviati, con il destinatario e il nome di chi ha accettato.',
-  'I nomi nei titoli di trattative, offerte ed eventi, nelle note e nelle attività.'
+  'I nomi nei titoli di trattative, offerte ed eventi, nelle note e nelle attività.',
+  'I nomi e gli indirizzi nelle sedi, nei fornitori, nelle richieste e nelle interazioni.'
 ];
 
 /** Picks the two fields by name, so nothing else about the person reaches the register. */

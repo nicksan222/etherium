@@ -1,9 +1,12 @@
 import {
+  VENUE_CONTACT_STATUS_FIELD_UNIVERSAL_IDENTIFIER,
   VENUE_LOCATION_FIELD_UNIVERSAL_IDENTIFIER,
   VENUE_MANAGER_COMPANY_FIELD_UNIVERSAL_IDENTIFIER,
+  VENUE_MANAGER_PERSON_FIELD_UNIVERSAL_IDENTIFIER,
   VENUE_NAME_FIELD_UNIVERSAL_IDENTIFIER,
   VENUE_UNIVERSAL_IDENTIFIER,
-  VENUE_VERIFIED_AT_FIELD_UNIVERSAL_IDENTIFIER
+  VENUE_VERIFIED_AT_FIELD_UNIVERSAL_IDENTIFIER,
+  VENUE_ZONE_FIELD_UNIVERSAL_IDENTIFIER
 } from 'src/constants/venue';
 import { defineView } from 'twenty-sdk/define';
 
@@ -40,6 +43,27 @@ export default defineView({
       universalIdentifier: 'e2c10412-446a-4455-a5c0-7f05e5b4aa89',
       fieldMetadataUniversalIdentifier: VENUE_VERIFIED_AT_FIELD_UNIVERSAL_IDENTIFIER,
       position: 3,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: 'e8b0f265-02cc-4fde-acba-a6779f9c2dea',
+      fieldMetadataUniversalIdentifier: VENUE_CONTACT_STATUS_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 4,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: 'b70f3780-1530-47d2-80d6-f20ce5ecef0a',
+      fieldMetadataUniversalIdentifier: VENUE_ZONE_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 5,
+      isVisible: true,
+      size: 160
+    },
+    {
+      universalIdentifier: '862ef575-0486-4ca6-9baa-a534caa9440c',
+      fieldMetadataUniversalIdentifier: VENUE_MANAGER_PERSON_FIELD_UNIVERSAL_IDENTIFIER,
+      position: 6,
       isVisible: true,
       size: 160
     }

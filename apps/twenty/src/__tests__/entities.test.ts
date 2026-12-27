@@ -44,5 +44,11 @@ test('the menu keeps daily work in front and the rest in the management folder',
   );
 
   expect(folder).toEqual(['management.ts']);
-  expect(inFolder.toSorted()).toEqual(['action-log.ts', 'approval.ts', 'event-template.ts']);
+  expect(inFolder.toSorted()).toEqual([
+    'action-log.ts',
+    'approval.ts',
+    'event-template.ts',
+    'service-category.ts',
+    'zone.ts'
+  ]);
 });
