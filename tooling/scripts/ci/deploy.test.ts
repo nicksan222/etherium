@@ -43,6 +43,9 @@ test('never cancels a deploy halfway and can only read the repository', () => {
   expect(workflow.permissions).toEqual({ contents: 'read' });
 });
 
-test('applies the app with the command CI tests', () => {
-  expect(deploy.steps.at(-1)?.run).toBe('twenty app apply --create --yes');
+test('applies the app with the command CI tests, then adds the missing zones', () => {
+  expect(deploy.steps.slice(-2).map(({ run }) => run)).toEqual([
+    'twenty app apply --create --yes',
+    'bun scripts/add-italian-zones.ts'
+  ]);
 });

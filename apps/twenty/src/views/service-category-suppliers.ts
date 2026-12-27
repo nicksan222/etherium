@@ -6,7 +6,7 @@ import {
   SUPPLIER_NAME_FIELD_UNIVERSAL_IDENTIFIER,
   SUPPLIER_PERSON_FIELD_UNIVERSAL_IDENTIFIER,
   SUPPLIER_UNIVERSAL_IDENTIFIER,
-  SUPPLIER_ZONE_FIELD_UNIVERSAL_IDENTIFIER
+  SUPPLIER_ZONES_FIELD_UNIVERSAL_IDENTIFIER
 } from 'src/constants/supplier';
 import { defineView } from 'twenty-sdk/define';
 
@@ -33,8 +33,8 @@ export default defineView({
       size: 150
     },
     {
-      universalIdentifier: '5fa4b290-c616-4bae-8c93-01edb2822cfd',
-      fieldMetadataUniversalIdentifier: SUPPLIER_ZONE_FIELD_UNIVERSAL_IDENTIFIER,
+      universalIdentifier: 'e5ffdc03-fd3b-4bc8-9dcf-e4b8dce1e097',
+      fieldMetadataUniversalIdentifier: SUPPLIER_ZONES_FIELD_UNIVERSAL_IDENTIFIER,
       position: 2,
       isVisible: true,
       size: 150

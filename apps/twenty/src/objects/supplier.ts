@@ -14,13 +14,8 @@ import {
   SUPPLIER_SOURCE_KEY_FIELD_UNIVERSAL_IDENTIFIER,
   SUPPLIER_SOURCE_URL_FIELD_UNIVERSAL_IDENTIFIER,
   SUPPLIER_TERMS_FIELD_UNIVERSAL_IDENTIFIER,
-  SUPPLIER_UNIVERSAL_IDENTIFIER,
-  SUPPLIER_ZONE_FIELD_UNIVERSAL_IDENTIFIER
+  SUPPLIER_UNIVERSAL_IDENTIFIER
 } from 'src/constants/supplier';
-import {
-  ZONE_SUPPLIERS_FIELD_UNIVERSAL_IDENTIFIER,
-  ZONE_UNIVERSAL_IDENTIFIER
-} from 'src/constants/zone';
 import {
   defineObject,
   FieldType,
@@ -89,21 +84,6 @@ export default defineObject({
         relationType: RelationType.MANY_TO_ONE,
         onDelete: OnDeleteAction.SET_NULL,
         joinColumnName: 'personId'
-      }
-    },
-    {
-      universalIdentifier: SUPPLIER_ZONE_FIELD_UNIVERSAL_IDENTIFIER,
-      type: FieldType.RELATION,
-      name: 'zone',
-      label: 'Zona',
-      description: 'Vuota se lavora ovunque',
-      icon: 'IconMapPin',
-      relationTargetObjectMetadataUniversalIdentifier: ZONE_UNIVERSAL_IDENTIFIER,
-      relationTargetFieldMetadataUniversalIdentifier: ZONE_SUPPLIERS_FIELD_UNIVERSAL_IDENTIFIER,
-      universalSettings: {
-        relationType: RelationType.MANY_TO_ONE,
-        onDelete: OnDeleteAction.SET_NULL,
-        joinColumnName: 'zoneId'
       }
     },
     {

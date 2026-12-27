@@ -96,9 +96,7 @@ async function createVenue(client: CoreApiClient) {
   const zoneId = zone!.id;
   const { createVenue: venue } = await client.mutation({
     createVenue: {
-      __args: {
-        data: { name: 'Villa dei Tigli (esempio)', zoneId, contactStatus: 'INTERESTED' }
-      },
+      __args: { data: { name: 'Villa dei Tigli (esempio)', contactStatus: 'INTERESTED' } },
       id: true
     }
   });
@@ -147,7 +145,6 @@ async function createPastDinner(
         data: {
           name: 'Cucina Bini (esempio)',
           categoryId: category!.id,
-          zoneId,
           contactStatus: 'INTERESTED'
         }
       },
@@ -160,6 +157,19 @@ async function createPastDinner(
       id: true
     }
   });
+
+  await client.mutation({
+    createZoneCoverages: {
+      __args: {
+        data: [
+          { zoneId, venueId },
+          { zoneId, supplierId: supplier!.id }
+        ]
+      },
+      id: true
+    }
+  });
+
   const dinner = {
     eventProjectId: event!.id,
     status: 'CONFIRMED' as const,

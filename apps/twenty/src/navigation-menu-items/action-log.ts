@@ -6,7 +6,7 @@ export default defineNavigationMenuItem({
   universalIdentifier: 'c91e4d18-bc9d-4cb0-ab58-503c68bf5c0e',
   name: 'Registro azioni',
   icon: 'IconListCheck',
-  position: 2,
+  position: 1,
   parentUniversalIdentifier: MANAGEMENT_FOLDER_UNIVERSAL_IDENTIFIER,
   type: NavigationMenuItemType.OBJECT,
   targetObjectUniversalIdentifier: ACTION_LOG_UNIVERSAL_IDENTIFIER
