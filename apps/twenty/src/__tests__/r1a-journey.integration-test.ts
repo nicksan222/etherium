@@ -69,7 +69,7 @@ const readEvent = async (id: string) =>
                     }
                   }
                 }
-                tasks {
+                tasks(orderBy: [{ title: AscNullsLast }]) {
                   edges {
                     node {
                       title
@@ -80,7 +80,7 @@ const readEvent = async (id: string) =>
                     }
                   }
                 }
-                budgetLines {
+                budgetLines(orderBy: [{ name: AscNullsLast }]) {
                   edges {
                     node {
                       name
