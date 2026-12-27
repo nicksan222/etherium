@@ -28,7 +28,9 @@ test('reads what the search found', () => {
       address: 'Via Prova 1',
       description: 'Villa con giardino.',
       sourceUrl: 'https://villa.test/',
-      capacity: { people: 180, sourceUrl: 'https://villa.test/sale' }
+      capacity: { people: 180, sourceUrl: 'https://villa.test/sale' },
+      zoneKey: null,
+      contacts: null
     }
   ]);
   expect(parse()).toEqual([]);
@@ -69,6 +71,33 @@ test('leaves out a capacity without its page, or that is no number of people', (
   expect(capacityOf({ capacity: '180' })).toBeNull();
 });
 
+test('estimates one of our zones, or none', () => {
+  const zoneOf = (changes: object) => parse({ ...villa, ...changes })[0]?.zoneKey;
+
+  expect(zoneOf({ province: 'bg', area: 'E' })).toBe('IT-BG-E');
+  expect(zoneOf({ province: 'BG', area: 'centro' })).toBeNull();
+  expect(zoneOf({ province: 'XX', area: 'E' })).toBeNull();
+  expect(zoneOf({})).toBeNull();
+});
+
+test('keeps contacts with the page they come from', () => {
+  const contactsOf = (changes: object) => parse({ ...villa, ...changes })[0]?.contacts;
+  const page = 'https://villa.test/contatti';
+
+  expect(contactsOf({ email: 'Info@villa.test', phone: '', contactSourceUrl: page })).toEqual({
+    email: 'info@villa.test',
+    phone: '',
+    sourceUrl: page
+  });
+  expect(contactsOf({ phone: '+39 035 123456', contactSourceUrl: page })).toEqual({
+    email: '',
+    phone: '035123456',
+    sourceUrl: page
+  });
+  expect(contactsOf({ email: 'info@villa.test' })).toBeNull();
+  expect(contactsOf({ contactSourceUrl: page })).toBeNull();
+});
+
 test('shows missing details as missing', () => {
   expect(parse({ name: 'Villa', sourceUrl: villa.sourceUrl })).toEqual([
     {
@@ -77,7 +106,9 @@ test('shows missing details as missing', () => {
       address: '',
       description: '',
       sourceUrl: villa.sourceUrl,
-      capacity: null
+      capacity: null,
+      zoneKey: null,
+      contacts: null
     }
   ]);
 });

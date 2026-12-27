@@ -1,3 +1,4 @@
+import { saysEmail, saysPhone } from './venue-contacts';
 import { plainText } from './venue-recognition';
 import type { FoundVenue } from './venue-search';
 
@@ -15,12 +16,9 @@ const readableLength = 200;
 
 /**
  * Compares what the search says with the pages it names, because a model can invent both. A venue
- * its own page does not name is dropped, and so is a capacity its page does not say.
+ * its own page does not name is dropped, and so are a capacity and contacts no page says.
  */
-export function checkSources(
-  venue: FoundVenue,
-  pageAt: (url: string) => WebPage
-): CheckedVenue | undefined {
+export function checkSources(venue: FoundVenue, pageAt: PageAt): CheckedVenue | undefined {
   const page = pageAt(venue.sourceUrl);
 
   if (page.status === 'MISSING') return undefined;
@@ -29,12 +27,36 @@ export function checkSources(
 
   if (isReadable && !namesVenue(page.text, venue.name)) return undefined;
 
-  const { capacity } = venue;
-  const capacityPage = capacity && pageAt(capacity.sourceUrl);
-  const isStated =
-    capacityPage?.status === 'OPENED' && saysNumber(capacityPage.text, capacity!.people);
+  return {
+    ...venue,
+    capacity: checkCapacity(venue.capacity, pageAt),
+    contacts: checkContacts(venue.contacts, pageAt),
+    isSourceChecked: isReadable
+  };
+}
 
-  return { ...venue, capacity: isStated ? capacity : null, isSourceChecked: isReadable };
+type PageAt = (url: string) => WebPage;
+
+const textAt = (url: string, pageAt: PageAt) => {
+  const page = pageAt(url);
+
+  return page.status === 'OPENED' ? page.text : '';
+};
+
+function checkCapacity(capacity: FoundVenue['capacity'], pageAt: PageAt): FoundVenue['capacity'] {
+  return capacity && saysNumber(textAt(capacity.sourceUrl, pageAt), capacity.people)
+    ? capacity
+    : null;
+}
+
+function checkContacts(contacts: FoundVenue['contacts'], pageAt: PageAt): FoundVenue['contacts'] {
+  if (!contacts) return null;
+
+  const text = textAt(contacts.sourceUrl, pageAt);
+  const email = saysEmail(text, contacts.email) ? contacts.email : '';
+  const phone = saysPhone(text, contacts.phone) ? contacts.phone : '';
+
+  return email || phone ? { ...contacts, email, phone } : null;
 }
 
 const canBeRead = (page: WebPage): page is Extract<WebPage, { status: 'OPENED' }> =>
@@ -73,13 +95,17 @@ const entities: Record<string, string> = {
 
 /** The words a person reads on a page. It is only searched for a name, never shown. */
 export function readPage(html: string): string {
-  return html
-    .replaceAll(/<!--[\s\S]*?-->|<(script|style|noscript)\b[\s\S]*?<\/\1\s*>/gi, ' ')
-    .replaceAll(/<meta\b[^>]*?\bcontent="([^"]*)"[^>]*>/gi, ' $1 ')
-    .replaceAll(/<[^>]*>/g, ' ')
-    .replaceAll(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, decodeEntity)
-    .replaceAll(/\s+/g, ' ')
-    .trim();
+  return (
+    html
+      .replaceAll(/<!--[\s\S]*?-->|<(script|style|noscript)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+      .replaceAll(/<meta\b[^>]*?\bcontent="([^"]*)"[^>]*>/gi, ' $1 ')
+      // Contacts are often only in the link.
+      .replaceAll(/<a\b[^>]*?\bhref=["'](?:mailto|tel):([^"'?]*)[^>]*>/gi, ' $1 ')
+      .replaceAll(/<[^>]*>/g, ' ')
+      .replaceAll(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, decodeEntity)
+      .replaceAll(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 function decodeEntity(entity: string, decimal?: string, hexadecimal?: string, name?: string) {

@@ -10,7 +10,9 @@ const villa: FoundVenue = {
   address: '',
   description: '',
   sourceUrl: 'https://villa.test/',
-  capacity: { people: 1200, sourceUrl: 'https://villa.test/sale' }
+  capacity: { people: 1200, sourceUrl: 'https://villa.test/sale' },
+  zoneKey: null,
+  contacts: null
 };
 
 const padding = 'Un luogo per ricevimenti immerso nel verde. '.repeat(6);
@@ -53,6 +55,32 @@ test('leaves out a capacity its page does not say, or that cannot be checked', (
   expect(check(home, { status: 'MISSING' })?.capacity).toBeNull();
   expect(check(home, { status: 'UNREADABLE' })?.capacity).toBeNull();
   expect(checkSources({ ...villa, capacity: null }, () => home)?.capacity).toBeNull();
+});
+
+test('keeps each contact only when its page says it', () => {
+  const contacts = {
+    email: 'info@villa.test',
+    phone: '035123456',
+    sourceUrl: 'https://villa.test/contatti'
+  };
+  const checked = (page: WebPage) =>
+    checkSources({ ...villa, contacts }, (url) =>
+      url === contacts.sourceUrl ? page : opened('Villa Esempio')
+    )?.contacts;
+
+  expect(checked(opened('info@villa.test, tel. 035 123456'))).toEqual(contacts);
+  expect(checked(opened('Tel. 035 123456'))).toEqual({ ...contacts, email: '' });
+  expect(checked(opened('Scrivi a info@villa.test'))).toEqual({ ...contacts, phone: '' });
+  expect(checked(opened('Contatti'))).toBeNull();
+  expect(checked({ status: 'UNREADABLE' })).toBeNull();
+});
+
+test('reads the contacts behind a link', () => {
+  expect(
+    readPage(
+      '<a class="b" href="mailto:info@villa.test?subject=Ciao">Scrivi</a><a href=\'tel:035123456\'>'
+    )
+  ).toBe('info@villa.test Scrivi 035123456');
 });
 
 test('reads the words of a page, its title and its description', () => {

@@ -15794,13 +15794,15 @@ input FoundVenueContactStatusEnumFilter {
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 input FoundVenueCreateInput {
   """Quanto dice la fonte: non è una capienza verificata"""
   capacity: Float
 
   capacitySourceUrl: LinksCreateInput
+
+  contactSourceUrl: LinksCreateInput
 
   """Il rapporto con la sede nostra al momento della ricerca"""
   contactStatus: FoundVenueContactStatusEnum
@@ -15816,6 +15818,8 @@ input FoundVenueCreateInput {
 
   description: String
 
+  email: String
+
   """ID"""
   id: ID
 
@@ -15826,6 +15830,8 @@ input FoundVenueCreateInput {
   municipality: String
 
   name: String
+
+  phone: String
 
   """Position"""
   position: Position
@@ -15854,10 +15860,16 @@ input FoundVenueCreateInput {
   venueSearch: VenueSearchRelationInput
 
   venueSearchId: ID
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zone: ZoneRelationInput
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zoneId: ID
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 input FoundVenueFilterInput {
   and: [FoundVenueFilterInput]
@@ -15866,6 +15878,8 @@ input FoundVenueFilterInput {
   capacity: FloatFilter
 
   capacitySourceUrl: LinksFilterInput
+
+  contactSourceUrl: LinksFilterInput
 
   """Il rapporto con la sede nostra al momento della ricerca"""
   contactStatus: FoundVenueContactStatusEnumFilter
@@ -15881,6 +15895,8 @@ input FoundVenueFilterInput {
 
   description: StringFilter
 
+  email: StringFilter
+
   """ID"""
   id: UUIDFilter
 
@@ -15895,6 +15911,8 @@ input FoundVenueFilterInput {
   not: FoundVenueFilterInput
 
   or: [FoundVenueFilterInput]
+
+  phone: StringFilter
 
   """Position"""
   position: FloatFilter
@@ -15925,16 +15943,24 @@ input FoundVenueFilterInput {
   venueSearch: VenueSearchFilterInput
 
   venueSearchId: UUIDFilter
+
+  """Filter on fields of the related zone"""
+  zone: ZoneFilterInput
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zoneId: UUIDFilter
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 input FoundVenueGroupByInput {
   """Quanto dice la fonte: non è una capienza verificata"""
   capacity: Boolean
 
   capacitySourceUrl: LinksGroupByInput
+
+  contactSourceUrl: LinksGroupByInput
 
   """Il rapporto con la sede nostra al momento della ricerca"""
   contactStatus: Boolean
@@ -15947,6 +15973,8 @@ input FoundVenueGroupByInput {
 
   description: Boolean
 
+  email: Boolean
+
   """La pagina si apre e nomina la sede"""
   isSourceChecked: Boolean
 
@@ -15954,6 +15982,8 @@ input FoundVenueGroupByInput {
   municipality: Boolean
 
   name: Boolean
+
+  phone: Boolean
 
   rating: Boolean
 
@@ -15974,16 +16004,21 @@ input FoundVenueGroupByInput {
 
   """Group by fields of the related venueSearch"""
   venueSearch: VenueSearchGroupByInput
+
+  """Group by fields of the related zone"""
+  zone: ZoneGroupByInput
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 input FoundVenueOrderByInput {
   """Quanto dice la fonte: non è una capienza verificata"""
   capacity: OrderByDirection
 
   capacitySourceUrl: LinksOrderByInput
+
+  contactSourceUrl: LinksOrderByInput
 
   """Il rapporto con la sede nostra al momento della ricerca"""
   contactStatus: OrderByDirection
@@ -15999,6 +16034,8 @@ input FoundVenueOrderByInput {
 
   description: OrderByDirection
 
+  email: OrderByDirection
+
   """ID"""
   id: OrderByDirection
 
@@ -16009,6 +16046,8 @@ input FoundVenueOrderByInput {
   municipality: OrderByDirection
 
   name: OrderByDirection
+
+  phone: OrderByDirection
 
   """Position"""
   position: OrderByDirection
@@ -16039,6 +16078,12 @@ input FoundVenueOrderByInput {
   venueSearch: VenueSearchOrderByInput
 
   venueSearchId: OrderByDirection
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByInput
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zoneId: OrderByDirection
 }
 
 """Aggregate-based ordering"""
@@ -16051,6 +16096,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
 
   """Number of empty values for capacitySourceUrl"""
   countEmptyCapacitySourceUrl: OrderByDirection
+
+  """Number of empty values for contactSourceUrl"""
+  countEmptyContactSourceUrl: OrderByDirection
 
   """Number of empty values for contactStatus"""
   countEmptyContactStatus: OrderByDirection
@@ -16067,6 +16115,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Number of empty values for description"""
   countEmptyDescription: OrderByDirection
 
+  """Number of empty values for email"""
+  countEmptyEmail: OrderByDirection
+
   """Number of empty values for id"""
   countEmptyId: OrderByDirection
 
@@ -16078,6 +16129,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
 
   """Number of empty values for name"""
   countEmptyName: OrderByDirection
+
+  """Number of empty values for phone"""
+  countEmptyPhone: OrderByDirection
 
   """Number of empty values for position"""
   countEmptyPosition: OrderByDirection
@@ -16112,6 +16166,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Number of non-empty values for capacitySourceUrl"""
   countNotEmptyCapacitySourceUrl: OrderByDirection
 
+  """Number of non-empty values for contactSourceUrl"""
+  countNotEmptyContactSourceUrl: OrderByDirection
+
   """Number of non-empty values for contactStatus"""
   countNotEmptyContactStatus: OrderByDirection
 
@@ -16127,6 +16184,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Number of non-empty values for description"""
   countNotEmptyDescription: OrderByDirection
 
+  """Number of non-empty values for email"""
+  countNotEmptyEmail: OrderByDirection
+
   """Number of non-empty values for id"""
   countNotEmptyId: OrderByDirection
 
@@ -16138,6 +16198,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
 
   """Number of non-empty values for name"""
   countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for phone"""
+  countNotEmptyPhone: OrderByDirection
 
   """Number of non-empty values for position"""
   countNotEmptyPosition: OrderByDirection
@@ -16172,6 +16235,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Number of unique values for capacitySourceUrl"""
   countUniqueValuesCapacitySourceUrl: OrderByDirection
 
+  """Number of unique values for contactSourceUrl"""
+  countUniqueValuesContactSourceUrl: OrderByDirection
+
   """Number of unique values for contactStatus"""
   countUniqueValuesContactStatus: OrderByDirection
 
@@ -16187,6 +16253,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Number of unique values for description"""
   countUniqueValuesDescription: OrderByDirection
 
+  """Number of unique values for email"""
+  countUniqueValuesEmail: OrderByDirection
+
   """Number of unique values for id"""
   countUniqueValuesId: OrderByDirection
 
@@ -16198,6 +16267,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
 
   """Number of unique values for name"""
   countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for phone"""
+  countUniqueValuesPhone: OrderByDirection
 
   """Number of unique values for position"""
   countUniqueValuesPosition: OrderByDirection
@@ -16253,6 +16325,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Percentage of empty values for capacitySourceUrl"""
   percentageEmptyCapacitySourceUrl: OrderByDirection
 
+  """Percentage of empty values for contactSourceUrl"""
+  percentageEmptyContactSourceUrl: OrderByDirection
+
   """Percentage of empty values for contactStatus"""
   percentageEmptyContactStatus: OrderByDirection
 
@@ -16268,6 +16343,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Percentage of empty values for description"""
   percentageEmptyDescription: OrderByDirection
 
+  """Percentage of empty values for email"""
+  percentageEmptyEmail: OrderByDirection
+
   """Percentage of empty values for id"""
   percentageEmptyId: OrderByDirection
 
@@ -16279,6 +16357,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
 
   """Percentage of empty values for name"""
   percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for phone"""
+  percentageEmptyPhone: OrderByDirection
 
   """Percentage of empty values for position"""
   percentageEmptyPosition: OrderByDirection
@@ -16310,6 +16391,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Percentage of non-empty values for capacitySourceUrl"""
   percentageNotEmptyCapacitySourceUrl: OrderByDirection
 
+  """Percentage of non-empty values for contactSourceUrl"""
+  percentageNotEmptyContactSourceUrl: OrderByDirection
+
   """Percentage of non-empty values for contactStatus"""
   percentageNotEmptyContactStatus: OrderByDirection
 
@@ -16325,6 +16409,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   """Percentage of non-empty values for description"""
   percentageNotEmptyDescription: OrderByDirection
 
+  """Percentage of non-empty values for email"""
+  percentageNotEmptyEmail: OrderByDirection
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: OrderByDirection
 
@@ -16336,6 +16423,9 @@ input FoundVenueOrderByWithGroupByAggregateInput {
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for phone"""
+  percentageNotEmptyPhone: OrderByDirection
 
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: OrderByDirection
@@ -16376,10 +16466,16 @@ input FoundVenueOrderByWithGroupByAggregateInput {
   venueSearch: VenueSearchOrderByInput
 
   venueSearchId: OrderByDirection
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByInput
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zoneId: OrderByDirection
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 input FoundVenueOrderByWithGroupByInput {
   """Order by aggregate values"""
@@ -16389,6 +16485,8 @@ input FoundVenueOrderByWithGroupByInput {
   capacity: OrderByDirection
 
   capacitySourceUrl: LinksOrderByInput
+
+  contactSourceUrl: LinksOrderByInput
 
   """Il rapporto con la sede nostra al momento della ricerca"""
   contactStatus: OrderByDirection
@@ -16404,6 +16502,8 @@ input FoundVenueOrderByWithGroupByInput {
 
   description: OrderByDirection
 
+  email: OrderByDirection
+
   """ID"""
   id: OrderByDirection
 
@@ -16414,6 +16514,8 @@ input FoundVenueOrderByWithGroupByInput {
   municipality: OrderByDirection
 
   name: OrderByDirection
+
+  phone: OrderByDirection
 
   """Position"""
   position: OrderByDirection
@@ -16444,6 +16546,12 @@ input FoundVenueOrderByWithGroupByInput {
   venueSearch: VenueSearchOrderByWithGroupByInput
 
   venueSearchId: OrderByDirection
+
+  """Order by fields of the related zone"""
+  zone: ZoneOrderByWithGroupByInput
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zoneId: OrderByDirection
 }
 
 input FoundVenueRatingEnumFilter {
@@ -16502,13 +16610,15 @@ input FoundVenueStateEnumFilter {
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 input FoundVenueUpdateInput {
   """Quanto dice la fonte: non è una capienza verificata"""
   capacity: Float
 
   capacitySourceUrl: LinksUpdateInput
+
+  contactSourceUrl: LinksUpdateInput
 
   """Il rapporto con la sede nostra al momento della ricerca"""
   contactStatus: FoundVenueContactStatusEnum
@@ -16524,6 +16634,8 @@ input FoundVenueUpdateInput {
 
   description: String
 
+  email: String
+
   """ID"""
   id: ID
 
@@ -16534,6 +16646,8 @@ input FoundVenueUpdateInput {
   municipality: String
 
   name: String
+
+  phone: String
 
   """Position"""
   position: Position
@@ -16562,6 +16676,12 @@ input FoundVenueUpdateInput {
   venueSearch: VenueSearchRelationInput
 
   venueSearchId: ID
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zone: ZoneRelationInput
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zoneId: ID
 }
 
 input FoundVenueWhereUniqueInput {
@@ -39959,6 +40079,10 @@ input VenueCreateInput {
   """Deletion date"""
   deletedAt: DateTime
 
+  description: String
+
+  emails: EmailsCreateInput
+
   """ID"""
   id: ID
 
@@ -39975,6 +40099,8 @@ input VenueCreateInput {
   managerPersonId: ID
 
   name: String
+
+  phones: PhonesCreateInput
 
   """Position"""
   position: Position
@@ -40014,6 +40140,10 @@ input VenueFilterInput {
   """Deletion date"""
   deletedAt: DateTimeFilter
 
+  description: StringFilter
+
+  emails: EmailsFilterInput
+
   """ID"""
   id: UUIDFilter
 
@@ -40035,6 +40165,8 @@ input VenueFilterInput {
   not: VenueFilterInput
 
   or: [VenueFilterInput]
+
+  phones: PhonesFilterInput
 
   """Position"""
   position: FloatFilter
@@ -40069,6 +40201,10 @@ input VenueGroupByInput {
   """The creator of the record"""
   createdBy: ActorGroupByInput
 
+  description: Boolean
+
+  emails: EmailsGroupByInput
+
   location: AddressGroupByInput
 
   """Group by fields of the related company"""
@@ -40078,6 +40214,8 @@ input VenueGroupByInput {
   managerPerson: PersonGroupByInput
 
   name: Boolean
+
+  phones: PhonesGroupByInput
 
   """Impedisce di aggiungere due volte la stessa sede"""
   sourceKey: Boolean
@@ -40109,6 +40247,10 @@ input VenueOrderByInput {
   """Deletion date"""
   deletedAt: OrderByDirection
 
+  description: OrderByDirection
+
+  emails: EmailsOrderByInput
+
   """ID"""
   id: OrderByDirection
 
@@ -40126,6 +40268,8 @@ input VenueOrderByInput {
   managerPersonId: OrderByDirection
 
   name: OrderByDirection
+
+  phones: PhonesOrderByInput
 
   """Position"""
   position: OrderByDirection
@@ -40164,6 +40308,12 @@ input VenueOrderByWithGroupByAggregateInput {
   """Number of empty values for deletedAt"""
   countEmptyDeletedAt: OrderByDirection
 
+  """Number of empty values for description"""
+  countEmptyDescription: OrderByDirection
+
+  """Number of empty values for emails"""
+  countEmptyEmails: OrderByDirection
+
   """Number of empty values for id"""
   countEmptyId: OrderByDirection
 
@@ -40172,6 +40322,9 @@ input VenueOrderByWithGroupByAggregateInput {
 
   """Number of empty values for name"""
   countEmptyName: OrderByDirection
+
+  """Number of empty values for phones"""
+  countEmptyPhones: OrderByDirection
 
   """Number of empty values for position"""
   countEmptyPosition: OrderByDirection
@@ -40209,6 +40362,12 @@ input VenueOrderByWithGroupByAggregateInput {
   """Number of non-empty values for deletedAt"""
   countNotEmptyDeletedAt: OrderByDirection
 
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: OrderByDirection
+
+  """Number of non-empty values for emails"""
+  countNotEmptyEmails: OrderByDirection
+
   """Number of non-empty values for id"""
   countNotEmptyId: OrderByDirection
 
@@ -40217,6 +40376,9 @@ input VenueOrderByWithGroupByAggregateInput {
 
   """Number of non-empty values for name"""
   countNotEmptyName: OrderByDirection
+
+  """Number of non-empty values for phones"""
+  countNotEmptyPhones: OrderByDirection
 
   """Number of non-empty values for position"""
   countNotEmptyPosition: OrderByDirection
@@ -40254,6 +40416,12 @@ input VenueOrderByWithGroupByAggregateInput {
   """Number of unique values for deletedAt"""
   countUniqueValuesDeletedAt: OrderByDirection
 
+  """Number of unique values for description"""
+  countUniqueValuesDescription: OrderByDirection
+
+  """Number of unique values for emails"""
+  countUniqueValuesEmails: OrderByDirection
+
   """Number of unique values for id"""
   countUniqueValuesId: OrderByDirection
 
@@ -40262,6 +40430,9 @@ input VenueOrderByWithGroupByAggregateInput {
 
   """Number of unique values for name"""
   countUniqueValuesName: OrderByDirection
+
+  """Number of unique values for phones"""
+  countUniqueValuesPhones: OrderByDirection
 
   """Number of unique values for position"""
   countUniqueValuesPosition: OrderByDirection
@@ -40334,6 +40505,12 @@ input VenueOrderByWithGroupByAggregateInput {
   """Percentage of empty values for deletedAt"""
   percentageEmptyDeletedAt: OrderByDirection
 
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: OrderByDirection
+
+  """Percentage of empty values for emails"""
+  percentageEmptyEmails: OrderByDirection
+
   """Percentage of empty values for id"""
   percentageEmptyId: OrderByDirection
 
@@ -40342,6 +40519,9 @@ input VenueOrderByWithGroupByAggregateInput {
 
   """Percentage of empty values for name"""
   percentageEmptyName: OrderByDirection
+
+  """Percentage of empty values for phones"""
+  percentageEmptyPhones: OrderByDirection
 
   """Percentage of empty values for position"""
   percentageEmptyPosition: OrderByDirection
@@ -40379,6 +40559,12 @@ input VenueOrderByWithGroupByAggregateInput {
   """Percentage of non-empty values for deletedAt"""
   percentageNotEmptyDeletedAt: OrderByDirection
 
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: OrderByDirection
+
+  """Percentage of non-empty values for emails"""
+  percentageNotEmptyEmails: OrderByDirection
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: OrderByDirection
 
@@ -40387,6 +40573,9 @@ input VenueOrderByWithGroupByAggregateInput {
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: OrderByDirection
+
+  """Percentage of non-empty values for phones"""
+  percentageNotEmptyPhones: OrderByDirection
 
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: OrderByDirection
@@ -40432,6 +40621,10 @@ input VenueOrderByWithGroupByInput {
   """Deletion date"""
   deletedAt: OrderByDateGranularityInput
 
+  description: OrderByDirection
+
+  emails: EmailsOrderByInput
+
   """ID"""
   id: OrderByDirection
 
@@ -40449,6 +40642,8 @@ input VenueOrderByWithGroupByInput {
   managerPersonId: OrderByDirection
 
   name: OrderByDirection
+
+  phones: PhonesOrderByInput
 
   """Position"""
   position: OrderByDirection
@@ -41442,6 +41637,10 @@ input VenueUpdateInput {
   """Deletion date"""
   deletedAt: DateTime
 
+  description: String
+
+  emails: EmailsUpdateInput
+
   """ID"""
   id: ID
 
@@ -41458,6 +41657,8 @@ input VenueUpdateInput {
   managerPersonId: ID
 
   name: String
+
+  phones: PhonesUpdateInput
 
   """Position"""
   position: Position
@@ -58258,7 +58459,7 @@ type FileObject {
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 type FoundVenue {
   """FoundVenues tied to the Attachment"""
@@ -58268,6 +58469,8 @@ type FoundVenue {
   capacity: Float
 
   capacitySourceUrl: Links
+
+  contactSourceUrl: Links
 
   """Il rapporto con la sede nostra al momento della ricerca"""
   contactStatus: FoundVenueContactStatusEnum
@@ -58282,6 +58485,8 @@ type FoundVenue {
   deletedAt: DateTime
 
   description: String
+
+  email: String
 
   """ID"""
   id: UUID!
@@ -58299,6 +58504,8 @@ type FoundVenue {
 
   """FoundVenues tied to the Note Target"""
   noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  phone: String
 
   """Position"""
   position: Position!
@@ -58333,10 +58540,16 @@ type FoundVenue {
   venueSearch: VenueSearch
 
   venueSearchId: ID
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zone: Zone
+
+  """Se è sbagliata, correggila prima di aggiungere la sede"""
+  zoneId: ID
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 type FoundVenueConnection {
   """Average amount contained in the field capacity"""
@@ -58347,6 +58560,9 @@ type FoundVenueConnection {
 
   """Number of empty values for capacitySourceUrl"""
   countEmptyCapacitySourceUrl: Int
+
+  """Number of empty values for contactSourceUrl"""
+  countEmptyContactSourceUrl: Int
 
   """Number of empty values for contactStatus"""
   countEmptyContactStatus: Int
@@ -58363,6 +58579,9 @@ type FoundVenueConnection {
   """Number of empty values for description"""
   countEmptyDescription: Int
 
+  """Number of empty values for email"""
+  countEmptyEmail: Int
+
   """Number of empty values for id"""
   countEmptyId: Int
 
@@ -58374,6 +58593,9 @@ type FoundVenueConnection {
 
   """Number of empty values for name"""
   countEmptyName: Int
+
+  """Number of empty values for phone"""
+  countEmptyPhone: Int
 
   """Number of empty values for position"""
   countEmptyPosition: Int
@@ -58408,6 +58630,9 @@ type FoundVenueConnection {
   """Number of non-empty values for capacitySourceUrl"""
   countNotEmptyCapacitySourceUrl: Int
 
+  """Number of non-empty values for contactSourceUrl"""
+  countNotEmptyContactSourceUrl: Int
+
   """Number of non-empty values for contactStatus"""
   countNotEmptyContactStatus: Int
 
@@ -58423,6 +58648,9 @@ type FoundVenueConnection {
   """Number of non-empty values for description"""
   countNotEmptyDescription: Int
 
+  """Number of non-empty values for email"""
+  countNotEmptyEmail: Int
+
   """Number of non-empty values for id"""
   countNotEmptyId: Int
 
@@ -58434,6 +58662,9 @@ type FoundVenueConnection {
 
   """Number of non-empty values for name"""
   countNotEmptyName: Int
+
+  """Number of non-empty values for phone"""
+  countNotEmptyPhone: Int
 
   """Number of non-empty values for position"""
   countNotEmptyPosition: Int
@@ -58468,6 +58699,9 @@ type FoundVenueConnection {
   """Number of unique values for capacitySourceUrl"""
   countUniqueValuesCapacitySourceUrl: Int
 
+  """Number of unique values for contactSourceUrl"""
+  countUniqueValuesContactSourceUrl: Int
+
   """Number of unique values for contactStatus"""
   countUniqueValuesContactStatus: Int
 
@@ -58483,6 +58717,9 @@ type FoundVenueConnection {
   """Number of unique values for description"""
   countUniqueValuesDescription: Int
 
+  """Number of unique values for email"""
+  countUniqueValuesEmail: Int
+
   """Number of unique values for id"""
   countUniqueValuesId: Int
 
@@ -58494,6 +58731,9 @@ type FoundVenueConnection {
 
   """Number of unique values for name"""
   countUniqueValuesName: Int
+
+  """Number of unique values for phone"""
+  countUniqueValuesPhone: Int
 
   """Number of unique values for position"""
   countUniqueValuesPosition: Int
@@ -58553,6 +58793,9 @@ type FoundVenueConnection {
   """Percentage of empty values for capacitySourceUrl"""
   percentageEmptyCapacitySourceUrl: Float
 
+  """Percentage of empty values for contactSourceUrl"""
+  percentageEmptyContactSourceUrl: Float
+
   """Percentage of empty values for contactStatus"""
   percentageEmptyContactStatus: Float
 
@@ -58568,6 +58811,9 @@ type FoundVenueConnection {
   """Percentage of empty values for description"""
   percentageEmptyDescription: Float
 
+  """Percentage of empty values for email"""
+  percentageEmptyEmail: Float
+
   """Percentage of empty values for id"""
   percentageEmptyId: Float
 
@@ -58579,6 +58825,9 @@ type FoundVenueConnection {
 
   """Percentage of empty values for name"""
   percentageEmptyName: Float
+
+  """Percentage of empty values for phone"""
+  percentageEmptyPhone: Float
 
   """Percentage of empty values for position"""
   percentageEmptyPosition: Float
@@ -58610,6 +58859,9 @@ type FoundVenueConnection {
   """Percentage of non-empty values for capacitySourceUrl"""
   percentageNotEmptyCapacitySourceUrl: Float
 
+  """Percentage of non-empty values for contactSourceUrl"""
+  percentageNotEmptyContactSourceUrl: Float
+
   """Percentage of non-empty values for contactStatus"""
   percentageNotEmptyContactStatus: Float
 
@@ -58625,6 +58877,9 @@ type FoundVenueConnection {
   """Percentage of non-empty values for description"""
   percentageNotEmptyDescription: Float
 
+  """Percentage of non-empty values for email"""
+  percentageNotEmptyEmail: Float
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
 
@@ -58636,6 +58891,9 @@ type FoundVenueConnection {
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for phone"""
+  percentageNotEmptyPhone: Float
 
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: Float
@@ -58669,7 +58927,7 @@ type FoundVenueConnection {
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 type FoundVenueEdge {
   cursor: Cursor!
@@ -58678,7 +58936,7 @@ type FoundVenueEdge {
 }
 
 """
-Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.
+Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.
 """
 type FoundVenueGroupByConnection {
   """Average amount contained in the field capacity"""
@@ -58689,6 +58947,9 @@ type FoundVenueGroupByConnection {
 
   """Number of empty values for capacitySourceUrl"""
   countEmptyCapacitySourceUrl: Int
+
+  """Number of empty values for contactSourceUrl"""
+  countEmptyContactSourceUrl: Int
 
   """Number of empty values for contactStatus"""
   countEmptyContactStatus: Int
@@ -58705,6 +58966,9 @@ type FoundVenueGroupByConnection {
   """Number of empty values for description"""
   countEmptyDescription: Int
 
+  """Number of empty values for email"""
+  countEmptyEmail: Int
+
   """Number of empty values for id"""
   countEmptyId: Int
 
@@ -58716,6 +58980,9 @@ type FoundVenueGroupByConnection {
 
   """Number of empty values for name"""
   countEmptyName: Int
+
+  """Number of empty values for phone"""
+  countEmptyPhone: Int
 
   """Number of empty values for position"""
   countEmptyPosition: Int
@@ -58750,6 +59017,9 @@ type FoundVenueGroupByConnection {
   """Number of non-empty values for capacitySourceUrl"""
   countNotEmptyCapacitySourceUrl: Int
 
+  """Number of non-empty values for contactSourceUrl"""
+  countNotEmptyContactSourceUrl: Int
+
   """Number of non-empty values for contactStatus"""
   countNotEmptyContactStatus: Int
 
@@ -58765,6 +59035,9 @@ type FoundVenueGroupByConnection {
   """Number of non-empty values for description"""
   countNotEmptyDescription: Int
 
+  """Number of non-empty values for email"""
+  countNotEmptyEmail: Int
+
   """Number of non-empty values for id"""
   countNotEmptyId: Int
 
@@ -58776,6 +59049,9 @@ type FoundVenueGroupByConnection {
 
   """Number of non-empty values for name"""
   countNotEmptyName: Int
+
+  """Number of non-empty values for phone"""
+  countNotEmptyPhone: Int
 
   """Number of non-empty values for position"""
   countNotEmptyPosition: Int
@@ -58810,6 +59086,9 @@ type FoundVenueGroupByConnection {
   """Number of unique values for capacitySourceUrl"""
   countUniqueValuesCapacitySourceUrl: Int
 
+  """Number of unique values for contactSourceUrl"""
+  countUniqueValuesContactSourceUrl: Int
+
   """Number of unique values for contactStatus"""
   countUniqueValuesContactStatus: Int
 
@@ -58825,6 +59104,9 @@ type FoundVenueGroupByConnection {
   """Number of unique values for description"""
   countUniqueValuesDescription: Int
 
+  """Number of unique values for email"""
+  countUniqueValuesEmail: Int
+
   """Number of unique values for id"""
   countUniqueValuesId: Int
 
@@ -58836,6 +59118,9 @@ type FoundVenueGroupByConnection {
 
   """Number of unique values for name"""
   countUniqueValuesName: Int
+
+  """Number of unique values for phone"""
+  countUniqueValuesPhone: Int
 
   """Number of unique values for position"""
   countUniqueValuesPosition: Int
@@ -58897,6 +59182,9 @@ type FoundVenueGroupByConnection {
   """Percentage of empty values for capacitySourceUrl"""
   percentageEmptyCapacitySourceUrl: Float
 
+  """Percentage of empty values for contactSourceUrl"""
+  percentageEmptyContactSourceUrl: Float
+
   """Percentage of empty values for contactStatus"""
   percentageEmptyContactStatus: Float
 
@@ -58912,6 +59200,9 @@ type FoundVenueGroupByConnection {
   """Percentage of empty values for description"""
   percentageEmptyDescription: Float
 
+  """Percentage of empty values for email"""
+  percentageEmptyEmail: Float
+
   """Percentage of empty values for id"""
   percentageEmptyId: Float
 
@@ -58923,6 +59214,9 @@ type FoundVenueGroupByConnection {
 
   """Percentage of empty values for name"""
   percentageEmptyName: Float
+
+  """Percentage of empty values for phone"""
+  percentageEmptyPhone: Float
 
   """Percentage of empty values for position"""
   percentageEmptyPosition: Float
@@ -58954,6 +59248,9 @@ type FoundVenueGroupByConnection {
   """Percentage of non-empty values for capacitySourceUrl"""
   percentageNotEmptyCapacitySourceUrl: Float
 
+  """Percentage of non-empty values for contactSourceUrl"""
+  percentageNotEmptyContactSourceUrl: Float
+
   """Percentage of non-empty values for contactStatus"""
   percentageNotEmptyContactStatus: Float
 
@@ -58969,6 +59266,9 @@ type FoundVenueGroupByConnection {
   """Percentage of non-empty values for description"""
   percentageNotEmptyDescription: Float
 
+  """Percentage of non-empty values for email"""
+  percentageNotEmptyEmail: Float
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
 
@@ -58980,6 +59280,9 @@ type FoundVenueGroupByConnection {
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for phone"""
+  percentageNotEmptyPhone: Float
 
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: Float
@@ -83042,6 +83345,10 @@ type Venue {
   """Deletion date"""
   deletedAt: DateTime
 
+  description: String
+
+  emails: Emails
+
   eventRequests(first: Int, last: Int, offset: Int, before: String, after: String, filter: EventRequestFilterInput, orderBy: [EventRequestOrderByInput], viewId: UUID): EventRequestConnection
 
   foundVenues(first: Int, last: Int, offset: Int, before: String, after: String, filter: FoundVenueFilterInput, orderBy: [FoundVenueOrderByInput], viewId: UUID): FoundVenueConnection
@@ -83072,6 +83379,8 @@ type Venue {
 
   """Venues tied to the Note Target"""
   noteTargets(first: Int, last: Int, offset: Int, before: String, after: String, filter: NoteTargetFilterInput, orderBy: [NoteTargetOrderByInput], viewId: UUID): NoteTargetConnection
+
+  phones: Phones
 
   """Position"""
   position: Position!
@@ -83123,6 +83432,12 @@ type VenueConnection {
   """Number of empty values for deletedAt"""
   countEmptyDeletedAt: Int
 
+  """Number of empty values for description"""
+  countEmptyDescription: Int
+
+  """Number of empty values for emails"""
+  countEmptyEmails: Int
+
   """Number of empty values for id"""
   countEmptyId: Int
 
@@ -83131,6 +83446,9 @@ type VenueConnection {
 
   """Number of empty values for name"""
   countEmptyName: Int
+
+  """Number of empty values for phones"""
+  countEmptyPhones: Int
 
   """Number of empty values for position"""
   countEmptyPosition: Int
@@ -83168,6 +83486,12 @@ type VenueConnection {
   """Number of non-empty values for deletedAt"""
   countNotEmptyDeletedAt: Int
 
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: Int
+
+  """Number of non-empty values for emails"""
+  countNotEmptyEmails: Int
+
   """Number of non-empty values for id"""
   countNotEmptyId: Int
 
@@ -83176,6 +83500,9 @@ type VenueConnection {
 
   """Number of non-empty values for name"""
   countNotEmptyName: Int
+
+  """Number of non-empty values for phones"""
+  countNotEmptyPhones: Int
 
   """Number of non-empty values for position"""
   countNotEmptyPosition: Int
@@ -83213,6 +83540,12 @@ type VenueConnection {
   """Number of unique values for deletedAt"""
   countUniqueValuesDeletedAt: Int
 
+  """Number of unique values for description"""
+  countUniqueValuesDescription: Int
+
+  """Number of unique values for emails"""
+  countUniqueValuesEmails: Int
+
   """Number of unique values for id"""
   countUniqueValuesId: Int
 
@@ -83221,6 +83554,9 @@ type VenueConnection {
 
   """Number of unique values for name"""
   countUniqueValuesName: Int
+
+  """Number of unique values for phones"""
+  countUniqueValuesPhones: Int
 
   """Number of unique values for position"""
   countUniqueValuesPosition: Int
@@ -83286,6 +83622,12 @@ type VenueConnection {
   """Percentage of empty values for deletedAt"""
   percentageEmptyDeletedAt: Float
 
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: Float
+
+  """Percentage of empty values for emails"""
+  percentageEmptyEmails: Float
+
   """Percentage of empty values for id"""
   percentageEmptyId: Float
 
@@ -83294,6 +83636,9 @@ type VenueConnection {
 
   """Percentage of empty values for name"""
   percentageEmptyName: Float
+
+  """Percentage of empty values for phones"""
+  percentageEmptyPhones: Float
 
   """Percentage of empty values for position"""
   percentageEmptyPosition: Float
@@ -83331,6 +83676,12 @@ type VenueConnection {
   """Percentage of non-empty values for deletedAt"""
   percentageNotEmptyDeletedAt: Float
 
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: Float
+
+  """Percentage of non-empty values for emails"""
+  percentageNotEmptyEmails: Float
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
 
@@ -83339,6 +83690,9 @@ type VenueConnection {
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for phones"""
+  percentageNotEmptyPhones: Float
 
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: Float
@@ -83389,6 +83743,12 @@ type VenueGroupByConnection {
   """Number of empty values for deletedAt"""
   countEmptyDeletedAt: Int
 
+  """Number of empty values for description"""
+  countEmptyDescription: Int
+
+  """Number of empty values for emails"""
+  countEmptyEmails: Int
+
   """Number of empty values for id"""
   countEmptyId: Int
 
@@ -83397,6 +83757,9 @@ type VenueGroupByConnection {
 
   """Number of empty values for name"""
   countEmptyName: Int
+
+  """Number of empty values for phones"""
+  countEmptyPhones: Int
 
   """Number of empty values for position"""
   countEmptyPosition: Int
@@ -83434,6 +83797,12 @@ type VenueGroupByConnection {
   """Number of non-empty values for deletedAt"""
   countNotEmptyDeletedAt: Int
 
+  """Number of non-empty values for description"""
+  countNotEmptyDescription: Int
+
+  """Number of non-empty values for emails"""
+  countNotEmptyEmails: Int
+
   """Number of non-empty values for id"""
   countNotEmptyId: Int
 
@@ -83442,6 +83811,9 @@ type VenueGroupByConnection {
 
   """Number of non-empty values for name"""
   countNotEmptyName: Int
+
+  """Number of non-empty values for phones"""
+  countNotEmptyPhones: Int
 
   """Number of non-empty values for position"""
   countNotEmptyPosition: Int
@@ -83479,6 +83851,12 @@ type VenueGroupByConnection {
   """Number of unique values for deletedAt"""
   countUniqueValuesDeletedAt: Int
 
+  """Number of unique values for description"""
+  countUniqueValuesDescription: Int
+
+  """Number of unique values for emails"""
+  countUniqueValuesEmails: Int
+
   """Number of unique values for id"""
   countUniqueValuesId: Int
 
@@ -83487,6 +83865,9 @@ type VenueGroupByConnection {
 
   """Number of unique values for name"""
   countUniqueValuesName: Int
+
+  """Number of unique values for phones"""
+  countUniqueValuesPhones: Int
 
   """Number of unique values for position"""
   countUniqueValuesPosition: Int
@@ -83554,6 +83935,12 @@ type VenueGroupByConnection {
   """Percentage of empty values for deletedAt"""
   percentageEmptyDeletedAt: Float
 
+  """Percentage of empty values for description"""
+  percentageEmptyDescription: Float
+
+  """Percentage of empty values for emails"""
+  percentageEmptyEmails: Float
+
   """Percentage of empty values for id"""
   percentageEmptyId: Float
 
@@ -83562,6 +83949,9 @@ type VenueGroupByConnection {
 
   """Percentage of empty values for name"""
   percentageEmptyName: Float
+
+  """Percentage of empty values for phones"""
+  percentageEmptyPhones: Float
 
   """Percentage of empty values for position"""
   percentageEmptyPosition: Float
@@ -83599,6 +83989,12 @@ type VenueGroupByConnection {
   """Percentage of non-empty values for deletedAt"""
   percentageNotEmptyDeletedAt: Float
 
+  """Percentage of non-empty values for description"""
+  percentageNotEmptyDescription: Float
+
+  """Percentage of non-empty values for emails"""
+  percentageNotEmptyEmails: Float
+
   """Percentage of non-empty values for id"""
   percentageNotEmptyId: Float
 
@@ -83607,6 +84003,9 @@ type VenueGroupByConnection {
 
   """Percentage of non-empty values for name"""
   percentageNotEmptyName: Float
+
+  """Percentage of non-empty values for phones"""
+  percentageNotEmptyPhones: Float
 
   """Percentage of non-empty values for position"""
   percentageNotEmptyPosition: Float
@@ -86148,6 +86547,8 @@ type Zone {
 
   """Deletion date"""
   deletedAt: DateTime
+
+  foundVenues(first: Int, last: Int, offset: Int, before: String, after: String, filter: FoundVenueFilterInput, orderBy: [FoundVenueOrderByInput], viewId: UUID): FoundVenueConnection
 
   """ID"""
   id: UUID!

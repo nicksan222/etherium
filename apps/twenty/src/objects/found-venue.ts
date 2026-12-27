@@ -13,7 +13,11 @@ import {
   FOUND_VENUE_ADDRESS_FIELD_UNIVERSAL_IDENTIFIER,
   FOUND_VENUE_CAPACITY_SOURCE_URL_FIELD_UNIVERSAL_IDENTIFIER,
   FOUND_VENUE_VENUE_FIELD_UNIVERSAL_IDENTIFIER,
-  FOUND_VENUE_CONTACT_STATUS_FIELD_UNIVERSAL_IDENTIFIER
+  FOUND_VENUE_CONTACT_STATUS_FIELD_UNIVERSAL_IDENTIFIER,
+  FOUND_VENUE_ZONE_FIELD_UNIVERSAL_IDENTIFIER,
+  FOUND_VENUE_EMAIL_FIELD_UNIVERSAL_IDENTIFIER,
+  FOUND_VENUE_PHONE_FIELD_UNIVERSAL_IDENTIFIER,
+  FOUND_VENUE_CONTACT_SOURCE_URL_FIELD_UNIVERSAL_IDENTIFIER
 } from 'src/constants/found-venue';
 import {
   VENUE_UNIVERSAL_IDENTIFIER,
@@ -23,6 +27,10 @@ import {
   VENUE_SEARCH_UNIVERSAL_IDENTIFIER,
   VENUE_SEARCH_FOUND_VENUES_FIELD_UNIVERSAL_IDENTIFIER
 } from 'src/constants/venue-search';
+import {
+  ZONE_FOUND_VENUES_FIELD_UNIVERSAL_IDENTIFIER,
+  ZONE_UNIVERSAL_IDENTIFIER
+} from 'src/constants/zone';
 import { defineObject, FieldType, OnDeleteAction, RelationType } from 'twenty-sdk/define';
 
 export default defineObject({
@@ -31,7 +39,7 @@ export default defineObject({
   namePlural: 'foundVenues',
   labelSingular: 'Sede trovata',
   labelPlural: 'Sedi trovate',
-  description: 'Una sede trovata sul web, da controllare prima di aggiungerla alle nostre.',
+  description: 'Una sede trovata sul web. Se la fonte la conferma si aggiunge da sola alle nostre.',
   icon: 'IconMapSearch',
   isUICreatable: false,
   labelIdentifierFieldMetadataUniversalIdentifier: FOUND_VENUE_NAME_FIELD_UNIVERSAL_IDENTIFIER,
@@ -172,6 +180,45 @@ export default defineObject({
       icon: 'IconAddressBook',
       description: 'Il rapporto con la sede nostra al momento della ricerca',
       options: CONTACT_STATUS_OPTIONS,
+      isUIEditable: false
+    },
+    {
+      universalIdentifier: FOUND_VENUE_ZONE_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.RELATION,
+      name: 'zone',
+      label: 'Zona stimata',
+      icon: 'IconMapPin',
+      description: 'Se è sbagliata, correggila prima di aggiungere la sede',
+      relationTargetObjectMetadataUniversalIdentifier: ZONE_UNIVERSAL_IDENTIFIER,
+      relationTargetFieldMetadataUniversalIdentifier: ZONE_FOUND_VENUES_FIELD_UNIVERSAL_IDENTIFIER,
+      universalSettings: {
+        relationType: RelationType.MANY_TO_ONE,
+        onDelete: OnDeleteAction.SET_NULL,
+        joinColumnName: 'zoneId'
+      }
+    },
+    {
+      universalIdentifier: FOUND_VENUE_EMAIL_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.TEXT,
+      name: 'email',
+      label: 'Email',
+      icon: 'IconMail',
+      isUIEditable: false
+    },
+    {
+      universalIdentifier: FOUND_VENUE_PHONE_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.TEXT,
+      name: 'phone',
+      label: 'Telefono',
+      icon: 'IconPhone',
+      isUIEditable: false
+    },
+    {
+      universalIdentifier: FOUND_VENUE_CONTACT_SOURCE_URL_FIELD_UNIVERSAL_IDENTIFIER,
+      type: FieldType.LINKS,
+      name: 'contactSourceUrl',
+      label: 'Fonte dei contatti',
+      icon: 'IconLink',
       isUIEditable: false
     }
   ]

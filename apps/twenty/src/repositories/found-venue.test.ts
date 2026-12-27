@@ -11,34 +11,79 @@ const villa: RatedVenue = {
   description: 'Villa con giardino.',
   sourceUrl: 'https://villa.test/',
   capacity: { people: 180, sourceUrl: 'https://villa.test/sale' },
+  contacts: { email: 'info@villa.test', phone: '', sourceUrl: 'https://villa.test/contatti' },
+  zoneId: 'zone-2',
   isSourceChecked: true,
   rating: 'GOOD',
   recognition: { state: 'NEW', venue: null }
 };
 
-test('reads a venue with the zone of its search', async () => {
-  const node = {
-    id: 'found-1',
-    name: 'Villa Esempio',
-    municipality: null,
-    streetAddress: 'Via Prova 1',
-    sourceUrl: { primaryLinkUrl: 'https://villa.test/' },
-    state: 'NEW',
-    venueSearch: { zoneId: 'zone-1' }
-  };
+const node = {
+  id: 'found-1',
+  name: 'Villa Esempio',
+  municipality: 'Bergamo',
+  streetAddress: 'Via Prova 1',
+  description: 'Villa con giardino.',
+  sourceUrl: { primaryLinkUrl: 'https://villa.test/' },
+  capacity: 180,
+  capacitySourceUrl: { primaryLinkUrl: 'https://villa.test/sale' },
+  email: 'info@villa.test',
+  phone: '035123456',
+  isSourceChecked: true,
+  state: 'NEW',
+  zoneId: 'zone-2',
+  venueSearch: { zoneId: 'zone-1' }
+};
+
+const stored = {
+  id: 'found-1',
+  name: 'Villa Esempio',
+  municipality: 'Bergamo',
+  address: 'Via Prova 1',
+  description: 'Villa con giardino.',
+  sourceUrl: 'https://villa.test/',
+  capacity: { people: 180, sourceUrl: 'https://villa.test/sale' },
+  email: 'info@villa.test',
+  phone: '035123456',
+  isSourceChecked: true,
+  state: 'NEW',
+  zoneId: 'zone-2'
+};
+
+test('reads a venue with its own zone', async () => {
   const { client } = graphqlServer(page('foundVenues', [node]), page('foundVenues', []));
   const foundVenues = foundVenueRepository(client);
 
-  expect(await foundVenues.find('found-1')).toEqual({
-    id: 'found-1',
-    name: 'Villa Esempio',
-    municipality: '',
-    address: 'Via Prova 1',
-    sourceUrl: 'https://villa.test/',
-    state: 'NEW',
-    zoneId: 'zone-1'
-  });
+  expect(await foundVenues.find('found-1')).toEqual(stored);
   expect(await foundVenues.find('found-2')).toBeUndefined();
+});
+
+test('reads the new venues of a search, with its zone when they have none', async () => {
+  const empty = { id: 'found-2', state: 'NEW', venueSearch: { zoneId: 'zone-1' } };
+  const { client, requests } = graphqlServer(
+    page('foundVenues', [node, empty, { ...node, zoneId: null, venueSearch: null }])
+  );
+
+  expect(await foundVenueRepository(client).findNew('search-1')).toEqual([
+    stored,
+    {
+      id: 'found-2',
+      name: '',
+      municipality: '',
+      address: '',
+      description: '',
+      sourceUrl: '',
+      capacity: null,
+      email: '',
+      phone: '',
+      isSourceChecked: false,
+      state: 'NEW',
+      zoneId: 'zone-1'
+    }
+  ]);
+  expect(requests[0]!.variables).toEqual({
+    v1: { venueSearchId: { eq: 'search-1' }, state: { eq: 'NEW' } }
+  });
 });
 
 test('knows whether a search already has its list', async () => {
@@ -57,12 +102,12 @@ test('saves the whole list at once, with the venue of ours it resembles', async 
     website: null,
     sourceKey: null,
     contactStatus: 'DO_NOT_CONTACT',
-    isInZone: true
+    zoneIds: ['zone-1']
   };
 
   await foundVenueRepository(client).createAll('search-1', [
     villa,
-    { ...villa, capacity: null, recognition: { state: 'MAYBE_KNOWN', venue } }
+    { ...villa, capacity: null, contacts: null, recognition: { state: 'MAYBE_KNOWN', venue } }
   ]);
 
   expect(requests).toHaveLength(1);
@@ -75,6 +120,10 @@ test('saves the whole list at once, with the venue of ours it resembles', async 
         sourceUrl: { primaryLinkUrl: 'https://villa.test/' },
         capacity: 180,
         capacitySourceUrl: { primaryLinkUrl: 'https://villa.test/sale' },
+        email: 'info@villa.test',
+        phone: '',
+        contactSourceUrl: { primaryLinkUrl: 'https://villa.test/contatti' },
+        zoneId: 'zone-2',
         rating: 'GOOD',
         state: 'NEW',
         venueId: null
@@ -82,6 +131,7 @@ test('saves the whole list at once, with the venue of ours it resembles', async 
       {
         capacity: null,
         capacitySourceUrl: null,
+        contactSourceUrl: null,
         state: 'MAYBE_KNOWN',
         venueId: 'venue-1',
         contactStatus: 'DO_NOT_CONTACT'

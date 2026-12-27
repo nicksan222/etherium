@@ -47,6 +47,7 @@ const StartVenueSearch = () => {
     <Form action="Cerca sul web" isReady={request.trim() !== ''} onSubmit={start}>
       <LongTextField label="Che cosa cerchi" value={request} onChange={setRequest} />
       <TextField label="Persone (facoltativo)" value={people} onChange={setPeople} />
+      <span>Le sedi nuove che il loro sito conferma si aggiungono da sole alle nostre.</span>
       <span>Il testo va a un servizio AI esterno: non scrivere nomi di clienti.</span>
     </Form>
   );

@@ -121,10 +121,13 @@ deploy, and after a Dependabot update that merged by itself. Deploys fail once t
 ## Searching for venues on the web
 
 `Cerca sedi` on a zone starts the agent in `src/agents/venue-finder.ts`. App code opens every page the
-agent names and drops what the page does not confirm, then a TypeSafe model rates what is left. The
+agent names and drops what the page does not confirm, then a TypeSafe model rates what is left. New
+venues their page confirms are added to `Sedi` on their own, with an estimated zone, their contacts
+and a capacity to verify. What may be ours already, or could not be confirmed, waits for a person. The
 workspace needs two things, set in Twenty by an administrator:
 
-- An AI model with web search. Without one, every search ends as `Non riuscita`.
+- An AI model with web search at the `smart` level, the fourth of Twenty's five, which the agent asks
+  for. Without any model, every search ends as `Non riuscita`.
 - The variable `TYPESAFE_API_KEY` of the app, a secret. Without it, every venue is `Da verificare`,
   unless it is too small, and the search says so.
 

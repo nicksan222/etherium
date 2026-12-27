@@ -12,6 +12,11 @@ const villa: StoredVenue = {
   name: 'Villa Esempio',
   municipality: 'Bergamo',
   address: 'Via Prova 1',
+  description: '',
+  capacity: null,
+  email: '',
+  phone: '',
+  isSourceChecked: true,
   sourceUrl: 'https://villa.test/',
   state: 'NEW',
   zoneId: 'zone-1'
@@ -23,7 +28,7 @@ const ours: KnownVenue = {
   website: null,
   sourceKey: null,
   contactStatus: 'DO_NOT_CONTACT',
-  isInZone: true
+  zoneIds: ['zone-1']
 };
 
 function workspace(found: StoredVenue | undefined, ...known: KnownVenue[]) {
@@ -34,6 +39,7 @@ function workspace(found: StoredVenue | undefined, ...known: KnownVenue[]) {
     actionLog: inMemoryActionLog(),
     foundVenues: {
       find: async () => found,
+      findNew: async () => [],
       existFor: async () => false,
       createAll: async () => undefined,
       async setState(id: string, state: string, venue?: object) {
@@ -47,6 +53,7 @@ function workspace(found: StoredVenue | undefined, ...known: KnownVenue[]) {
 
         return { id: 'venue-2', created: true };
       },
+      recordCapacity: async () => undefined,
       async coverZone(venueId: string, zoneId: string) {
         writes.push({ venueId, zoneId });
       }
